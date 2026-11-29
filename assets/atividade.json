@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-28T21:53:08.984Z",
+ "atualizado": "2026-11-29T09:02:53.802Z",
  "inicio": "2026-10-17",
  "frentes": [
   "sistemas",
@@ -570,12 +570,9 @@
    "deploys": 19,
    "sessoes": 12,
    "frentes": {
-    "carreira": 33,
-    "sistemas": 34,
-    "outros": 6,
-    "marketing": 9,
-    "infra": 9,
-    "empresas": 2
+    "carreira": 28,
+    "sistemas": 43,
+    "outros": 22
    }
   },
   {
@@ -586,28 +583,33 @@
    "deploys": 1,
    "sessoes": 12,
    "frentes": {
-    "sistemas": 18,
-    "empresas": 4,
-    "carreira": 13,
-    "marketing": 10,
-    "outros": 4,
-    "infra": 4
+    "sistemas": 20,
+    "empresas": 1,
+    "carreira": 23,
+    "outros": 9
    }
   },
   {
    "dia": "2026-11-28",
-   "tarefas": 48,
-   "passos": 40,
-   "commits": 10,
-   "deploys": 3,
-   "sessoes": 12,
+   "tarefas": 68,
+   "passos": 44,
+   "commits": 17,
+   "deploys": 5,
+   "sessoes": 13,
    "frentes": {
-    "empresas": 9,
-    "sistemas": 17,
-    "carreira": 19,
-    "infra": 1,
-    "outros": 2
+    "empresas": 10,
+    "sistemas": 25,
+    "carreira": 33
    }
+  },
+  {
+   "dia": "2026-11-29",
+   "tarefas": 0,
+   "passos": 1,
+   "commits": 0,
+   "deploys": 0,
+   "sessoes": 1,
+   "frentes": {}
   }
  ]
 }
