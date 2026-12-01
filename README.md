@@ -1,6 +1,10 @@
-# Engenharia de software e IA aplicada à indústria
+<p class="eyebrow">Forward Deployed AI Engineer</p>
 
-Diretor executivo de empresas industriais (fabricação de engates rápidos e acoplamentos, importação de suprimentos para mineração) e engenheiro de produção. Pós-graduando em **Sistemas Cognitivos com Agentes de IA**.
+# Do problema de negócio ao agente de IA em produção
+
+Dirigi uma indústria B2B por 25 anos. Hoje projeto, construo e opero sistemas com IA dentro da operação de empresas: 10 em produção, com testes e evals antes de cada publicação.
+
+Engenheiro de produção, com pós-graduação em **Sistemas Cognitivos com Agentes de IA**.
 
 Este repositório é o índice do que construí para rodar as minhas próprias empresas: software que substituiu sistemas pagos, automatizou prospecção comercial e sobreviveu à perda total dos servidores físicos. Tudo em produção, usado todo dia, com problema real do outro lado.
 

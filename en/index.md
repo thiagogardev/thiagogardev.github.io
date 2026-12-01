@@ -1,12 +1,16 @@
 ---
 lang: en
-title: Software engineering and applied AI for industry
+title: From business problem to AI agent in production
 description: Technical portfolio of Thiago Garofalo. AI agents for B2B prospecting, an in-house ERP, websites and self-hosted infrastructure, built to run his own companies.
 ---
 
-# Software engineering and applied AI for industry
+<p class="eyebrow">Forward Deployed AI Engineer</p>
 
-Executive director of industrial companies (manufacturing of quick couplings, import of mining supplies) and production engineer. Graduate student in **Cognitive Systems with AI Agents**.
+# From business problem to AI agent in production
+
+25 years running a B2B manufacturer. Now I design, build and operate AI systems inside real operations: 10 in production, with tests and evals gating every release.
+
+Production engineer, with a graduate degree in **Cognitive Systems with AI Agents**.
 
 This is the index of what I built to run my own companies: software that replaced paid systems, automated B2B prospecting and survived the total loss of the company's physical servers. Everything is in production, used every day, with a real problem on the other side.
 
