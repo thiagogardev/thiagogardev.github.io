@@ -1,11 +1,11 @@
 ---
 title: "Segurança e governança: a parte que ninguém te conta depois de construir"
-description: Case de uma auditoria de segurança completa em 13 aplicações e 7 sites construídos com agentes de IA, feita e corrigida em um dia, e da rotina de governança que nasceu dela. Os 8 ataques mais comuns em sistemas feitos com IA, uma falha crítica corrigida no mesmo dia, um servidor esquecido com um site invadido, os erros cometidos no caminho e o inventário, o padrão mínimo e os ritmos que impedem a próxima surpresa.
+description: Case de uma auditoria de segurança completa em 13 aplicações e 7 sites construídos com agentes de IA, feita e corrigida em um dia, e da rotina de governança que nasceu dela. Os 8 ataques mais comuns em sistemas feitos com IA, uma falha crítica corrigida no mesmo dia, um servidor esquecido com um site invadido, os erros cometidos no caminho, o inventário, o padrão mínimo e os ritmos, e o que a rotina entregou na semana seguinte. Verificação em duas etapas obrigatória para administradores, proxy do Cloudflare, alerta de erros sem dado pessoal, retenção LGPD automática, catálogo de rotinas com verificador e ensaio de desastre.
 ---
 
 # Segurança e governança: a parte que ninguém te conta depois de construir
 
-**Período:** novembro de 2026 · **Papel:** auditoria, correção, publicação e desenho da rotina, com Claude Code e subagentes · **Estado:** correções em produção desde 29/11/2026; rotina semanal, mensal e trimestral ativa
+**Período:** novembro e dezembro de 2026 · **Papel:** auditoria, correção, publicação e desenho da rotina, com Claude Code e subagentes · **Estado:** correções em produção desde 29/11/2026; rotina semanal, mensal e trimestral ativa; a rotina fechou mais 21 pendências até 05/12/2026 (seção 8) · **Atualizado em:** 05/12/2026
 
 > Resumo em uma frase: depois de colocar no ar mais de uma dezena de sistemas em poucas semanas com agentes de IA, parei para auditar todos de uma vez contra os ataques mais comuns em código gerado por IA, achei e corrigi uma falha crítica no mesmo dia, publiquei as correções em todos os sistemas, desliguei um servidor que ninguém lembrava que existia e transformei o que aprendi numa rotina que roda sozinha.
 
@@ -29,6 +29,7 @@ Velocidade de construção cria um tipo específico de risco: cada sistema nasce
 | Backup da hospedagem antiga | 27,7 GB, cifrado, imutável por 30 dias, restauração testada, 0 diferenças |
 | Pendências abertas no fim do dia | só de baixa severidade |
 | Rotina criada | verificação semanal e auditoria mensal automáticas, revisão trimestral |
+| Pendências fechadas pela rotina na semana seguinte | 21, entre elas 2FA obrigatório para administradores, proxy do Cloudflare, alerta de erros e ensaio de desastre |
 
 ## 3. Método
 
@@ -104,17 +105,43 @@ Nenhum dos três chegou ao usuário final. O padrão que funcionou foi o mesmo n
 | A cada 3 meses | Chaves e acessos, teste de restauração, domínios e assinaturas, LGPD e revisão da própria rotina |
 | Severidade e prazo | Crítica no mesmo dia, alta em 7 dias, média em 30, baixa na próxima versão |
 
-## 8. Lições
+## 8. A semana seguinte: o que a rotina entregou
+
+A auditoria terminou com uma lista de pendências de severidade média e baixa, cada uma com dono e prazo. Na semana de 30/11 a 05/12/2026 a lista andou, e um post sobre "o que todo backend precisa ter" virou mais quatro itens, comparados um a um com o que já existia.
+
+| Frente | O que mudou |
+|---|---|
+| Verificação em duas etapas | **Obrigatória** nos sistemas internos de prospecção e de contabilidade gerencial (o login simples de usuário único foi trocado por login próprio, com códigos de reserva e sem opção de desligar), para quem abre prontuário no sistema de clínicas e para administradores no SaaS contábil. Administrador não desliga a própria verificação; para trocar de celular, outro administrador zera, e isso encerra na hora todas as sessões da pessoa. Ninguém zera a própria |
+| Sessão | Expira por inatividade no navegador (no app do celular, não), com registro de sessões e opção de desconectar os outros aparelhos |
+| Redirecionamento depois do login | O endereço de volta aceitava barra invertida e caracteres de controle, que alguns navegadores interpretam como outro site. Agora só aceita caminho interno limpo, com teste dos casos de ataque |
+| Proxy do Cloudflare | Ligado na frente de 44 endereços, com SSL estrito até a origem. O servidor só aceita o IP real do visitante quando o pedido vem das faixas publicadas do Cloudflare; um IP forjado por fora é trocado, testado nos dois sentidos. Sem isso, o limite de tentativas de login, que conta por IP, passaria a contar o IP do proxy |
+| Erros e lentidão com alerta | Log de acesso **sem dado pessoal**: sem IP, sem cabeçalhos, sem parâmetros e com trechos longos do endereço mascarados, guardado 7 dias. Um vigia lê os últimos 15 minutos a cada 5 e alerta por e-mail se um app tiver 3 ou mais erros internos, 10 ou mais respostas de indisponível ou 3 ou mais pedidos acima de 30 segundos. O alerta foi testado com uma falha simulada |
+| Retenção LGPD automática | Um job diário em quatro sistemas apaga ou anonimiza o que passou do prazo (sessões, registros de acesso, conversas), com prazos aprovados e teste próprio |
+| Teto de gasto de IA | Limite em dólar por dia em cada sistema com IA, com aviso no celular quando o limite é atingido |
+| Formulários públicos | Limite de envios por IP e por dia nos formulários de cotação dos sites |
+| Qualidade | Zero erros de lint e de tipos em quatro sistemas antigos |
+| Ensaio de desastre | O SaaS contábil subiu inteiro no servidor reserva a partir do último dump, em cerca de 4,5 minutos de máquina, com dados iguais à produção e os certificados digitais dos clientes abrindo com a chave da cópia. Detalhes no [case de infraestrutura](infraestrutura.html) |
+
+**Catálogo de rotinas.** Tudo o que roda sem alguém clicar (timer, worker, cron, webhook, coleta, limpeza, backup) entrou num catálogo único, com o trecho de código que prova que a rotina existe e a evidência de que ela rodou: hora da última execução numa tabela, linha de log ou sinal num monitor externo. Um verificador roda antes de cada publicação, para acusar rotina que sumiu do código, e depois, para acusar rotina parada na produção. Na primeira semana ele achou três coletas paradas havia dias sem ninguém perceber: um certificado de servidor do governo sem o intermediário, uma API pública que passou a estourar o tempo em consultas de um ano inteiro e erros passageiros de madrugada num portal oficial. As três foram corrigidas com nova tentativa automática e consulta em partes menores.
+
+**Dois erros meus nesta semana**, pegos pela conferência:
+
+1. **Configuração aplicada no servidor, mas não no container.** O arquivo do proxy, montado dentro do container, ficou preso à versão antiga depois de copiado por cima, e o recarregamento "deu certo" com a configuração velha. Durante 8 minutos os apps viram o IP do Cloudflare no lugar do visitante. A conferência feita de fora mostrou a diferença; a regra agora é conferir lendo o arquivo dentro do container.
+2. **O ensaio de desastre não subiu de primeira.** A configuração do servidor reserva só podia ser lida pelo administrador, e o app roda sem privilégios desde a auditoria. Uma correção de segurança tinha quebrado, em silêncio, o caminho de recuperação. É exatamente o tipo de coisa que só aparece ensaiando.
+
+## 9. Lições
 
 - **Construir rápido não é o problema; deixar de olhar é.** Agentes de IA aceleram a construção e, com o roteiro certo, aceleram a auditoria do mesmo jeito: seis sistemas lidos em paralelo em minutos.
 - **Inventário primeiro.** O risco maior estava no que não estava na lista.
 - **Confirmar antes de classificar.** Um achado lido no código é suspeita; reproduzido na produção, com dado falso, é fato.
 - **Toda correção prova que fechou.** O mesmo ataque, repetido contra a produção depois da publicação.
 - **Segredo não passa pela conversa.** Chave nova e senha nova entram por atalhos locais que escrevem direto no servidor.
+- **Segurança também precisa de ensaio.** Uma correção certa (app sem root) quebrou em silêncio o caminho de recuperação; só o ensaio de desastre mostrou.
+- **Log útil não precisa de dado pessoal.** Para saber que um app está errando ou lento basta o endereço, o código de resposta e o tempo; IP, cabeçalhos e parâmetros ficam de fora.
 - **Governança é rotina, não projeto.** O dia da auditoria resolveu o passado; a verificação semanal e a mensal cuidam do próximo esquecimento.
 
-## 9. Ferramentas
+## 10. Ferramentas
 
-Claude Code com subagentes em paralelo · gitleaks · npm audit · Caddy (cabeçalhos, remoção de cabeçalhos internos, recusa de Server Action sem Origin) · Docker com usuário sem privilégios · Next.js 16 · PostgreSQL · rclone com cifra e Backblaze B2 com Object Lock · Cloudflare DNS · Healthchecks.io · tarefas agendadas do Claude.
+Claude Code com subagentes em paralelo · gitleaks · npm audit · Caddy (cabeçalhos, remoção de cabeçalhos internos, recusa de Server Action sem Origin) · Docker com usuário sem privilégios · Next.js 16 · PostgreSQL · rclone com cifra e Backblaze B2 com Object Lock · Cloudflare (DNS e proxy) · Healthchecks.io · tarefas agendadas do Claude.
 
 Os relatórios e o código ficam privados; mostro o método, o roteiro de auditoria e a rotina em entrevista.

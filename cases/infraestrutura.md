@@ -1,11 +1,11 @@
 ---
 title: "Infraestrutura e recuperação de desastre: do ransomware a três nuvens em cinco dias"
-description: Case da infraestrutura que sustenta os sistemas do grupo depois de um ataque de ransomware. Backup de hora em hora, cópia imutável com Object Lock em modo Compliance, restauração testada em container descartável, cópias cifradas com GPG e duas migrações entre três nuvens em cinco dias, com bancos conferidos por contagem.
+description: Case da infraestrutura que sustenta os sistemas do grupo depois de um ataque de ransomware. Backup de hora em hora, cópia imutável com Object Lock em modo Compliance, restauração testada todo mês sem ninguém clicar, alerta externo para cada rotina de backup, cópias cifradas com GPG, duas migrações entre três nuvens em cinco dias e um ensaio de desastre cronometrado, com o sistema no ar fora do servidor principal em cerca de 4,5 minutos.
 ---
 
 # Infraestrutura e recuperação de desastre: do ransomware a três nuvens em cinco dias
 
-**Período:** setembro de 2026 até hoje · **Papel:** arquitetura, operação, testes de restauração e migrações · **Estado:** em produção numa VM ARM na Oracle Cloud em São Paulo desde 12/11/2026, com servidor reserva
+**Período:** setembro de 2026 até hoje · **Papel:** arquitetura, operação, testes de restauração, migrações e ensaio de desastre · **Estado:** em produção numa VM ARM na Oracle Cloud em São Paulo desde 12/11/2026, com servidor reserva ensaiado em 05/12/2026 · **Atualizado em:** 05/12/2026
 
 > Resumo em uma frase: depois que um ransomware criptografou os servidores físicos do grupo, reconstruí a operação em containers numa nuvem, com backup de hora em hora, uma cópia que nem eu consigo apagar, restauração testada de verdade e a capacidade de mudar de provedor em uma manhã, o que foi feito duas vezes em cinco dias.
 
@@ -23,9 +23,11 @@ A resposta exigia três coisas: uma cópia que um invasor com acesso total não 
 |---|---|
 | Perda máxima de dados nos bancos críticos | 1 hora |
 | Cópia imutável | Object Lock em modo Compliance, 60 dias |
-| Restauração | testada em container descartável, com contagens iguais à produção |
+| Restauração | testada todo mês, sozinha, em container descartável, com contagens comparadas à produção |
+| Backup que falha | avisa por e-mail em minutos, por um serviço de fora dos servidores |
 | Cópias fora do provedor principal | três destinos, dois deles com cópia cifrada, e um servidor reserva |
 | Tempo de virada para outro provedor | cerca de 16 minutos, medidos em 12/11/2026 |
+| Sistema no ar no servidor reserva a partir do último dump (ensaio) | cerca de 4,5 minutos de trabalho de máquina, medidos em 05/12/2026 |
 | Custo do servidor principal | dentro da franquia gratuita da Oracle Cloud |
 
 ## 3. Arquitetura do backup
@@ -57,8 +59,39 @@ flowchart LR
 | Restaurar o banco do ERP a partir do B2 | 07/10/2026 e 02/11/2026 | Dump baixado e restaurado num container descartável, com as contagens das tabelas iguais às da produção |
 | Restaurar o banco de um sistema novo antes de abrir para uso | 05/11/2026 | Banco novo com as mesmas tabelas, migrations e dados de referência |
 | Chave do reserva gravar fora do permitido | 06/11/2026 | Acesso negado |
+| Restauração mensal automática | todo dia 1º, desde 20/11/2026 | Baixa do B2 o diário mais recente de cada banco, restaura num container descartável e confere: todas as tabelas do índice do dump, nenhuma vazia e nenhuma queda acima de 20% contra o mês anterior. Do lado do computador, 40 arquivos sorteados por origem baixados e comparados byte a byte com a cópia cifrada |
+| Ensaio de queda do servidor principal | 05/12/2026 | Um sistema inteiro subiu no servidor reserva, do zero, com dados iguais aos da produção (detalhes na seção 5) |
 
-## 5. Três nuvens em cinco dias
+Toda rotina de backup e de teste avisa um monitor externo (Healthchecks.io) quando começa e quando termina. Se falhar, ou simplesmente não rodar, chega um e-mail. Ficar fora dos servidores é o ponto: o aviso sai mesmo se o servidor principal cair inteiro. O mesmo monitor vigia o disco dos três servidores, a validade dos certificados de todos os domínios e, desde 05/12/2026, os erros e a lentidão dos aplicativos.
+
+## 5. Ensaio de desastre: quanto tempo leva, de verdade
+
+Até dezembro, a resposta para "se o servidor principal sumir agora" era uma estimativa. Em 05/12/2026 virou medida. Escolhi o sistema mais sensível, o SaaS contábil, que guarda certificados digitais A1 cifrados dos clientes, e subi uma cópia completa no servidor reserva sem tocar a produção nem o DNS.
+
+```mermaid
+flowchart LR
+  C[Código<br/>versão em produção] --> I[Imagem compilada<br/>no reserva]
+  DU[(Dump da última hora<br/>já no reserva)] --> R[Banco novo<br/>restaurado]
+  I --> A[App no ar<br/>rede isolada<br/>rotinas externas desligadas]
+  R --> A
+  A --> V{Conferência<br/>contagens e<br/>dados cifrados}
+```
+
+| Etapa | Tempo acumulado |
+|---|---|
+| Código recebido e extraído | 14 s |
+| Imagem compilada (ARM, sem cache) | 250 s |
+| Banco restaurado a partir do dump | 261 s |
+| Aplicativo respondendo, com login | cerca de 265 s |
+
+- **RTO técnico de cerca de 4,5 minutos**, dos quais 4 são a compilação. Somando o tempo de alguém perceber, entrar e decidir, a meta realista é de 30 a 60 minutos.
+- **RPO de até 1 hora.** O dump usado tinha 47 minutos. A tabela de auditoria da produção tinha 18 registros a mais que a cópia, exatamente o que aconteceu depois do dump; todas as outras tabelas principais bateram.
+- **A chave guardada no reserva abre os dados cifrados.** Os 7 certificados A1 de clientes, arquivo e senha, abriram com a configuração da cópia. Backup que restaura o banco mas não decifra o que está nele não serve para nada, e isso só se descobre testando.
+- **Isolado de propósito.** Rede própria, porta só local e todas as rotinas que falam com fora desligadas: captura de notas fiscais na Receita, e-mail, notificações e IA. Duas instalações consultando a Receita ao mesmo tempo bloqueariam o CNPJ dos clientes.
+
+**O que o ensaio achou que a documentação não achava:** o arquivo de configuração do servidor reserva só podia ser lido pelo administrador, e o aplicativo roda sem privilégios (uma das correções da auditoria de segurança). O app subiu, mas sem configuração, respondendo "sem banco". Numa queda real, isso custaria o tempo do diagnóstico no pior momento possível. A correção virou parte do roteiro, que agora também desiste com o log na tela depois de 2 minutos, em vez de esperar para sempre.
+
+## 6. Três nuvens em cinco dias
 
 O desenho em containers, com cada sistema num compose próprio e os dados em dumps, foi posto à prova duas vezes na mesma semana.
 
@@ -69,7 +102,7 @@ O desenho em containers, com cada sistema num compose próprio e os dados em dum
 
 Depois da segunda migração, a AWS ficou como reserva parada, com os bancos da virada, e um servidor na Hetzner puxa os bancos da produção de hora em hora. Se a Oracle cair, há para onde voltar sem depender do backup em nuvem.
 
-## 6. Decisões de engenharia
+## 7. Decisões de engenharia
 
 - **Containers e dumps, não imagens de máquina.** O que precisa sobreviver é o banco e a configuração. Todo o resto se reconstrói a partir do código. Por isso a migração é copiar dumps e subir composes, não clonar discos.
 - **Imutabilidade no provedor, não na disciplina.** Uma cópia que depende de ninguém apagar não protege contra quem tomou o servidor. O modo Compliance tira essa decisão de qualquer pessoa, inclusive de mim.
@@ -77,19 +110,23 @@ Depois da segunda migração, a AWS ficou como reserva parada, com os bancos da 
 - **Medir antes de migrar.** A primeira migração saiu de uma medição de latência; a segunda, de uma conta de custo e capacidade. Nenhuma das duas por preferência de marca.
 - **Virada ensaiada.** Na Oracle, tudo foi compilado e testado com os apps parados horas antes; a virada foi só parar, copiar os bancos, conferir e trocar o DNS.
 
-## 7. Lições
+## 8. Lições
 
 - **Um destino de backup falhou em silêncio.** Em 02/11/2026, uma conferência mostrou que a autorização de um dos destinos tinha sido revogada oito dias antes, depois de uma troca de senha. Os outros dois seguiram funcionando, o buraco foi reposto, e a lição ficou: backup sem alerta de falha é esperança, não backup.
 - **Certificado não emite sozinho em todo caso.** Recarregar o proxy não emitiu o certificado de um domínio novo; reiniciar resolveu. Entrou no roteiro de publicação.
 - **O servidor oficial também erra.** Um portal do governo entrega a cadeia TLS sem o certificado intermediário. A correção foi incluir o intermediário como autoridade adicional, sem desligar a verificação.
 - **Chave em tela é chave vazada.** Colar segredo em terminal ou em captura de tela expôs chaves duas vezes; todas foram revogadas na hora. Desde então, segredo entra por script que não mostra o valor.
+- **Um ajuste de segurança pode quebrar a recuperação.** Tirar o root dos containers foi certo, mas o servidor reserva tinha a configuração guardada só para o root. Só o ensaio mostrou isso. Toda mudança de segurança precisa passar também pelo caminho de recuperação, não só pela produção.
+- **Recarregar não é aplicar.** Um arquivo de configuração montado dentro do container ficou preso à versão antiga depois de copiado por cima, e o recarregamento "deu certo" com a configuração velha. Desde então, a conferência é feita lendo o arquivo dentro do container, não no servidor.
 
-## 8. Próximos passos
+## 9. Próximos passos
 
-1. **Alerta de falha por destino de backup**, para o próximo silêncio durar minutos, não dias.
-2. **Restauração periódica automática**, com a contagem conferida e o resultado registrado, em vez de teste manual.
-3. **Ensaio de queda do principal**, subindo o reserva com o último dump e medindo o tempo real até os sistemas responderem.
+Os três passos que estavam aqui em novembro foram feitos: alerta de falha para cada rotina de backup (20/11/2026), restauração mensal automática (20/11/2026) e o primeiro ensaio de queda do principal (05/12/2026). Os próximos:
 
-## 9. Stack
+1. **Repetir o ensaio nos outros sistemas com dados de clientes** (clínicas, ERP e o produto jurídico), um roteiro por sistema.
+2. **Ensaiar a ponta final**: proxy, certificado e troca de DNS para o reserva, com um subdomínio de teste.
+3. **Refazer a cada semestre** e sempre que a forma de backup mudar.
 
-Docker Compose · PostgreSQL 16 · Caddy com certificados automáticos · nginx nos sites estáticos · Ubuntu 24.04 em ARM (Oracle Cloud, São Paulo) · rclone · Backblaze B2 com Object Lock · GPG · cron com trava contra execução simultânea.
+## 10. Stack
+
+Docker Compose · PostgreSQL 16 · Caddy com certificados automáticos · Cloudflare (DNS e proxy) · nginx nos sites estáticos · Ubuntu 24.04 em ARM (Oracle Cloud, São Paulo) · servidor reserva ARM na Hetzner · rclone · Backblaze B2 com Object Lock · GPG · Healthchecks.io · cron com trava contra execução simultânea.

@@ -1,12 +1,12 @@
 ---
 lang: en
 title: "Security and governance: the part nobody tells you about after you build"
-description: Case study of a full security audit of 13 applications and 7 sites built with AI agents, audited and fixed in one day, and of the governance routine that came out of it. The 8 most common attacks on AI-built systems, a critical flaw fixed the same day, a forgotten server with a compromised site, the mistakes made along the way, and the inventory, minimum standard and cadences that prevent the next surprise.
+description: Case study of a full security audit of 13 applications and 7 sites built with AI agents, audited and fixed in one day, and of the governance routine that came out of it. The 8 most common attacks on AI-built systems, a critical flaw fixed the same day, a forgotten server with a compromised site, the mistakes made along the way, the inventory, minimum standard and cadences, and what the routine delivered the following week: mandatory two-step verification for administrators, the Cloudflare proxy, error alerts without personal data, automatic LGPD retention, a job catalog with a checker and a disaster drill.
 ---
 
 # Security and governance: the part nobody tells you about after you build
 
-**Period:** November 2026 · **Role:** audit, fixes, deployment and routine design, with Claude Code and subagents · **Status:** fixes in production since 2026-11-29; weekly, monthly and quarterly routine running
+**Period:** November and December 2026 · **Role:** audit, fixes, deployment and routine design, with Claude Code and subagents · **Status:** fixes in production since 2026-11-29; weekly, monthly and quarterly routine running; the routine closed 21 more items by 2026-12-05 (section 8) · **Updated:** 2026-12-05
 
 > In one sentence: after shipping more than a dozen systems in a few weeks with AI agents, I stopped to audit all of them at once against the most common attacks on AI-generated code, found and fixed a critical flaw the same day, shipped the fixes to every system, shut down a server nobody remembered existed, and turned what I learned into a routine that runs on its own.
 
@@ -30,6 +30,7 @@ Build speed creates a specific kind of risk: each system is born well, but nobod
 | Backup of the old hosting | 27.7 GB, encrypted, immutable for 30 days, restore tested, 0 differences |
 | Open items at the end of the day | low severity only |
 | Routine created | automated weekly check and monthly audit, quarterly review |
+| Items closed by the routine the following week | 21, including mandatory 2FA for administrators, the Cloudflare proxy, error alerts and a disaster drill |
 
 ## 3. Method
 
@@ -105,17 +106,43 @@ None of the three reached an end user. The pattern that worked was the same in a
 | Every 3 months | Keys and access, restore test, domains and subscriptions, data protection (LGPD) and a review of the routine itself |
 | Severity and deadline | Critical the same day, high in 7 days, medium in 30, low in the next release |
 
-## 8. Lessons
+## 8. The following week: what the routine delivered
+
+The audit ended with a list of medium and low severity items, each with an owner and a deadline. In the week of 2026-11-30 to 2026-12-05 the list moved, and a post about "what every backend needs" became four more items, compared one by one with what already existed.
+
+| Area | What changed |
+|---|---|
+| Two-step verification | **Mandatory** on the internal prospecting and management accounting systems (single-user basic login was replaced by a proper login, with backup codes and no way to turn it off), for anyone who opens medical records in the clinic system and for administrators in the accounting SaaS. An administrator cannot turn off their own verification; to switch phones, another administrator resets it, which immediately ends all of that person's sessions. Nobody resets their own |
+| Sessions | Expire after inactivity in the browser (not in the mobile app), with a session log and a way to sign out other devices |
+| Redirect after login | The return address accepted backslashes and control characters, which some browsers read as another site. It now accepts only a clean internal path, with tests for the attack cases |
+| Cloudflare proxy | Turned on in front of 44 addresses, with strict SSL to the origin. The server accepts the visitor's real IP only when the request comes from Cloudflare's published ranges; an IP forged from outside is replaced, tested both ways. Without this, the login attempt limit, which counts per IP, would start counting the proxy's IP |
+| Errors and slowness with alerts | Access log **without personal data**: no IP, no headers, no query parameters and long path segments masked, kept for 7 days. A watcher reads the last 15 minutes every 5 and sends an email if an app has 3 or more internal errors, 10 or more unavailable responses or 3 or more requests over 30 seconds. The alert was tested with a simulated failure |
+| Automatic LGPD retention | A daily job in four systems deletes or anonymizes what is past its deadline (sessions, access logs, conversations), with approved retention periods and its own test |
+| AI spending cap | A daily dollar limit in every system with AI, with a phone notification when the limit is hit |
+| Public forms | Per-IP and per-day submission limits on the sites' quote forms |
+| Quality | Zero lint and type errors in four older systems |
+| Disaster drill | The accounting SaaS came up in full on the standby server from the latest dump, in about 4.5 minutes of machine time, with data matching production and the clients' digital certificates opening with the copy's key. Details in the [infrastructure case](infraestrutura.html) |
+
+**Job catalog.** Everything that runs without anyone clicking (timers, workers, cron, webhooks, collection, cleanup, backup) went into a single catalog, with the code snippet that proves the job exists and the evidence that it ran: last run time in a table, a log line or a ping to an external monitor. A checker runs before every deploy, to flag a job that disappeared from the code, and after, to flag a job that stopped in production. In its first week it found three data collections that had been stopped for days without anyone noticing: a government server certificate missing its intermediate, a public API that started timing out on full-year queries and transient overnight errors on an official portal. All three were fixed with automatic retries and smaller query windows.
+
+**Two mistakes of mine this week**, caught by the checks:
+
+1. **Configuration applied on the server, but not in the container.** The proxy's file, mounted inside the container, stayed pinned to the old version after being copied over, and the reload "succeeded" with the old configuration. For 8 minutes the apps saw Cloudflare's IP instead of the visitor's. A check from the outside showed the difference; the rule now is to verify by reading the file inside the container.
+2. **The disaster drill did not come up on the first try.** The standby server's configuration was readable only by the administrator, and the app has run unprivileged since the audit. A security fix had silently broken the recovery path. That is exactly the kind of thing that only shows up in a drill.
+
+## 9. Lessons
 
 - **Building fast is not the problem; not looking is.** AI agents speed up building and, with the right checklist, speed up auditing the same way: six systems read in parallel in minutes.
 - **Inventory first.** The biggest risk was in what was not on the list.
 - **Confirm before classifying.** A finding read in the code is a suspicion; reproduced in production with fake data, it is a fact.
 - **Every fix proves it closed.** The same attack, replayed against production after the deploy.
 - **Secrets do not go through the conversation.** New keys and passwords go in through local shortcuts that write straight to the server.
+- **Security needs drills too.** A correct fix (no root in the app) silently broke the recovery path; only the disaster drill showed it.
+- **A useful log does not need personal data.** To know an app is failing or slow you need the path, the status code and the duration; IP, headers and parameters stay out.
 - **Governance is a routine, not a project.** Audit day fixed the past; the weekly check and the monthly audit take care of the next thing someone forgets.
 
-## 9. Tools
+## 10. Tools
 
-Claude Code with parallel subagents · gitleaks · npm audit · Caddy (headers, internal header stripping, rejecting Server Actions without Origin) · Docker with unprivileged users · Next.js 16 · PostgreSQL · rclone with encryption and Backblaze B2 with Object Lock · Cloudflare DNS · Healthchecks.io · Claude scheduled tasks.
+Claude Code with parallel subagents · gitleaks · npm audit · Caddy (headers, internal header stripping, rejecting Server Actions without Origin) · Docker with unprivileged users · Next.js 16 · PostgreSQL · rclone with encryption and Backblaze B2 with Object Lock · Cloudflare (DNS and proxy) · Healthchecks.io · Claude scheduled tasks.
 
 Reports and code stay private; I walk through the method, the audit checklist and the routine in interviews.
