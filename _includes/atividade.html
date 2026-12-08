@@ -120,7 +120,7 @@
       return '<li><span>' + (NOMES[p[0]] || p[0]) + '</span><span class="trilho"><span class="barra" style="display:block;width:' + Math.max(3, Math.round(p[1] / topo1 * 100)) + '%"></span></span><span class="v">' + p[1] + '</span></li>';
     }).join('');
 
-    var at = new Date(D.atualizado).toLocaleString(EN ? 'en-US' : 'pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    var at = new Date(D.atualizado).toLocaleString(EN ? 'en-US' : 'pt-BR', EN ? { timeZone: 'America/Sao_Paulo', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } : { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     document.getElementById('atv-rodape').textContent = (EN ? 'Updated daily by a scheduled job. Last update: ' : 'Atualizado todo dia por uma tarefa agendada. Última atualização: ') + at + (EN ? ' (São Paulo time).' : ' (horário de Brasília).');
   }).catch(function () {
     document.getElementById('atv-rodape').textContent = EN ? 'The activity data could not be loaded right now.' : 'Não foi possível carregar os dados de atividade agora.';
