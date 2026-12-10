@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10T15:53:43.077Z",
+ "atualizado": "2026-12-10T22:52:08.958Z",
  "inicio": "2026-10-17",
  "frentes": [
   "sistemas",
@@ -746,14 +746,15 @@
   },
   {
    "dia": "2026-12-10",
-   "tarefas": 27,
-   "passos": 50,
-   "commits": 10,
-   "deploys": 3,
-   "sessoes": 9,
+   "tarefas": 35,
+   "passos": 68,
+   "commits": 17,
+   "deploys": 5,
+   "sessoes": 11,
    "frentes": {
-    "sistemas": 17,
-    "infra": 10
+    "sistemas": 24,
+    "infra": 10,
+    "carreira": 1
    }
   }
  ]
