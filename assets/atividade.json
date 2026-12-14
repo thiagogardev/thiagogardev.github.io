@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13T21:53:45.092Z",
+ "atualizado": "2026-12-14T11:06:36.180Z",
  "inicio": "2026-10-17",
  "frentes": [
   "sistemas",
@@ -787,16 +787,28 @@
   },
   {
    "dia": "2026-12-13",
-   "tarefas": 35,
-   "passos": 59,
-   "commits": 11,
+   "tarefas": 49,
+   "passos": 74,
+   "commits": 14,
    "deploys": 5,
-   "sessoes": 10,
+   "sessoes": 11,
    "frentes": {
-    "carreira": 4,
+    "carreira": 6,
     "outros": 20,
-    "sistemas": 9,
+    "sistemas": 15,
+    "infra": 6,
     "empresas": 2
+   }
+  },
+  {
+   "dia": "2026-12-14",
+   "tarefas": 1,
+   "passos": 2,
+   "commits": 0,
+   "deploys": 0,
+   "sessoes": 5,
+   "frentes": {
+    "sistemas": 1
    }
   }
  ]
