@@ -125,7 +125,7 @@ Verification is the entry point, but lawyers need a reason to open the system ev
 
 ## 6. The benchmark: Citacerta against AI alone
 
-A word like "reliable" means nothing without a number. I built a set of 125 reproducible cases, generated from the official databases with a fixed seed, in four groups: rulings in three citation formats, summary rulings, binding themes and attributed quotes. Half correct, half tampered with (wrong number, wrong reporting judge, cancelled theme cited as current, quote that is not in the original). I ran the product pipeline and, as a reference, a frontier model on its own, with no access to the databases.
+A word like "reliable" means nothing without a number. I built a set of 125 reproducible cases, generated from the official databases with a fixed seed, in four groups: rulings in three citation formats, summary rulings, binding themes and attributed quotes. Fifty correct and 75 tampered with (wrong number, wrong reporting judge, cancelled theme cited as current, quote that is not in the original). I ran the product pipeline and, as a reference, a frontier model on its own, with no access to the databases.
 
 | System | Overall accuracy | Wrong ones flagged | Wrong ones let through | Correct ones confirmed | "Don't know" |
 |---|---|---|---|---|---|

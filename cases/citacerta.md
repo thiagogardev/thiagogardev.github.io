@@ -124,7 +124,7 @@ A verificação é a porta de entrada, mas o advogado precisa de um motivo para 
 
 ## 6. O benchmark: Citacerta contra a IA sozinha
 
-Uma frase como "confiável" não vale nada sem número. Montei um conjunto de 125 casos reproduzíveis, gerados a partir das bases oficiais com semente fixa, em quatro grupos: acórdãos em três formatos de citação, súmulas, temas e trecho atribuído. Metade certos, metade adulterados (número trocado, relator errado, tema cancelado citado como vigente, trecho que não está no original). Rodei o pipeline do produto e, como referência, um modelo de ponta sozinho, sem acesso às bases.
+Uma frase como "confiável" não vale nada sem número. Montei um conjunto de 125 casos reproduzíveis, gerados a partir das bases oficiais com semente fixa, em quatro grupos: acórdãos em três formatos de citação, súmulas, temas e trecho atribuído. 50 certos e 75 adulterados (número trocado, relator errado, tema cancelado citado como vigente, trecho que não está no original). Rodei o pipeline do produto e, como referência, um modelo de ponta sozinho, sem acesso às bases.
 
 | Sistema | Acerto geral | Erradas apontadas | Erradas deixadas passar | Certas confirmadas | "Não sei" |
 |---|---|---|---|---|---|
