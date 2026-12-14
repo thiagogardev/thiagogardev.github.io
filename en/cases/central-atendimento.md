@@ -12,7 +12,7 @@ description: Case study of Asset Tecnologia's WhatsApp Support Center. Official 
 
 ## 1. Context and problem
 
-Asset Tecnologia has three products: [Escrituro](escrituro.md), a system for accounting firms, [Clinalta](clinalta.md), a system for clinics, and a third one in pilot. The team is small, and all three promise the same thing in their definitions: human support with a deadline and help on every screen.
+Asset Tecnologia has three products: [Escrituro](escrituro.md), a system for accounting firms, [Clinalta](clinalta.md), a system for clinics, and [Citacerta](citacerta.md), an AI tool for lawyers focused on reliability. The team is small, and all three promise the same thing in their definitions: human support with a deadline and help on every screen.
 
 Three problems showed up together:
 
@@ -31,7 +31,7 @@ The decision: an in-house service, separate from the three systems, with one off
 | Official number connected to the WhatsApp Cloud API | 2026-11-11 |
 | Escrituro help base | about 200 topics, published by the system itself |
 | Cost per question answered by the AI | from about US$ 0.09 to about US$ 0.0004 |
-| Test suites | 6 (flow, WhatsApp, AI, login, e-mail and SLA) |
+| Test suites | 11 on 2026-12-13 (6 at launch: flow, WhatsApp, AI, login, e-mail and SLA) |
 
 The cost drop came from two changes measured in the first week: the first real question was answered correctly by the larger model, without caching, at about US$ 0.09; with Claude Haiku and the instructions and manual index in the prompt cache, the same kind of question came down to about US$ 0.0004. Two orders of magnitude, without changing the rule of answering only from the manual.
 
@@ -95,13 +95,20 @@ What remained:
 ## 7. Next steps
 
 1. **Active contingency:** a backup number ready to take over the channel.
-2. **AI for the other products:** switch on Clinalta's automatic answers once its help base is published to the Center.
-3. **Approved templates:** messages outside the 24-hour window through templates approved by Meta.
+2. **AI for the other products:** switch on Clinalta's automatic answers once its help base is published to the Center. *Done on 2026-11-19:* Clinalta's AI answers from its own help base, with its own rules (no health advice and no patient data).
+3. **Approved templates:** messages outside the 24-hour window through templates approved by Meta. *Done:* Clinalta appointment reminder (2026-11-14), team alert when a ticket opens or the window is about to close (2026-11-15), Clinalta relationship messages (2026-11-20), prescription notice (2026-11-23) and Citacerta deadline alert (2026-11-26).
 4. **Automatic billing:** invoice copies and status through WhatsApp itself.
 5. **Measurement:** every AI answer records whether it solved the question or the person asked for a consultant; the rate of resolution without a human, per product, is the metric that decides whether the AI helps.
 
-## 8. Stack and code
+## 8. Updates to 2026-12-13
 
-Next.js 16 · React 19 · TypeScript · Drizzle ORM · PostgreSQL (PGlite in development) · WhatsApp Cloud API · Claude Haiku with prompt caching and structured output · Amazon SES · Docker on an ARM VM on Oracle Cloud in São Paulo, behind Caddy.
+- **Security (2026-11-29):** Next.js 16.4.6, Docker container without root, single-use two-factor codes and a cap on login attempts.
+- **Spending cap (2026-12-03):** on top of the question limits, the AI has a daily spending cap in dollars.
+- **Password (2026-12-10):** the panel password is now stored as a PBKDF2 hash.
+- **Tech Provider (2026-12-10):** with Asset approved as a Meta Tech Provider, the Center only handles messages to its own number and sends an email when a client connects their WhatsApp to Asset.
+
+## 9. Stack and code
+
+Next.js 16 · React 19 · TypeScript · Drizzle ORM · PostgreSQL (PGlite in development) · WhatsApp Cloud API · Claude Haiku with prompt caching and structured output · Amazon SES · Docker on an ARM VM on Oracle Cloud in São Paulo, behind Caddy and, since 2026-12-05, the Cloudflare proxy.
 
 The code is private; I show it in interviews, with the conversation simulator from the development environment.

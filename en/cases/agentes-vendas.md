@@ -160,10 +160,12 @@ Validation rejects any number that is not in the item descriptions, because an i
 | Part | What went live on 2026-11-28 |
 |---|---|
 | ERP | Mandatory source channel and contact on new quotes; outcome with reason; contact history; agent API with token and audit log; Sales › Today's follow-up screen; quote PDF attached to the follow-up email; manual chapter in Portuguese, English and Spanish |
-| Agent | Running in a container on Oracle Cloud; the first real run saved 20 suggestions in the ERP; 9 rule tests |
+| Agent | Running in a container on Oracle Cloud; the first real run saved 20 suggestions in the ERP; 9 rule tests (22 on 2026-11-30, with the block list) |
 | WhatsApp bot | Three follow-up templates with quick-reply buttons (check-in, adjustment, closing) submitted to Meta for review; the button the customer taps already records the outcome |
 
 Every agent run ends with a one-line summary (queue, suggestions, missing contact, items summarized by AI, errors), which is the basis for measurement.
+
+*Update on 2026-12-13:* version 0.2.0 (2026-11-29) added governance before the agent runs on its own: its own secrets instead of the ERP's variables, a container with an unprivileged user, read-only and with capped memory and CPU, the AI library pinned to one version, and only the item description and unit go to the AI, never price or quantity. On 2026-11-30 the block list arrived: a customer who asked not to be contacted leaves the queue by customer, tax ID, quote or phone, and if the list is missing or has an invalid line the agent stops.
 
 ## 5. How it is measured
 

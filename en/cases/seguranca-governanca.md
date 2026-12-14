@@ -6,13 +6,13 @@ description: Case study of a full security audit of 13 applications and 7 sites 
 
 # Security and governance: the part nobody tells you about after you build
 
-**Period:** November and December 2026 · **Role:** audit, fixes, deployment and routine design, with Claude Code and subagents · **Status:** fixes in production since 2026-11-29; weekly, monthly and quarterly routine running; the routine closed 21 more items by 2026-12-05 (section 8) · **Updated:** 2026-12-05
+**Period:** November and December 2026 · **Role:** audit, fixes, deployment and routine design, with Claude Code and subagents · **Status:** fixes in production since 2026-11-29; weekly, monthly and quarterly routine running; the routine closed 21 more items by 2026-12-05 (section 8) · **Updated:** 2026-12-13
 
 > In one sentence: after shipping more than a dozen systems in a few weeks with AI agents, I stopped to audit all of them at once against the most common attacks on AI-generated code, found and fixed a critical flaw the same day, shipped the fixes to every system, shut down a server nobody remembered existed, and turned what I learned into a routine that runs on its own.
 
 ## 1. Context and problem
 
-In two months, the group put into production an ERP, two SaaS products (accounting and clinics), an AI legal product in pilot, a WhatsApp support hub with AI, a sales bot, a prospecting engine with two spin-offs, a management accounting system, websites and a tax legislation monitor. All built with AI agents, fast, with tests and careful deployment.
+In two months, the group put into production an ERP, two SaaS products (accounting and clinics), [Citacerta](citacerta.md), an AI legal product in pilot, a WhatsApp support hub with AI, a sales bot, a prospecting engine with two spin-offs, a management accounting system, websites and a tax legislation monitor. All built with AI agents, fast, with tests and careful deployment.
 
 Build speed creates a specific kind of risk: each system is born well, but nobody looks at all of them at the same time. A post about "the 8 attacks that take down AI-built systems" became a concrete question: **where do we stand, across all of them, today?**
 
@@ -40,7 +40,7 @@ flowchart LR
   B --> C1[Agent 1<br/>ERP]
   B --> C2[Agent 2<br/>accounting SaaS]
   B --> C3[Agent 3<br/>clinics SaaS]
-  B --> C4[Agent 4<br/>legal AI]
+  B --> C4[Agent 4<br/>Citacerta]
   B --> C5[Agent 5<br/>WhatsApp]
   B --> C6[Agent 6<br/>prospecting and others]
   B --> S[Server<br/>ports, ssh, firewall]
@@ -130,6 +130,8 @@ The audit ended with a list of medium and low severity items, each with an owner
 1. **Configuration applied on the server, but not in the container.** The proxy's file, mounted inside the container, stayed pinned to the old version after being copied over, and the reload "succeeded" with the old configuration. For 8 minutes the apps saw Cloudflare's IP instead of the visitor's. A check from the outside showed the difference; the rule now is to verify by reading the file inside the container.
 2. **The disaster drill did not come up on the first try.** The standby server's configuration was readable only by the administrator, and the app has run unprivileged since the audit. A security fix had silently broken the recovery path. That is exactly the kind of thing that only shows up in a drill.
 
+*Update on 2026-12-13:* since 2026-12-12 Cloudflare's free firewall has been on for the 17 zones behind the proxy, with rules that block automated scanning paths and a cap on login attempts before the request reaches the server.
+
 ## 9. Lessons
 
 - **Building fast is not the problem; not looking is.** AI agents speed up building and, with the right checklist, speed up auditing the same way: six systems read in parallel in minutes.
@@ -143,6 +145,6 @@ The audit ended with a list of medium and low severity items, each with an owner
 
 ## 10. Tools
 
-Claude Code with parallel subagents · gitleaks · npm audit · Caddy (headers, internal header stripping, rejecting Server Actions without Origin) · Docker with unprivileged users · Next.js 16 · PostgreSQL · rclone with encryption and Backblaze B2 with Object Lock · Cloudflare (DNS and proxy) · Healthchecks.io · Claude scheduled tasks.
+Claude Code with parallel subagents · gitleaks · npm audit · Caddy (headers, internal header stripping, rejecting Server Actions without Origin) · Docker with unprivileged users · Next.js 16 · PostgreSQL · rclone with encryption and Backblaze B2 with Object Lock · Cloudflare (DNS, proxy and firewall) · Healthchecks.io · Claude scheduled tasks.
 
 Reports and code stay private; I walk through the method, the audit checklist and the routine in interviews.

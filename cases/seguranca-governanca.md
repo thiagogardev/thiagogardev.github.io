@@ -5,13 +5,13 @@ description: Case de uma auditoria de segurança completa em 13 aplicações e 7
 
 # Segurança e governança: a parte que ninguém te conta depois de construir
 
-**Período:** novembro e dezembro de 2026 · **Papel:** auditoria, correção, publicação e desenho da rotina, com Claude Code e subagentes · **Estado:** correções em produção desde 29/11/2026; rotina semanal, mensal e trimestral ativa; a rotina fechou mais 21 pendências até 05/12/2026 (seção 8) · **Atualizado em:** 05/12/2026
+**Período:** novembro e dezembro de 2026 · **Papel:** auditoria, correção, publicação e desenho da rotina, com Claude Code e subagentes · **Estado:** correções em produção desde 29/11/2026; rotina semanal, mensal e trimestral ativa; a rotina fechou mais 21 pendências até 05/12/2026 (seção 8) · **Atualizado em:** 13/12/2026
 
 > Resumo em uma frase: depois de colocar no ar mais de uma dezena de sistemas em poucas semanas com agentes de IA, parei para auditar todos de uma vez contra os ataques mais comuns em código gerado por IA, achei e corrigi uma falha crítica no mesmo dia, publiquei as correções em todos os sistemas, desliguei um servidor que ninguém lembrava que existia e transformei o que aprendi numa rotina que roda sozinha.
 
 ## 1. Contexto e problema
 
-Em dois meses, o grupo passou a ter em produção um ERP, dois SaaS (contabilidade e clínicas), um produto de IA jurídica em piloto, uma central de atendimento por WhatsApp com IA, um robô de vendas, um motor de prospecção com dois derivados, uma contabilidade gerencial, sites e um monitor de legislação tributária. Tudo construído com agentes de IA, rápido, com testes e publicação cuidadosa.
+Em dois meses, o grupo passou a ter em produção um ERP, dois SaaS (contabilidade e clínicas), o [Citacerta](citacerta.md), produto de IA jurídica em piloto, uma central de atendimento por WhatsApp com IA, um robô de vendas, um motor de prospecção com dois derivados, uma contabilidade gerencial, sites e um monitor de legislação tributária. Tudo construído com agentes de IA, rápido, com testes e publicação cuidadosa.
 
 Velocidade de construção cria um tipo específico de risco: cada sistema nasce bem, mas ninguém olha todos ao mesmo tempo. Um post sobre "os 8 ataques que derrubam sistemas feitos com IA" virou a pergunta concreta: **em que pé estamos, em todos eles, hoje?**
 
@@ -39,7 +39,7 @@ flowchart LR
   B --> C1[Agente 1<br/>ERP]
   B --> C2[Agente 2<br/>SaaS contábil]
   B --> C3[Agente 3<br/>SaaS clínicas]
-  B --> C4[Agente 4<br/>IA jurídica]
+  B --> C4[Agente 4<br/>Citacerta]
   B --> C5[Agente 5<br/>WhatsApp]
   B --> C6[Agente 6<br/>prospecção e outros]
   B --> S[Servidor<br/>portas, ssh, firewall]
@@ -129,6 +129,8 @@ A auditoria terminou com uma lista de pendências de severidade média e baixa, 
 1. **Configuração aplicada no servidor, mas não no container.** O arquivo do proxy, montado dentro do container, ficou preso à versão antiga depois de copiado por cima, e o recarregamento "deu certo" com a configuração velha. Durante 8 minutos os apps viram o IP do Cloudflare no lugar do visitante. A conferência feita de fora mostrou a diferença; a regra agora é conferir lendo o arquivo dentro do container.
 2. **O ensaio de desastre não subiu de primeira.** A configuração do servidor reserva só podia ser lida pelo administrador, e o app roda sem privilégios desde a auditoria. Uma correção de segurança tinha quebrado, em silêncio, o caminho de recuperação. É exatamente o tipo de coisa que só aparece ensaiando.
 
+*Atualização em 13/12/2026:* desde 12/12/2026 o firewall gratuito do Cloudflare está ligado nas 17 zonas que passam pelo proxy, com regras que barram caminhos de varredura automática e um limite de tentativas no login antes de o pedido chegar ao servidor.
+
 ## 9. Lições
 
 - **Construir rápido não é o problema; deixar de olhar é.** Agentes de IA aceleram a construção e, com o roteiro certo, aceleram a auditoria do mesmo jeito: seis sistemas lidos em paralelo em minutos.
@@ -142,6 +144,6 @@ A auditoria terminou com uma lista de pendências de severidade média e baixa, 
 
 ## 10. Ferramentas
 
-Claude Code com subagentes em paralelo · gitleaks · npm audit · Caddy (cabeçalhos, remoção de cabeçalhos internos, recusa de Server Action sem Origin) · Docker com usuário sem privilégios · Next.js 16 · PostgreSQL · rclone com cifra e Backblaze B2 com Object Lock · Cloudflare (DNS e proxy) · Healthchecks.io · tarefas agendadas do Claude.
+Claude Code com subagentes em paralelo · gitleaks · npm audit · Caddy (cabeçalhos, remoção de cabeçalhos internos, recusa de Server Action sem Origin) · Docker com usuário sem privilégios · Next.js 16 · PostgreSQL · rclone com cifra e Backblaze B2 com Object Lock · Cloudflare (DNS, proxy e firewall) · Healthchecks.io · tarefas agendadas do Claude.
 
 Os relatórios e o código ficam privados; mostro o método, o roteiro de auditoria e a rotina em entrevista.

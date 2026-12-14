@@ -6,7 +6,7 @@ description: Case study of the custom management system for Trip Sound Auto Care
 
 # Trip Sound: replace the engine, keep the steering wheel
 
-**Period:** December 2026 to date · **Role:** concept, requirements with the shop, architecture, code, data migration and operations · **Status:** live in a test environment with the real data migrated; production cutover in preparation · **Updated:** 2026-12-07
+**Period:** December 2026 to date · **Role:** concept, requirements with the shop, architecture, code, data migration and operations · **Status:** live in a test environment with the real data migrated; production cutover in preparation · **Updated:** 2026-12-13
 
 > One-sentence summary: the shop had an ERP that stored everything and answered nothing; in three days it got its own system, with the same screen layout the team already used so nobody had to relearn anything, and with the question the counter asks most answered in one field: "what has been done to this car, and what is still under warranty?".
 
@@ -41,7 +41,7 @@ The promise to my partner was simple: *"show me the screens and functions you us
 | Before | After |
 |---|---|
 | Warranty: open the sales order screen, go two years back and hunt order by order | Type the plate and see everything done to the car, with the warranty end date of each item and its status ("under warranty", "expired") |
-| Plate as loose text in the notes | Vehicle record with plate, make, model, color, year, mileage and owners; the old plates were read from the notes during migration |
+| Plate as loose text in the notes | Vehicle record keyed by plate; since 2026-12-08 the vehicle window shows only plate, make, model and year. The old plates were read from the notes during migration |
 | Screens through remote desktop | Web system straight in the browser, on a computer or a phone; searches in tens of milliseconds |
 | Closed product | A request my partner sends as a WhatsApp voice note becomes a new screen the same day |
 | Data locked in by the vendor | 6,904 orders, 1,713 products and 2,230 customers since 2020 migrated from the official backup |
@@ -114,9 +114,17 @@ flowchart LR
 - **Messy data from the past has value.** The plate typed by hand into the notes looked like noise. Read carefully, it became the history of every car since 2020.
 - **Writing documentation finds defects.** While writing the technical documentation, two things turned up that the code did not do the way the text said. They were taken out of the text and went onto the fix list.
 
-## 7. Next steps
+## 7. Updates on 2026-12-08
+
+- **Records for the old cars:** 5,230 vehicle records filled with the model (most also with make and color) from the notes on old orders, without overwriting what was already filled in.
+- **Desktop app:** the system also opens in its own Windows app, downloadable from the shop's website.
+- **PIX at the point of sale:** a counter sale paid by PIX (Brazil's instant payment) comes in already settled in the bank account registered in the system.
+- **No sale without stock:** a product with no balance cannot go into a sales order or the point of sale.
+- **Inventory like the old system:** product records in the same 9 tabs, stock locations, product adjustment and the inventory reports.
+
+## 8. Next steps
 
 - Production cutover, timing the same operations before and after.
 - NFS-e (service invoices) and NFC-e in production.
 - Entering the warranty periods per product group, with the shop.
-- Migrating the old system's second database, with the full customer records and the financial data.
+- Migrating the old system's second database, with the full customer records and the financial data. *Partly done on 2026-12-08:* the customers and the record fields from the old system were imported; the financial database is still to do.

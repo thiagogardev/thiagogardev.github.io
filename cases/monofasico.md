@@ -1,11 +1,11 @@
 ---
 title: "Motor tributário com fonte oficial: PIS/COFINS monofásico no Simples"
-description: Case do motor que decide, item a item da nota fiscal, se a venda é de produto com PIS/COFINS monofásico, sempre com a lei e o artigo que sustentam a decisão. Tabela oficial conferida pelo CST da compra, dúvida tratada como "a confirmar" e não como palpite, PGDAS-D com a qualificação certa e relatório de recuperação de 60 meses. No ar no Escrituro 0.65.0, com a parte pura publicada em código aberto.
+description: Case do motor que decide, item a item da nota fiscal, se a venda é de produto com PIS/COFINS monofásico, sempre com a lei e o artigo que sustentam a decisão. Tabela oficial conferida pelo CST da compra, dúvida tratada como "a confirmar" e não como palpite, PGDAS-D com a qualificação certa e relatório de recuperação de 60 meses. No ar no Escrituro desde a 0.65.0 (14/11/2026), hoje na 0.87.0, com a parte pura publicada em código aberto.
 ---
 
 # Motor tributário com fonte oficial: PIS/COFINS monofásico no Simples
 
-**Período:** novembro de 2026 · **Papel:** levantamento das normas, regra de decisão, código, testes com notas reais e publicação · **Estado:** no ar no [Escrituro](escrituro.md) 0.65.0 desde 14/11/2026; a classificação e o cálculo da recuperação publicados como [ferramenta de código aberto](https://github.com/thiagogardev/monofasico-br)
+**Período:** novembro de 2026 · **Papel:** levantamento das normas, regra de decisão, código, testes com notas reais e publicação · **Estado:** no ar no [Escrituro](escrituro.md) desde a 0.65.0 (14/11/2026), hoje na 0.87.0; a classificação e o cálculo da recuperação publicados como [ferramenta de código aberto](https://github.com/thiagogardev/monofasico-br)
 
 > Resumo em uma frase: a empresa do Simples que revende pneu, autopeça, remédio ou cosmético costuma pagar PIS e COFINS duas vezes sobre o mesmo produto; construí o motor que marca cada item vendido como **sim, não ou a confirmar**, sempre com a lei e o artigo, leva a marca até a declaração do Simples e calcula o que dá para recuperar dos últimos cinco anos.
 
@@ -100,7 +100,7 @@ O motor é determinístico de propósito: a regra é lei, e lei não se resolve 
 - **Bebidas frias** continuam "a confirmar" até haver confirmação em fonte oficial do tratamento no PGDAS-D.
 - **Fabricante e importador** também separam a receita, mas pagam o PIS e a COFINS concentrados por DARF, fora do Simples. O sistema avisa e não calcula esse DARF.
 - **2027:** a Res. CGSN 190/2026 cria a IBS/CBS monofásica. A tabela por vigência está pronta para receber a nova lista quando a regulamentação fechar.
-- **Vigilância das fontes:** ligar a tabela ao [monitor de legislação](icms-st.md), para que uma mudança na lei ou na tabela do SPED vire alerta com fonte e data.
+- **Vigilância das fontes:** ligar a tabela ao [monitor de legislação](icms-st.md), para que uma mudança na lei ou na tabela do SPED vire alerta com fonte e data. *Atualização em 13/12/2026:* feito em parte. O item entrou na vigia de conformidade do Escrituro, que acompanha as notícias da Receita e o portal do SPED duas vezes por semana; a última conferência contra a fonte oficial foi em 04/12/2026, sem mudança.
 
 ## 10. Stack e código
 

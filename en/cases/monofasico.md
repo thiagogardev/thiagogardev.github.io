@@ -1,12 +1,12 @@
 ---
 title: "A tax engine with an official source: single-stage PIS/COFINS under Simples Nacional"
-description: Case study of the engine that decides, item by item on each invoice, whether a sale is of a product with single-stage (monophasic) PIS/COFINS, always with the law and article behind the decision. Official table cross-checked against the supplier's tax code, doubt treated as "to be confirmed" rather than a guess, the right flags on the tax return and a 60-month refund report. Live in Escrituro 0.65.0, with the pure part published as open source.
+description: Case study of the engine that decides, item by item on each invoice, whether a sale is of a product with single-stage (monophasic) PIS/COFINS, always with the law and article behind the decision. Official table cross-checked against the supplier's tax code, doubt treated as "to be confirmed" rather than a guess, the right flags on the tax return and a 60-month refund report. Live in Escrituro since 0.65.0 (2026-11-14), now at 0.87.0, with the pure part published as open source.
 lang: en
 ---
 
 # A tax engine with an official source: single-stage PIS/COFINS under Simples Nacional
 
-**Period:** November 2026 · **Role:** research of the rules, decision logic, code, tests on real invoices and publishing · **Status:** live in [Escrituro](escrituro.md) 0.65.0 since 2026-11-14; the classification and the refund arithmetic published as an [open-source tool](https://github.com/thiagogardev/monofasico-br)
+**Period:** November 2026 · **Role:** research of the rules, decision logic, code, tests on real invoices and publishing · **Status:** live in [Escrituro](escrituro.md) since 0.65.0 (2026-11-14), now at 0.87.0; the classification and the refund arithmetic published as an [open-source tool](https://github.com/thiagogardev/monofasico-br)
 
 > One-sentence summary: small Brazilian businesses that resell tires, auto parts, medicines or cosmetics often pay the same federal contributions twice on the same product; I built the engine that flags each item sold as **yes, no or to be confirmed**, always with the law and article, carries the flag to the tax return and computes what can be recovered from the last five years.
 
@@ -101,7 +101,7 @@ It is the same contract as the table: the source field of each group and the "to
 - **Cold beverages** stay "to be confirmed" until an official source confirms their treatment on the PGDAS-D.
 - **Manufacturers and importers** also segregate the revenue, but pay the concentrated PIS and COFINS separately, outside Simples Nacional. The system warns and does not compute that payment.
 - **2027:** CGSN Resolution 190/2026 creates a monophasic IBS/CBS. The table is versioned by effective date and ready for the new list once the rules are final.
-- **Watching the sources:** connect the table to the [legislation monitor](icms-st.md), so a change in the law or in the SPED table becomes an alert with source and date.
+- **Watching the sources:** connect the table to the [legislation monitor](icms-st.md), so a change in the law or in the SPED table becomes an alert with source and date. *Update on 2026-12-13:* partly done. The item joined Escrituro's compliance watch, which follows the Federal Revenue news and the SPED portal twice a week; the last check against the official source was on 2026-12-04, with no change.
 
 ## 10. Stack and code
 

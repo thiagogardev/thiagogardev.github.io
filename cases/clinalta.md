@@ -1,6 +1,11 @@
+---
+title: "Clinalta: do mercado ao produto em um dia"
+description: Case do Clinalta, sistema de gestão para consultórios e clínicas de até 20 profissionais. Pesquisa com fontes datadas, definição de produto e uma fase de fundação testada, construídas em um único dia com agentes de IA sob direção humana, e o que o produto virou até dezembro de 2026, com prontuário, financeiro fiscal do médico, convênios TISS, teleconsulta, IA e apps nas lojas.
+---
+
 # Clinalta: do mercado ao produto em um dia
 
-**Período:** novembro de 2026 até hoje · **Papel:** idealização, direção da pesquisa, arquitetura, código e verificação · **Estado:** no ar em app.clinalta.com.br desde 05/11/2026; Fase 1 (prontuário) em construção
+**Período:** novembro de 2026 até hoje · **Papel:** idealização, direção da pesquisa, arquitetura, código e verificação · **Estado:** no ar desde 05/11/2026; prontuário, financeiro, convênios TISS, teleconsulta e IA em produção; apps na App Store e no Google Play
 
 > Resumo em uma frase: em um único dia de trabalho, saí de uma pergunta ("dá para construir um sistema de gestão para clínicas melhor que os do mercado?") para um produto com nome, domínios registrados, pesquisa de mercado com fontes datadas, definição de produto e a primeira fase do sistema funcionando, testada e versionada.
 
@@ -39,7 +44,7 @@ A briga no consultório brasileiro não é por função. Todos os líderes têm 
 | Achado | Evidência (04/11/2026) | O que muda no produto |
 |---|---|---|
 | Três grupos dominam o consultório | Cada um usa o software como porta de entrada para outro negócio (educação médica, marketplace de agendamento, marketing) | Competir pela relação com o cliente, não pelo subsídio |
-| Preço de R$ 89 a R$ 299 por profissional ao mês | Planos escalonados; WhatsApp, assinatura digital e IA cobrados à parte como complementos | Plano único, público, tudo incluso |
+| Preço de R$ 89 a R$ 299 por profissional ao mês | Planos escalonados; WhatsApp, assinatura digital e IA cobrados à parte como complementos | Plano único, tudo incluso |
 | Reclamações são sobre confiança | Nos canais públicos de reclamação: prontuário bloqueado por pendência de centavos, impossibilidade de exportar prontuários ao sair, resposta em mais de duas semanas | Nunca bloquear dados; exportação total a um clique; suporte com prazo |
 | Instabilidade é a dor número um | 51% dos médicos sofrem lentidão ou queda todo mês (Black Book 2025) | App instalável tolerante a queda de rede, página em menos de 1 s |
 | Falta e glosa pesam no caixa | 48% das clínicas citam a falta do paciente como maior desafio; glosa inicial de 7,3% (ANS) | Confirmação pela API oficial do WhatsApp e checagem anti-glosa na recepção |
@@ -53,15 +58,15 @@ Uma lição de processo: a pesquisa com fontes datadas evitou duas decisões err
 Oito princípios inegociáveis, cada um ligado a uma dor comprovada e com uma meta medível. Entraram na definição antes da primeira linha de código.
 
 - **Nunca bloquear o prontuário por cobrança.** Inadimplência reduz a conta a modo leitura com exportação. A guarda legal é de 20 anos; o dado é do médico, não do sistema.
-- **Exportação total a um clique.** Pacientes, agenda, consentimentos, auditoria e acessos em CSV, sem pedir ao suporte. Prontuário em PDF assinado e FHIR nas próximas fases.
-- **Preço único e público**, cobrado só por profissional de saúde; recepção e contador sem custo. Custos de terceiros repassados a custo e visíveis na fatura.
+- **Exportação total a um clique.** Pacientes, agenda, consentimentos, auditoria e acessos em CSV, sem pedir ao suporte. A evolução assinada sai em PDF desde 20/11/2026; FHIR segue no roteiro.
+- **Preço simples, sem módulos avulsos**, cobrado só por profissional de saúde (a tabela vai na proposta); recepção e contador sem custo. Custos de terceiros repassados a custo e visíveis na fatura.
 - **Poucos cliques, com meta.** Agendar em 3, finalizar consulta com receita assinada em 5, receber e emitir recibo em 2.
 - **Tolerante a queda de rede.** Agenda do dia e prontuários dos agendados em cache; o que for escrito sem rede entra numa fila e sobe depois, sem sobrescrever.
 - **Conformidade nativa.** Assinatura ICP-Brasil, CPF nos documentos, consentimento para CID, termos de teleconsulta e de IA fazem parte do fluxo, não de módulo pago.
 - **IA sempre revisada.** Transcrição e rascunho da evolução só com consentimento registrado, nunca sugestão de diagnóstico ao paciente, para o produto não virar software como dispositivo médico (RDC 657/2022).
 - **Suporte humano com prazo.** Resposta no mesmo dia útil e ajuda em toda tela.
 
-Duas decisões de escopo: começar por consultórios e clínicas de até 20 profissionais, e deixar odontologia fora, porque é um mercado à parte com seus próprios líderes.
+Duas decisões de escopo: começar por consultórios e clínicas de até 20 profissionais, e deixar odontologia fora, porque é um mercado à parte com seus próprios líderes. A segunda foi revista: uma pesquisa própria do mercado odontológico mostrou que as dores eram as mesmas (cobrança, bloqueio e exportação), e em 15/11/2026 a odontologia entrou como módulo ativado por clínica, dentro do mesmo sistema.
 
 ## 5. O que foi construído na Fase 0
 
@@ -79,21 +84,7 @@ A fundação: tudo o que as outras fases vão usar e que uma clínica já conseg
 | Auditoria | Toda alteração campo a campo; registro de quem abriu cada ficha com finalidade (LGPD art. 37); exportação em CSV | Auditoria reaproveitada; acesso ao prontuário e exportação novos |
 | Infra | PWA instalável, rota de saúde, Docker com Postgres e backup diário, ajuda por capítulo, clínica de demonstração | Reaproveitado |
 
-### Telas da clínica de demonstração
-
-Os dados abaixo são fictícios, gerados pelo script de demonstração do sistema.
-
-![Painel do dia: marcados, confirmados, na recepção, atendidos e faltas de hoje](../assets/clinalta/painel.png)
-
-*Painel do dia. Os indicadores são calculados sobre a agenda da clínica ativa.*
-
-![Agenda do dia por profissional, com o fluxo de cada atendimento](../assets/clinalta/agenda.png)
-
-*Agenda do dia por profissional, em blocos de 15 minutos. Cada atendimento mostra o estágio do fluxo: finalizado, faltou, na recepção, confirmado, agendado.*
-
-![Ficha de paciente com dados cadastrais, próximos agendamentos e consentimentos versionados](../assets/clinalta/paciente.png)
-
-*Ficha de paciente. Os consentimentos são versionados por tipo, com a norma que os exige; abrir a ficha grava quem acessou e com que finalidade.*
+As telas do sistema como ele está hoje ficam na seção 7.
 
 ### Conformidade embutida
 
@@ -106,11 +97,11 @@ A pesquisa levantou 22 normas e as transformou em requisitos de software, classi
 | LGPD art. 14 §1 | Consentimento específico do responsável para menores | Responsável legal no cadastro; consentimento registrado como dado pelo responsável; aviso na ficha de menor sem responsável |
 | Res. CFM 2.381/2024 | CPF do paciente e RQE do médico nos documentos; CID só por pedido do paciente | CPF validado por dígito; RQE e CBO no cadastro do profissional; consentimento "CID em documento" como tipo próprio |
 | Res. CFM 1.821/2007 e Lei 13.787/2018 | Guarda do prontuário por 20 anos | Nada se apaga: pacientes e agendamentos são inativados ou cancelados, nunca excluídos |
-| Res. CFM 2.454/2026 | Paciente informado e podendo recusar IA; uso registrado | Consentimento "gravação e IA" já no catálogo, para a Fase 3 |
+| Res. CFM 2.454/2026 | Paciente informado e podendo recusar IA; uso registrado | Consentimento "gravação e IA" no catálogo desde a Fase 0 e exigido pelo rascunho da evolução com IA desde 20/11/2026 |
 
-## 6. Depois do primeiro dia: no ar e a Fase 1 em andamento
+## 6. Depois do primeiro dia: no ar e as fases seguintes
 
-A Fase 0 entrou em produção no dia seguinte, e a Fase 1 começou pelo que mais pesa para o médico: o prontuário. Cada entrega saiu com teste, nota datada na ajuda e backup antes da troca.
+A Fase 0 entrou em produção no dia seguinte, e a Fase 1 começou pelo que mais pesa para o médico: o prontuário. Cada entrega saiu com teste, nota datada na ajuda e backup antes da troca. A tabela abaixo cobre os primeiros dez dias; o que veio depois está na seção 7.
 
 | Data | Entrega |
 |---|---|
@@ -118,7 +109,7 @@ A Fase 0 entrou em produção no dia seguinte, e a Fase 1 começou pelo que mais
 | 05/11/2026 | No ar em app.clinalta.com.br, com domínio, certificado, backup diário e restauração testada (dump restaurado num banco novo, com as mesmas tabelas e os 14.233 códigos da CID-10). No mesmo dia: fila de espera da recepção, tarefas com prazo e responsável e atalhos de teclado |
 | 09/11/2026 | Marca depositada no INPI, classe 42 |
 | 12/11/2026 | Servidor no Brasil: o sistema passou a rodar numa VM na Oracle Cloud em São Paulo. Ajuda por tela (F1 abre a explicação da tela atual, com busca no manual) |
-| 12/11/2026 | Prescrição pela Memed integrada ao atendimento, em homologação (detalhes abaixo) |
+| 12/11/2026 | Prescrição pela Memed integrada ao atendimento, em homologação; chaves de produção desde 20/11/2026 (detalhes abaixo) |
 | 13/11/2026 | Prontuário com linha do tempo única do paciente: evoluções, receitas, anexos e atendimentos, com filtro por tipo |
 | 13/11/2026 | Evolução por modelo: 7 modelos (SOAP, texto livre e cinco especialidades), com CID-10; o rascunho se salva sozinho e fica guardado no aparelho se a internet cair |
 | 13/11/2026 | Anexos no prontuário (PDF e imagem, até 10 MB), incluídos no backup diário; enviado por engano fica marcado, nunca apagado |
@@ -137,9 +128,50 @@ A exportação leva todas as versões com o hash, para que a clínica possa conf
 
 ### Prescrição pela Memed, dita com honestidade
 
-O médico clica em Prescrever no atendimento, a Memed abre com o paciente preenchido (inclusive o endereço que a Anvisa exige junto com o CPF), e a receita emitida fica gravada no atendimento e na linha do tempo; receita excluída na Memed fica marcada, nunca some. A integração roda no ambiente de homologação da Memed: **as receitas ainda não têm valor legal**, e só terão quando as chaves de produção forem liberadas. Integrar em vez de construir resolve desde já a receita de controlados, que a Memed cobre; a prescrição própria, com numeração SNCR, ficou para a Fase 3.
+O médico clica em Prescrever no atendimento, a Memed abre com o paciente preenchido (inclusive o endereço que a Anvisa exige junto com o CPF), e a receita emitida fica gravada no atendimento e na linha do tempo; receita excluída na Memed fica marcada, nunca some. A integração começou no ambiente de homologação da Memed, em que **as receitas não têm valor legal**, e o case, a ajuda e o site disseram isso com as mesmas palavras até a troca: desde 20/11/2026 ela roda com as chaves de produção. Integrar em vez de construir resolveu a receita de controlados, que a Memed cobre. A prescrição própria, com numeração SNCR, estava prevista para a Fase 3 e saiu do roteiro em 19/11/2026, na lista do que não fazer.
 
-## 7. Números
+## 7. Onde o Clinalta está hoje
+
+Entre 14/11 e 13/12/2026, o Clinalta deixou de ser um prontuário com receita em homologação e virou o que a pesquisa de lacunas de 19/11 apontou como tese: o sistema que fecha o mês do médico. Dez frentes resumem o estado em 13/12/2026.
+
+1. **Teleconsulta por vídeo (20/11).** Servidor de vídeo LiveKit próprio, sem plataforma de terceiros no meio; testada com celular e computador, inclusive trocando de rede no meio da chamada.
+2. **IA na consulta, conforme a Res. CFM 2.454/2026.** Rascunho da evolução a partir da transcrição, só com o consentimento do paciente e com revisão obrigatória do médico antes de finalizar, também na sala da teleconsulta (20/11); relatório médico com IA (22/11); teto diário de gasto com IA, que suspende as chamadas quando é atingido (03/12).
+3. **Documentos com assinatura ICP-Brasil em nuvem.** Atestado, comparecimento, pedido de exames, relatório e encaminhamento em PDF, com motor de assinatura próprio (20/11) e QR com código para validação pública do documento (22/11). A assinatura em produção espera as credenciais dos prestadores de assinatura em nuvem; até lá, o documento sai para imprimir.
+4. **Fechamento do mês do médico.** Pix com QR, recibo e lote do Receita Saúde, livro-caixa e prévia do carnê-leão (19/11); contas a pagar, fluxo de caixa e conciliação com o extrato OFX (22/11); pacote do mês para o contador.
+5. **NFS-e no Emissor Nacional (19 a 21/11).** Nota por pagamento, com o grupo IBS/CBS da reforma, e ponte com o [Escrituro](escrituro.md): o escritório de contabilidade busca o financeiro do mês sem nenhum dado clínico.
+6. **Convênios TISS 4.03.00 (21/11).** Guias e lotes validados contra o XSD oficial, glosas, repasse aos profissionais e guia odontológica.
+7. **WhatsApp oficial (15 a 24/11).** Lembrete na véspera e dois dias antes, lista de espera que oferece sozinha o horário vago, agendamento online com sinal por Pix, aviso de receita a renovar e mensagens de retorno, aniversário e pesquisa, cada uma com o seu termo de consentimento.
+8. **Odontologia (15 a 22/11).** Odontograma, orçamento com aprovação parcial e pelo celular, periograma, ordens do laboratório de prótese, radiografias com visualizador e biossegurança pela RDC 1.002/2025.
+9. **Apps nativos.** iOS e Android a partir do mesmo código em Expo; na App Store desde 24/11/2026 (versão 1.0 em 25/11) e no Google Play desde 21/11/2026.
+10. **Qualidade e segurança.** Teste de ponta a ponta e teste de produção a cada publicação (20/11); verificação em duas etapas obrigatória para administradores e profissionais, e gravação no prontuário só por quem tem vínculo de atendimento com o paciente (29/11 a 03/12); painel de valor "O que o Clinalta fez pela clínica", com faltas evitadas pelo lembrete, vagas recuperadas e recibos emitidos (13/12).
+
+Em 13/12/2026 entraram no site duas ferramentas gratuitas e públicas, em clinalta.com.br/ferramentas: a calculadora do carnê-leão do mês e do ano e o gerador do arquivo de lote do Receita Saúde. Rodam no navegador, sem enviar dados, com o mesmo código de cálculo do sistema.
+
+### Telas da clínica de demonstração
+
+Os dados das telas abaixo são fictícios, do ambiente local de demonstração, capturados em dezembro de 2026.
+
+![Financeiro, aba Recebimentos de 2026: recebido no período, a receber, parcelas vencidas e recibos do Receita Saúde a emitir](../assets/clinalta/financeiro.png)
+
+*Financeiro, aba Recebimentos (2026). Os cartões mostram o recebido no período (R$ 8.816,68), o que falta receber, as parcelas vencidas e quatro recibos do Receita Saúde a emitir, com aviso no topo e o link Gerar o lote. Cada pagamento traz a forma (Pix, cartão, dinheiro), a situação e a coluna Receita Saúde (recibo a emitir ou sem recibo). As abas seguem por Contas a pagar, Fluxo de caixa, Conciliação, Pacotes, Receita Saúde, Livro-caixa, Carnê-leão, Nota fiscal, DMED e Contador.*
+
+![Receita Saúde: emissão em lote, alerta de prazo e lista de recibos a emitir de um profissional em 2026](../assets/clinalta/receita-saude.png)
+
+*Receita Saúde. A tela explica a emissão em lote (até 1.000 recibos por arquivo, importado no Carnê-Leão Web do e-CAC) e alerta que os recibos retroativos vão até o fim de fevereiro, sob multa. A lista "a emitir" filtra por profissional e ano (aqui, um médico de ocupação 225 em 2026), tem o botão Gerar lote, marca a situação "Pronto, atrasado" e aponta a linha em que falta o CPF antes de gerar o arquivo.*
+
+![Relatórios do gestor de novembro de 2026: entrou, resultado, atendimentos, faltas e tabela de faturamento e resultado](../assets/clinalta/relatorios.png)
+
+*Relatórios do gestor, novembro de 2026: entrou R$ 8.816,68, resultado de R$ 2.318,18, 24 atendimentos, 2,6% de faltas, valor médio por atendimento e pacientes novos. A tabela de faturamento e resultado separa particular recebido, convênio pago, repasse, despesas do livro-caixa e glosas. Os botões imprimem, baixam a planilha e abrem o painel "O que o Clinalta fez pela clínica".*
+
+![Prontuário de um paciente fictício de 7 anos com alergias, evolução, vacinas em atraso, sinais vitais e exames](../assets/clinalta/prontuario.png)
+
+*Prontuário de um paciente fictício de 7 anos. Abas de fotos clínicas, orçamento, mapa de aplicação, vacinas (com aviso de atraso) e ficha do paciente; alergias no topo; nova evolução, que só o profissional de saúde escreve, e guarda de anexos; vacinas atrasadas; sinais vitais e medidas com classificação pela idade (peso, altura, IMC, eutrofia); resultados de exames.*
+
+![Odontologia: orçamentos em aberto e vencidos, tratamentos em andamento e trabalhos no laboratório](../assets/clinalta/odonto.png)
+
+*Odontologia, orçamentos e tratamentos. Cartões de orçamentos em aberto, vencidos sem resposta, tratamentos em andamento e trabalhos no laboratório; novo orçamento por paciente; orçamentos em aberto com a validade vencida; tratamentos em andamento "Aprovado em parte". Os botões levam à comissão, ao laboratório, à biossegurança e aos relatórios.*
+
+## 8. Números
 
 No primeiro dia, 4 de novembro de 2026, entre a primeira pergunta e o commit inicial:
 
@@ -170,30 +202,43 @@ Dez dias depois, em 14 de novembro de 2026, recontado no repositório:
 | Modelos de evolução | 7 |
 | Códigos da CID-10 embutidos | 14.233 |
 
-O que não está feito, dito com a mesma clareza: a prescrição pela Memed ainda está em homologação e as receitas não têm valor legal até a liberação das chaves de produção; faltam a assinatura digital da evolução e os documentos assinados com certificado ICP-Brasil (atestado, pedido de exame, encaminhamento), o financeiro com Pix, o recibo Receita Saúde e o WhatsApp da clínica; e o CPF ainda fica em claro no banco (a cifra existe e protege, por enquanto, só o segredo da verificação em duas etapas).
+Hoje, em 13 de dezembro de 2026, recontado no repositório:
 
-## 8. Lições
+| Medida | Valor |
+|---|---|
+| Commits | 140 |
+| Arquivos versionados | 957 |
+| Linhas de TypeScript | 92.538 |
+| Tabelas no banco | 89 |
+| Migrations | 58 |
+| Telas e rotas | 227 (145 telas e 82 rotas de servidor) |
+| Asserções automatizadas | 4.166, em 70 suítes |
+| Teste de ponta a ponta no navegador | 130 verificações, mais o teste de produção a cada publicação |
+
+O que não está feito, dito com a mesma clareza: a assinatura ICP-Brasil em nuvem está pronta no sistema, mas espera as credenciais de produção dos prestadores de assinatura, e até lá os documentos saem para imprimir; a DMED já soma os valores por responsável e beneficiário e gera a planilha, mas ainda não gera o arquivo oficial de importação, porque o leiaute do ano não foi publicado; e a NFS-e passou no esquema da Sefin em produção restrita, mas ainda não autorizou uma nota com certificado real.
+
+## 9. Lições
 
 - **Fuso horário é requisito, não detalhe.** O servidor de produção roda em UTC; "hoje" e "08:30" mudam de dia se calculados no fuso do processo. Uma biblioteca de datas calcula tudo em São Paulo, com teste que prova que 22:30 em SP ainda é o mesmo dia.
 - **Fonte bloqueada vira lacuna declarada.** Sites de vários fornecedores recusaram o acesso automatizado. Os preços deles ficaram marcados como "fonte terciária, com data" e não como oficiais.
 - **Nome genérico é dívida.** O primeiro impulso foi um nome de categoria, que mistura idiomas e dificilmente passaria no INPI. A escolha final saiu de critérios (curto, pronunciável, que caiba num ícone, com .com.br livre), 150 candidatos verificados automaticamente no Registro.br e um racional, não um gosto.
 - **Pesquisa com data evita decisões caras.** Duas normas que eu daria como certas estavam erradas na minha cabeça; a pesquisa corrigiu antes do código.
-- **Integrar antes de construir, e dizer o estado real.** A prescrição pela Memed resolveu os controlados sem esperar a prescrição própria, mas a integração em homologação não tem valor legal. O case, a ajuda e o roteiro dizem isso com as mesmas palavras.
+- **Integrar antes de construir, e dizer o estado real.** A prescrição pela Memed resolveu os controlados sem esperar a prescrição própria. Enquanto a integração esteve em homologação, sem valor legal, o case, a ajuda e o site disseram isso com as mesmas palavras; as chaves de produção chegaram em 20/11/2026.
 
-## 9. Próximos passos
+## 10. Roteiro: entregue e o que falta
 
-Cinco fases, cada uma com critério de pronto verificável e sem datas prometidas. Cada fase só começa com a anterior em uso real.
+Cinco fases, cada uma com critério de pronto verificável e sem datas prometidas. Os portões continuam os mesmos e só contam com uso real; a primeira clínica piloto está em produção desde 18/11/2026.
 
 1. **Fase 0, fundação (no ar desde 05/11/2026).** Publicada com domínio, backup e restauração testada; marca depositada no INPI. Portão cumprido: a clínica de demonstração agenda, cadastra e vê a auditoria em produção.
-2. **Fase 1, MVP para consultório particular (em construção).** Feito: prontuário com linha do tempo, SOAP e modelos por especialidade, CID-10 com busca, versões imutáveis com hash encadeado, anexos e prescrição pela Memed em homologação. Falta: documentos assinados com certificado digital e validados no ITI, receitas com valor legal (chaves de produção da Memed), financeiro simples com Pix, recibo Receita Saúde por recebimento, WhatsApp oficial e leitura completa sem rede. Portão: um consultório real usa por 30 dias sem perder nenhum atendimento.
-3. **Fase 2, clínicas e convênios.** Guias TISS validadas, lotes, glosas e recurso; NFS-e nacional; DMED; repasse médico; portal do paciente; recall e NPS. Portão: um mês fechado numa clínica com convênio, lote aceito pela operadora e repasse conferido pelo contador.
-4. **Fase 3, IA, teleconsulta, BI e estoque.** Transcrição ambiente com termo e registro; teleconsulta; prescrição própria com numeração SNCR; painéis de falta, glosa e DRE. Portão: médico piloto aprova o rascunho de IA em 20 consultas com edição mínima.
-5. **Fase 4, certificação e ecossistema.** Preparação SBIS, RNDS em FHIR, API pública, agente de WhatsApp, CID-11.
+2. **Fase 1, MVP para consultório particular (entregue).** Prontuário com linha do tempo, SOAP e modelos por especialidade, CID-10 com busca, versões imutáveis com hash encadeado, anexos, evolução assinada, documentos com validação por QR, prescrição pela Memed com chaves de produção, financeiro com Pix, recibo e lote do Receita Saúde, WhatsApp oficial e agenda que funciona sem internet; a leitura do prontuário sem rede ainda não foi feita. Portão: um consultório real usa por 30 dias sem perder nenhum atendimento.
+3. **Fase 2, clínicas e convênios (entregue).** Guias TISS validadas, lotes, glosas, NFS-e nacional, repasse aos profissionais, área do paciente, retorno e pesquisa NPS; a DMED soma e gera a planilha, e o arquivo oficial espera o leiaute do ano. Portão: um mês fechado numa clínica com convênio, lote aceito pela operadora e repasse conferido pelo contador.
+4. **Fase 3, IA, teleconsulta, BI e estoque (entregue).** Rascunho da evolução e relatório com IA, com termo e registro; teleconsulta; relatórios do gestor com faltas, glosas e resultado; estoque de insumos com lote e validade. A prescrição própria com numeração SNCR saiu do roteiro em 19/11/2026. Portão: médico piloto aprova o rascunho de IA em 20 consultas com edição mínima.
+5. **Fase 4, certificação e ecossistema.** A certificação SBIS também foi para a lista do que não fazer em 19/11/2026 (é voluntária e rara no segmento). Falta: RNDS em FHIR e CID-11.
 
-## 10. Stack
+## 11. Stack
 
-Next.js 16 com server actions · React 19 · TypeScript · Tailwind 4 · Drizzle ORM · PGlite em desenvolvimento e PostgreSQL em produção · Docker numa VM ARM na Oracle Cloud em São Paulo, atrás do Caddy. Convenções herdadas do grupo: dinheiro em centavos, datas sempre no fuso de São Paulo, toda tabela com o id da clínica, toda ação grava auditoria, nada se apaga.
+Next.js 16.4 com server actions · React 19 · TypeScript · Tailwind 4 · Drizzle ORM · PGlite em desenvolvimento e PostgreSQL em produção · Docker numa VM ARM na Oracle Cloud em São Paulo, atrás do Cloudflare e do Caddy · LiveKit próprio para o vídeo da teleconsulta · apps nativos para iOS e Android em Expo (React Native). Convenções herdadas do grupo: dinheiro em centavos, datas sempre no fuso de São Paulo, toda tabela com o id da clínica, toda ação grava auditoria, nada se apaga.
 
-## 11. Código
+## 12. Código
 
 O repositório é privado: o produto é comercial e lida com dados de saúde. Pode ser apresentado em entrevista ou avaliação acadêmica com a clínica de demonstração. Documentos de definição do produto e de arquitetura existem no repositório e seguem este case.

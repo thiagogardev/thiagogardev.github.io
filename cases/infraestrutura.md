@@ -123,7 +123,7 @@ Depois da segunda migração, a AWS ficou como reserva parada, com os bancos da 
 
 Os três passos que estavam aqui em novembro foram feitos: alerta de falha para cada rotina de backup (20/11/2026), restauração mensal automática (20/11/2026) e o primeiro ensaio de queda do principal (05/12/2026). Os próximos:
 
-1. **Repetir o ensaio nos outros sistemas com dados de clientes** (clínicas, ERP e o produto jurídico), um roteiro por sistema.
+1. **Repetir o ensaio nos outros sistemas com dados de clientes** (clínicas, ERP e o [Citacerta](citacerta.md)), um roteiro por sistema.
 2. **Ensaiar a ponta final**: proxy, certificado e troca de DNS para o reserva, com um subdomínio de teste.
 3. **Refazer a cada semestre** e sempre que a forma de backup mudar.
 

@@ -5,7 +5,7 @@ description: Case do robô de WhatsApp da Acoplin, fabricante de mangueiras e en
 
 # Robô de vendas no WhatsApp: o lead do anúncio chega ao consultor já qualificado
 
-**Período:** novembro de 2026 · **Papel:** levantamento das regras com o comercial, arquitetura, código, integração com a Meta e operação · **Estado:** no ar desde 14/11/2026; primeiros clientes reais em 15/11/2026
+**Período:** novembro de 2026 até hoje · **Papel:** levantamento das regras com o comercial, arquitetura, código, integração com a Meta e operação · **Estado:** no ar desde 14/11/2026; primeiros clientes reais em 15/11/2026
 
 > Resumo em uma frase: os anúncios do Meta da Acoplin traziam conversas que eu respondia à mão, sempre com as mesmas perguntas; agora um robô faz essas perguntas, confere a empresa na Receita e me entrega o pedido pronto para cotar, e o primeiro cliente real chegou ao pedido em 4 minutos, sem ninguém tocar no celular.
 
@@ -28,7 +28,7 @@ A regra que definiu o projeto: **o robô qualifica, mas não cota.** Preço depe
 | Primeiro cliente real vindo de anúncio | menos de 1 hora depois de o robô ficar pronto |
 | Tempo do primeiro cliente até o pedido qualificado | 4 minutos |
 | Prazo prometido ao cliente | cotação em até 1 hora no horário comercial |
-| Suítes de teste | 5 (fluxo com 28 casos, WhatsApp, prazos, login e e-mail) |
+| Suítes de teste | 8 em 13/12/2026 (5 no lançamento: fluxo com 28 casos, WhatsApp, prazos, login e e-mail) |
 
 No primeiro dia, duas pessoas vieram dos anúncios. Uma respondeu tudo e virou pedido com protocolo: produto, bitola, metragem, documento e entrega, sem intervenção. A outra parou na quantidade, e o painel mostra exatamente onde.
 
@@ -70,7 +70,7 @@ A qualquer momento, "consultor" passa para uma pessoa com o que já foi respondi
 
 ## 5. Decisões de engenharia
 
-- **Número novo só para os anúncios, não o número de sempre.** A outra opção era pôr o número principal da empresa na API em modo de coexistência, o que exigia virar provedor de tecnologia na Meta e tirava o WhatsApp do computador. Com um número novo, o número principal não mudou para clientes antigos, site, catálogo e notas fiscais, e o robô ficou com um portfólio e um app próprios, sem análise da Meta.
+- **Número novo só para os anúncios, não o número de sempre.** A outra opção era pôr o número principal da empresa na API em modo de coexistência, o que exigia virar provedor de tecnologia na Meta e tirava o WhatsApp do computador. Com um número novo, o número principal não mudou para clientes antigos, site, catálogo e notas fiscais, e o robô ficou com um portfólio e um app próprios, sem análise da Meta. *Atualização em 10/12/2026:* a Asset foi aprovada como Tech Provider da Meta, e o número principal entrou na API em coexistência, só como espelho de leitura: sem robô, o vendedor continua respondendo pelo aplicativo.
 - **Passagem por link, não por mensagem enviada.** Se o robô mandasse a mensagem ao consultor, seria uma conversa iniciada pela empresa, com modelo aprovado e custo. Com o link wa.me e o texto pronto, quem inicia é o cliente.
 - **Serviço separado da Central de Atendimento.** O motor nasceu da [Central de Atendimento](central-atendimento.md) da Asset, mas virou um projeto próprio, com banco, app da Meta e domínio próprios. Um bloqueio num app não derruba o outro.
 - **Robô não passa preço.** Cotação errada no primeiro contato custa mais que um minuto de espera. A automação para onde começa a decisão comercial.
@@ -87,9 +87,16 @@ A qualquer momento, "consultor" passa para uma pessoa com o que já foi respondi
 
 1. **Trocar o número em todos os anúncios** e medir o custo por pedido qualificado, não por conversa.
 2. **Fase 2:** cadastrar o cliente no ERP pelo CNPJ e deixar a cotação em rascunho para o consultor só conferir preço e condições.
-3. **Áudio transcrito** em vez de pedir texto, e IA para entender o texto livre que hoje cai no consultor.
+3. **Áudio transcrito** em vez de pedir texto, e IA para entender o texto livre que hoje cai no consultor. *Feito em parte em 24/11/2026:* áudio, foto e arquivo do cliente ficam guardados no painel para o vendedor, sem pedir ao cliente que reenvie; a transcrição ainda não.
 
-## 8. Stack
+## 8. Atualizações até 13/12/2026
+
+- **19/11/2026:** o consultor envia o PDF da cotação pelo número do robô, também depois das 24 horas (por modelo aprovado), e o endereço sai do CEP (bairro, cidade e UF).
+- **20/11/2026:** cada pedido termina em vendido ou perdido, com o motivo da perda (preço, prazo, frete, sumiu, outro), e os indicadores mostram vendas e motivos por anúncio.
+- **28/11/2026:** três modelos de retorno do follow-up de cotações (acompanhamento, ajuste e encerramento); o painel só envia modelo que a Meta já aprovou.
+- **10/12/2026:** o espelho do número principal separa as conversas em abas (esperando você, follow-up, trabalho e não é trabalho), recebe um resumo por IA todo dia às 7h e traz um rascunho de follow-up escrito pela IA, que o vendedor revisa e envia ele mesmo; nada sai sozinho.
+
+## 9. Stack
 
 Next.js 16 · TypeScript · Drizzle ORM · PostgreSQL 16 (PGlite no desenvolvimento) · WhatsApp Cloud API · Amazon SES · Docker Compose · Caddy · Oracle Cloud em São Paulo.
 

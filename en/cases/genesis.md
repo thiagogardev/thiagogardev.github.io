@@ -99,7 +99,7 @@ flowchart LR
 - **Module 3, Daily cron** (standalone worker with node-cron, no Redis). Two jobs: `collect` and `generate-actions`. Every run is recorded in `cron_runs` with JSON details.
 - **Module 4, Importers by NCM** (since 2026-11-09). Rebuilds from open data who probably imports each NCM code: companies enabled in Siscomex and the open company registry, crossed with Comex Stat by municipality, with weights calibrated against a reference list. It adds the landed cost and the domestic price ceiling of any NCM, buying-moment signals and the import substitution proposal. Details in the [import intelligence case](inteligencia-importacao.md).
 - **Shared base** (`lib/db`). Same schema and same API with two drivers: embedded PGlite in development (Postgres compiled to WASM, no Docker) and PostgreSQL + pgvector in production. Switching is one environment variable.
-- **Deployment**: Docker Compose with Postgres, app and worker; Postgres without an exposed port; HTTPS through Caddy with automatic certificates; basic authentication in the middleware; health-check route; tested restore runbook.
+- **Deployment**: Docker Compose with Postgres, app and worker; Postgres without an exposed port; HTTPS through Caddy with automatic certificates; its own login with mandatory two-factor verification since 2026-12-04 (replacing basic authentication in the middleware), with recorded sessions and a cap on attempts; health-check route; tested restore runbook.
 
 ### The instance pattern
 

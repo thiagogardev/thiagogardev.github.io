@@ -1,13 +1,13 @@
 ---
 title: "Escrituro: do mercado ao produto no ar em dois dias"
-description: Case do Escrituro, sistema para escritórios de contabilidade construído para igualar e superar o Contmatic Phoenix. Pesquisa com fontes datadas, definição revisada por agente independente, fundação publicada em produção, tudo em dois dias com agentes de IA sob direção humana, e a versão 0.65.0, com SPED, folha, eSocial e IA, dez dias depois.
+description: Case do Escrituro, sistema para escritórios de contabilidade construído para igualar e superar o Contmatic Phoenix. Pesquisa com fontes datadas, definição revisada por agente independente, fundação publicada em produção, tudo em dois dias com agentes de IA sob direção humana, e a versão 0.65.0, com SPED, folha, eSocial e IA, dez dias depois. Em dezembro de 2026, a versão 0.87.0, com IA que responde pelos números do escritório e conferência com as tabelas oficiais da reforma.
 ---
 
 # Escrituro: do mercado ao produto no ar em dois dias
 
-**Período:** novembro de 2026 até hoje · **Papel:** idealização, direção da pesquisa, arquitetura, código, verificação e publicação · **Estado:** versão 0.65.0 no ar (14/11/2026), Fases 0 a 3 entregues, piloto no próprio grupo do autor
+**Período:** novembro de 2026 até hoje · **Papel:** idealização, direção da pesquisa, arquitetura, código, verificação e publicação · **Estado:** versão 0.87.0 no ar (13/12/2026), Fases 0 a 4 entregues e Fase 5 em andamento; pilotos no próprio grupo do autor e, desde 17/11/2026, num escritório de contabilidade externo
 
-> Resumo em uma frase: em dois dias de trabalho, saí de uma pergunta ("dá para construir um sistema para escritórios de contabilidade igual ou melhor que o Contmatic Phoenix?") para um produto com nome, domínio registrado, pesquisa de mercado com 659 fontes datadas, definição de produto revisada por um agente independente e a primeira fase do sistema funcionando em produção, com domínio, certificado e backup. No mesmo dia, o módulo Contábil da Fase 1 entrou no ar, construído sobre um inventário de 233 funções dos sistemas líderes. Dez dias depois, o sistema chegou à versão 0.65.0, com SPED, Lucro Presumido e Real, folha e eSocial, departamento legal, IA e reforma de 2027.
+> Resumo em uma frase: em dois dias de trabalho, saí de uma pergunta ("dá para construir um sistema para escritórios de contabilidade igual ou melhor que o Contmatic Phoenix?") para um produto com nome, domínio registrado, pesquisa de mercado com 659 fontes datadas, definição de produto revisada por um agente independente e a primeira fase do sistema funcionando em produção, com domínio, certificado e backup. No mesmo dia, o módulo Contábil da Fase 1 entrou no ar, construído sobre um inventário de 233 funções dos sistemas líderes. Dez dias depois, o sistema chegou à versão 0.65.0, com SPED, Lucro Presumido e Real, folha e eSocial, departamento legal, IA e reforma de 2027. Um mês depois, na 0.87.0 (13/12/2026), ganhou uma IA que responde perguntas sobre os números do escritório citando a origem, IBS e CBS conferidos com a calculadora oficial e um painel mensal do que o sistema fez pelo escritório.
 
 ## 1. Contexto e problema
 
@@ -47,7 +47,7 @@ A disputa no escritório de contabilidade não é por função. Os sete líderes
 | Achado | Evidência (04/11/2026) | O que muda no produto |
 |---|---|---|
 | "Nuvem" é virtualização de aplicativo Windows | Phoenix Cloud e Domínio Web entregam programas Delphi por virtualização; relatos de "lerdo demais", "cai muito", ECF de quatro horas num servidor de 64 GB | Web nativa com a densidade e o teclado do desktop, SPED gerado em segundo plano com fila visível |
-| Contratos prendem e preço é sob consulta | Fidelidade de 12 meses com multa de 100%, IGP-M com piso de 4%, dados removidos na rescisão; só a Makro publica tabela | Tabela pública por faixa de empresas, sem fidelidade, exportação completa inclusive após o cancelamento |
+| Contratos prendem e preço é sob consulta | Fidelidade de 12 meses com multa de 100%, IGP-M com piso de 4%, dados removidos na rescisão; só a Makro publica tabela | Plano por faixa de empresas, sem fidelidade, exportação completa inclusive após o cancelamento |
 | Atualização quebra o que funcionava | Regressões no SPED da Contmatic (07/2026) e na NF da Fortes (06/2026); eSocial trocou de esquema quatro vezes em quatro meses; nenhum fornecedor publica quais leiautes suporta | Página pública de conformidade por obrigação, versão, nota técnica e vigência; regras parametrizadas por período de apuração, não por versão do software |
 | A reforma é módulo colado | EFD ICMS/IPI e EFD-Contribuições não apuram CBS e IBS; Simples híbrido em 2027; CNPJ alfanumérico em todos os leiautes | IBS e CBS modelados no documento, na apuração e no plano de contas desde o início; CNPJ como texto em todo o banco |
 | A automação federal tem preço conhecido | Integra Contador custa de R$ 3 a R$ 5 por empresa ao mês; procurações e-CAC expiram em cinco anos | Carteira de certificados e procurações com alerta de vencimento desde a Fase 0; custo do Serpro repassado sem margem oculta |
@@ -62,7 +62,7 @@ Oito princípios inegociáveis, cada um ligado a uma dor comprovada. Entraram na
 
 - **Os dados são do escritório e do cliente dele.** Exportação total a um clique: arquivos SPED, eventos eSocial com recibos, leiautes TXT dos concorrentes, CSV de tudo.
 - **Nunca bloquear por cobrança.** Inadimplência nunca para o que tem prazo legal; o que para, depois de 60 dias, é abrir empresa, usuário e competência novos.
-- **Preço público e previsível.** Cinco faixas, de R$ 149 por mês para até 10 empresas a R$ 2.490 para até 500, todos os módulos, usuários ilimitados, sem fidelidade, reajuste só pelo IPCA.
+- **Preço previsível.** Duas ofertas, sem módulo avulso: a completa, com todos os módulos em faixas por número de empresas, e uma de gestão do escritório como porta de entrada; usuários ilimitados, sem fidelidade. A tabela vai na proposta comercial e não é publicada no site.
 - **Rápido e denso.** Página em menos de um segundo, grade de 18 px por linha, Enter avança, Esc cancela, Alt+letra aciona o botão.
 - **Nada se perde.** Lançamento, documento e evento nunca sofrem alteração de conteúdo; correção gera estorno ou nova versão com motivo; auditoria em toda tabela.
 - **Conformidade por leiaute versionado e pública.** Cada obrigação tem versão com vigência e o sistema escolhe pela competência; uma página pública lista o que é suportado.
@@ -90,19 +90,19 @@ A fundação: o que todas as fases vão usar e o que um escritório já consegue
 
 ### Telas do escritório de demonstração
 
-Os dados abaixo são do escritório de demonstração. O nome e o CNPJ da empresa ativa foram cobertos nas capturas.
+As telas desta seção e da seção 6 são da versão 0.87.0, capturadas em dezembro de 2026. Os dados são fictícios, do ambiente local de demonstração, e os nomes das empresas (Alfa, Gama, Zeta) também.
 
-![Painel da carteira: obrigações da competência por situação, próximos sete dias e carga por analista](../assets/escrituro/painel.png)
+![Painel da carteira da competência 11/2026: obrigações atrasadas, obrigações por situação, próximos sete dias e carga por analista](../assets/escrituro/painel.png)
 
-*Painel da carteira. A faixa superior mostra a base, a empresa e a competência ativas, como no Phoenix; os contadores são calculados sobre a agenda gerada.*
+*Painel da carteira, competência 11/2026, na interface no estilo dos sistemas contábeis de mesa: menu de texto, barra de ícones (Ativar, Empresas, Obrigações, Tarefas, Protocolos, Fiscal, Contábil, Fila, Painel, Administração, Ajuda) e a empresa ativa e a competência sempre visíveis. Abaixo, o alerta de obrigações atrasadas, as obrigações da competência por situação, os próximos sete dias e a carga por analista.*
 
-![Agenda de obrigações da competência 10/2026 para a empresa ativa, com prazo calculado em dias úteis](../assets/escrituro/obrigacoes.png)
+![Painel fiscal de uma empresa do Lucro Real: documentos da competência, captura por NSU, receita e manifestação](../assets/escrituro/fiscal.png)
 
-*Agenda de obrigações. O PGDAS-D caiu em 23/11 porque 20/11 é feriado e a regra posterga; o FGTS Digital foi antecipado para 19/11 pela regra inversa. Cada linha abre a obrigação para recibo, protocolo ou dispensa.*
+*Painel fiscal de uma empresa do Lucro Real: documentos da competência, captura por NSU, receita e manifestação, situação da competência no fiscal e os atalhos Captura, Documentos, Importar XML, Grade tributária, Apuração do Simples, Histórico de receitas e Relatórios.*
 
-![Cadastro de empresa em abas, com histórico de regime, certificado digital e procurações eletrônicas](../assets/escrituro/empresa.png)
+![Apuração do Simples Nacional de uma empresa do Anexo I, com receitas por atividade e memória da apuração](../assets/escrituro/simples.png)
 
-*Cadastro de empresa. Campos obrigatórios em vermelho, abas, histórico de regime por vigência, certificado A1 e procurações e-CAC com data de fim. Nada se apaga: inativar tira das listas e mantém na exportação.*
+*Apuração do Simples Nacional de uma empresa do Anexo I, com o Integra Contador em modo de demonstração (trial): empresa e parâmetros, receitas da competência por atividade com as marcas de ST, monofásico, exportação e ISS retido, memória da apuração e as apurações da competência.*
 
 ### Conformidade embutida
 
@@ -142,17 +142,13 @@ O método mudou de escala: o núcleo (esquema de dez tabelas, funções puras de
 
 ### Telas do módulo Contábil
 
-![Lançamento contábil com duas partidas, seletor de conta e totais fechando](../assets/escrituro/lancamento.png)
+![Painel contábil: lançamentos da competência, conciliação pendente e plano de contas com 183 contas](../assets/escrituro/contabil.png)
 
-*Lançamento contábil. A conta é digitada pelo código reduzido ou escolhida na consulta; a diferença entre débitos e créditos aparece até fechar, e Gravar só libera quando fecha.*
+*Painel contábil: lançamentos da competência, competência aberta, lixeira, conciliação bancária com linhas pendentes e plano de contas (183 contas, 133 analíticas). Os atalhos levam a Novo lançamento, Plano de contas, Balancete, Conciliação, Consistências, Históricos padrão, Centros de custo e Saldos iniciais.*
 
-![Conciliação bancária com as seis linhas do extrato OFX de exemplo e as sugestões de lançamento](../assets/escrituro/conciliacao.png)
+![Conciliação bancária com as linhas do extrato OFX e as sugestões de lançamento](../assets/escrituro/conciliacao.png)
 
-*Conciliação bancária. Cada linha do extrato traz a sugestão: um lançamento já digitado de mesmo valor ou a regra aprendida; o analista concilia, gera o lançamento ou ignora com motivo.*
-
-![Balancete de verificação de outubro de 2026 com saldo anterior, débitos, créditos e saldo final](../assets/escrituro/balancete.png)
-
-*Balancete de verificação. Sintéticas em negrito somam as analíticas pelo código; o saldo anterior inclui a implantação de saldos; débitos e créditos do período fecham.*
+*Conciliação bancária. Cada linha do extrato OFX traz a sugestão: um lançamento já digitado de mesmo valor em até três dias, ou a regra aprendida. O analista concilia com o lançamento existente, gera o lançamento conforme a regra, pede "aprender regra para este histórico" ou ignora com motivo.*
 
 ## 7. IA que responde pelo manual (RAG)
 
@@ -176,7 +172,7 @@ Entre 5 e 14 de novembro de 2026, o Escrituro foi da Fase 0 à versão 0.65.0, e
 
 - **Entregas diárias e versionadas.** Cada versão tem número, nota datada nas Novidades da ajuda e commit próprio; a produção recebe a versão inteira, nunca pedaços.
 - **Backup antes de cada versão.** Um dump do banco de produção antes de toda troca, além do backup de hora em hora, para que qualquer versão possa ser desfeita.
-- **Testes por suíte.** Cada módulo nasce com a sua suíte (folha, eSocial, Reinf, ECD, importação e assim por diante), e todas rodam antes de publicar: de 4 suítes na Fase 0 para 65.
+- **Testes por suíte.** Cada módulo nasce com a sua suíte (folha, eSocial, Reinf, ECD, importação e assim por diante), e todas rodam antes de publicar: de 4 suítes na Fase 0 para 65 na 0.65.0 e 83 na 0.87.0.
 - **Validação na fonte oficial.** Arquivos SPED conferidos nos validadores da Receita (EFD ICMS/IPI no PVA; EFD-Contribuições e ECF no PGE) e eventos do eSocial e da EFD-Reinf enviados à produção restrita do governo, com recibo e totalizadores iguais à folha, centavo a centavo.
 - **Regra escrita onde a norma deixa dúvida.** O que não está claro vira "regra adotada", documentada na ajuda e levada a um contador, em vez de suposição silenciosa.
 
@@ -193,9 +189,31 @@ Entre 5 e 14 de novembro de 2026, o Escrituro foi da Fase 0 à versão 0.65.0, e
 | ICMS ST e comércio exterior | Consulta de ICMS ST dos 27 estados; conferência das notas de importação, processo de importação com câmbio e simulador de custo de importação |
 | Rotina fiscal | Captura de NF-e por NSU e pela chave de acesso, boletim fiscal semanal e PIS/COFINS monofásico no Simples (0.65.0, 14/11/2026; ver o [case do motor tributário](monofasico.md)) |
 
-O piloto é o próprio grupo do autor, desde a competência 11/2026: roda em paralelo à contabilidade atual, sem transmitir declarações pelo Escrituro até a conferência dos primeiros meses.
+O piloto é o próprio grupo do autor, desde a competência 11/2026: roda em paralelo à contabilidade atual, sem transmitir declarações pelo Escrituro até a conferência dos primeiros meses. Desde 17/11/2026, um escritório de contabilidade externo também é piloto.
 
-## 9. Números
+## 9. Da 0.65 à 0.87
+
+Entre 14/11 e 13/12/2026, o Escrituro foi da 0.65.0 à 0.87.0, em mais 32 versões, com o mesmo rito: número, nota datada, backup antes e todas as suítes antes de publicar. O que mudou:
+
+| Área | O que entrou |
+|---|---|
+| Pergunte aos números | Agente Claude com 6 ferramentas só de leitura (contas, saldos, DRE, movimento mensal, lançamentos e resposta) responde perguntas sobre os números da empresa; as citações são conferidas contra o que as ferramentas devolveram, e a IA tem teto mensal de gasto por escritório (0.74.0 e 0.74.1, 23/11) |
+| Do número à origem | Do balancete, da DRE e do balanço ao razão e dele ao documento que gerou o lançamento, em 18 tipos de origem, cada um com link testado (0.73.0, 23/11) |
+| Reforma tributária | IBS e CBS conferidos item a item com as tabelas da calculadora oficial da Receita, 616 de 616 casos iguais (0.72.0, 21/11); grupo IBS/CBS na NFS-e do escritório (0.70.0, 19/11) |
+| Simples Nacional | Apuração por CNPJ base, matriz mais filiais (0.67.0, 14/11); Res. CGSN 196/2026, com a regra da 6ª faixa e as janelas do regime híbrido (0.82.0, 05/12) |
+| Planejamento | Comparar regimes (Simples, Presumido e Real) com os 12 meses reais da empresa (0.76.0, 02/12) |
+| Retenções | Os 200 subitens vigentes da LC 116, com IR, CSLL/PIS/COFINS, INSS e ISS por item, e órgão público pela IN RFB 1.234/2012 (0.78.0 a 0.81.0, 02 e 03/12) |
+| Conformidade | A página pública de conformidade mostra o "verificado em" de cada regra, alimentado por uma vigia de fontes oficiais (0.79.0, 03/12) |
+| Segurança e LGPD | Acesso do suporte só com liberação do escritório (0.69.0, 17/11); retenção automática com prazos por tipo de dado (0.83.0, 05/12); verificação em duas etapas obrigatória para administradores (0.84.0, 05/12); aparelho confiável, que mantém a sessão por 30 dias só com as duas etapas (0.85.1, 12/12) |
+| Operação | Publicação sem parada desde 08/12, com a versão nova subindo ao lado da antiga; rotinas automáticas com registro de execução (30/11) |
+| Valor para o escritório | Painel "O que o Escrituro fez pelo escritório": prazos, transmissões, notas que ninguém digitou, lançamentos automáticos, portal e honorários (0.86.0, 13/12); o mesmo resumo por e-mail aos administradores todo mês (0.87.0, 13/12) |
+| Relacionamento | Ponte com o [Clinalta](clinalta.md) para o financeiro de médicos e clínicas (0.71.0, 20/11); app do cliente do escritório no iOS e no Android (App Store desde 23/11) |
+
+Em 13/12/2026 entraram no site duas ferramentas gratuitas e públicas, em escrituro.com.br/ferramentas: um simulador do Simples com IBS e CBS dentro ou fora do DAS e uma calculadora de ICMS ST com MVA ajustada. Rodam no navegador, com o mesmo código fiscal do sistema.
+
+O que ainda falta na 0.87.0: a transmissão do PGDAS-D em produção continua bloqueada até a tabela de atividades do Serpro ser conferida com a documentação oficial; o PIS/COFINS não cumulativo do Lucro Real ainda não é gerado na EFD-Contribuições; a alíquota da CBS de 2027 segue provisória até a resolução do Senado; a receita de órgão público no Simples (art. 25-A da Res. CGSN 196) ainda não entrou; e o split payment e a API pública ainda não foram feitos.
+
+## 10. Números
 
 Entre 4 e 5 de novembro de 2026, da primeira pergunta à publicação:
 
@@ -241,18 +259,30 @@ Na versão 0.65.0, em 14 de novembro de 2026, recontado no repositório:
 | Asserções automatizadas | 3.635, em 65 suítes |
 | Tópicos do manual | mais de 200 |
 
-O que não está feito, dito com a mesma clareza: a transmissão do PGDAS-D em produção está bloqueada até a confirmação de um parâmetro da tabela de atividades do Serpro (o ambiente de demonstração só aceita o exemplo oficial); o PIS/COFINS não cumulativo do Lucro Real não é apurado, e a EFD-Contribuições sai só no regime cumulativo; eSocial e EFD-Reinf foram validados na produção restrita, mas ainda não têm movimento real em produção; a remessa CNAB 240 ainda precisa ser homologada com um banco; a alíquota da CBS de 2027 é parâmetro provisório até a resolução do Senado; e o piloto ainda não transmite nada pelo Escrituro.
+Na 0.65.0, o que não estava feito, dito com a mesma clareza: a transmissão do PGDAS-D em produção estava bloqueada até a confirmação de um parâmetro da tabela de atividades do Serpro (o ambiente de demonstração só aceita o exemplo oficial); o PIS/COFINS não cumulativo do Lucro Real não era apurado, e a EFD-Contribuições saía só no regime cumulativo; eSocial e EFD-Reinf tinham sido validados na produção restrita, mas ainda não tinham movimento real em produção; a remessa CNAB 240 ainda precisava ser homologada com um banco; a alíquota da CBS de 2027 era parâmetro provisório até a resolução do Senado; e o piloto ainda não transmitia nada pelo Escrituro. O que segue em aberto na 0.87.0 está no fim da seção 9.
 
-## 10. Lições
+Na versão 0.87.0, em 13 de dezembro de 2026, recontado no repositório:
+
+| Medida | Valor |
+|---|---|
+| Commits | 139 |
+| Arquivos versionados | 1.153 |
+| Linhas de TypeScript | 134.322 |
+| Tabelas no banco | 167 |
+| Migrations | 68 |
+| Telas e rotas | 277 (219 telas e 58 rotas de servidor) |
+| Asserções automatizadas | 4.590, em 83 suítes |
+
+## 11. Lições
 
 - **Medir vale mais que descrever.** O agente do padrão visual leu as cores das capturas do Phoenix pixel a pixel. Os tokens saíram exatos, e a primeira tela já parecia o original em vez de "inspirada" nele.
 - **Revisão independente antes do código.** Trinta e um pontos corrigidos numa definição de 11 mil palavras, por um agente que não a escreveu. É barato comparado a descobrir no código que a cota de IA custaria mais que a mensalidade.
 - **Datas externas não esperam o roteiro.** A definição amarrava critérios de pronto a janeiro de 2027. A revisão desamarrou: o leiaute 021 e o simulador do Simples híbrido entram na Fase 2, e a competência 01/2027 pode ser refeita depois a partir dos arquivos.
 - **Dia útil é regra de negócio.** PGDAS-D posterga, FGTS Digital antecipa, e feriado bancário conta. O motor de prazos é função pura, testada contra o calendário real de 2026.
 - **O validador oficial é o teste final.** A primeira rodada da ECF do Lucro Real no PGE devolveu dezenas de erros; a segunda, só os do ambiente. Um dos erros de outra declaração vinha de um traço longo copiado das descrições oficiais, que o próprio validador recusa.
-- **O domínio certo é o .com.br.** O escrituro.com estava com um especulador desde abril. Para um produto brasileiro, o .com.br registrado direto no Registro.br resolve, depois de desfazer o vínculo do CPF com o provedor anterior.
+- **O domínio certo é o .com.br.** O escrituro.com estava com um especulador desde abril. Para um produto brasileiro, o .com.br registrado direto no Registro.br resolve.
 
-## 11. Roteiro: entregue e o que falta
+## 12. Roteiro: entregue e o que falta
 
 As seis fases da definição, com o que já foi entregue e o que falta. Os portões continuam os mesmos: só contam com uso real.
 
@@ -260,13 +290,13 @@ As seis fases da definição, com o que já foi entregue e o que falta. Os port�
 2. **Fase 1, contábil e fiscal do Simples.** Entregue entre 05 e 06/11/2026 (0.2 a 0.7): contábil, captura de NF-e e CT-e, NFS-e nacional, apuração do Simples e DEFIS, honorários e portal. Falta a transmissão do PGDAS-D em produção. Portão: um mês inteiro das empresas do piloto escriturado no sistema.
 3. **Fase 2, regime normal e SPED.** Entregue entre 06 e 07/11/2026 (0.8 a 0.17): ICMS, IPI, ST e DIFAL, EFD ICMS/IPI, EFD-Contribuições, ECD, ECF, Reinf, DeSTDA, patrimônio e CIAP; EFD ICMS/IPI, EFD-Contribuições e ECF validadas nos programas oficiais. Falta o PIS/COFINS não cumulativo.
 4. **Fase 3, folha e eSocial.** Entregue entre 07 e 09/11/2026 (0.18 a 0.45), com o Lucro Real, o e-Lalur e o e-Lacs: eventos aceitos na produção restrita e totalizadores conferidos com a folha. Portão: a folha de uma empresa do piloto fechada no sistema, com movimento real.
-5. **Fase 4, legal, IA e carteira completa.** Entregue em 09 e 10/11/2026 (0.46 a 0.56): departamento legal, caixa postal federal, IA, app do cliente, BI, NPS e o roteiro de implantação do escritório piloto. Portão em andamento: o piloto operando a carteira inteira.
-6. **Fase 5, reforma plena e ecossistema.** Começou na 0.58.0 com a reforma de 2027 no regime regular e o simulador do Simples híbrido. Falta a alíquota definitiva da CBS, o split payment e a API pública. Portão: competência 01/2027 em diante apurada sem retrabalho.
+5. **Fase 4, legal, IA e carteira completa.** Entregue em 09 e 10/11/2026 (0.46 a 0.56): departamento legal, caixa postal federal, IA, app do cliente, BI, NPS e o roteiro de implantação do escritório piloto. Portão em andamento: os pilotos (o grupo e, desde 17/11/2026, um escritório externo) operando a carteira inteira.
+6. **Fase 5, reforma plena e ecossistema (em andamento).** Começou na 0.58.0 com a reforma de 2027 no regime regular e o simulador do Simples híbrido. Entregue desde então: IBS e CBS na NFS-e (0.70.0), conferência com as tabelas oficiais da calculadora da Receita (0.72.0), comparação de regimes com os 12 meses reais (0.76.0) e a Res. CGSN 196/2026 no Simples (0.82.0). Falta: a alíquota definitiva da CBS, que depende da resolução do Senado, a receita de órgão público no Simples (art. 25-A da Res. CGSN 196), o split payment e a API pública. Portão: competência 01/2027 em diante apurada sem retrabalho.
 
-## 12. Stack
+## 13. Stack
 
-Next.js 16 com server actions · React 19 · TypeScript · Tailwind 4 · Drizzle ORM · PGlite em desenvolvimento e PostgreSQL em produção · Docker numa VM ARM na Oracle Cloud em São Paulo, atrás do Caddy. Convenções herdadas do grupo: dinheiro em centavos, datas sempre no fuso de São Paulo, toda tabela com o id do escritório, toda ação grava auditoria, nada se apaga.
+Next.js 16.4 com server actions · React 19 · TypeScript · Tailwind 4 · Drizzle ORM · PGlite em desenvolvimento e PostgreSQL em produção · Docker numa VM ARM na Oracle Cloud em São Paulo, atrás do Cloudflare e do Caddy, com deploy sem parada. Convenções herdadas do grupo: dinheiro em centavos, datas sempre no fuso de São Paulo, toda tabela com o id do escritório, toda ação grava auditoria, nada se apaga.
 
-## 13. Código
+## 14. Código
 
 O repositório é privado: o produto é comercial e vai operar dados fiscais, contábeis e trabalhistas de terceiros. Pode ser apresentado em entrevista ou avaliação acadêmica com o escritório de demonstração. A definição do produto, o relatório de mercado e as notas de pesquisa existem no repositório e seguem este case.

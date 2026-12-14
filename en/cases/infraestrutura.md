@@ -124,7 +124,7 @@ After the second migration, AWS stayed as a stopped standby with the cutover dat
 
 The three steps listed here in November are done: failure alerts for every backup job (2026-11-20), automatic monthly restores (2026-11-20) and the first main server outage drill (2026-12-05). Next:
 
-1. **Repeat the drill on the other systems with client data** (clinics, ERP and the legal product), one runbook per system.
+1. **Repeat the drill on the other systems with client data** (clinics, ERP and [Citacerta](citacerta.md)), one runbook per system.
 2. **Drill the last mile**: proxy, certificate and DNS switch to the standby, with a test subdomain.
 3. **Redo it every six months** and whenever the backup setup changes.
 

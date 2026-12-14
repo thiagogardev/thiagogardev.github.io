@@ -6,7 +6,7 @@ lang: en
 
 # WhatsApp sales bot: the ad lead reaches the sales rep already qualified
 
-**Period:** November 2026 · **Role:** gathering the rules with sales, architecture, code, Meta integration and operations · **Status:** live since 2026-11-14; first real customers on 2026-11-15
+**Period:** November 2026 to date · **Role:** gathering the rules with sales, architecture, code, Meta integration and operations · **Status:** live since 2026-11-14; first real customers on 2026-11-15
 
 > In one sentence: Acoplin's Meta ads brought conversations that I answered by hand, always with the same questions; now a bot asks those questions, checks the company with the Federal Revenue and hands me an order ready to quote, and the first real customer reached a qualified order in 4 minutes without anyone touching the phone.
 
@@ -29,7 +29,7 @@ The rule that shaped the project: **the bot qualifies, it does not quote.** Pric
 | First real customer from an ad | less than 1 hour after the bot was finished |
 | Time from the first customer's message to a qualified order | 4 minutes |
 | Promised to the customer | a quote within 1 hour during business hours |
-| Test suites | 5 (flow with 28 cases, WhatsApp, deadlines, login and email) |
+| Test suites | 8 on 2026-12-13 (5 at launch: flow with 28 cases, WhatsApp, deadlines, login and email) |
 
 On the first day, two people came from the ads. One answered everything and became an order with a protocol number: product, size, length, tax ID and delivery, with no human involved. The other stopped at the quantity question, and the panel shows exactly where.
 
@@ -71,7 +71,7 @@ At any time, "consultor" hands over to a person with everything answered so far,
 
 ## 5. Engineering decisions
 
-- **A new number just for the ads, not the usual one.** The alternative was to put the company's main number on the API in coexistence mode, which required becoming a Meta tech provider and took WhatsApp off the desktop. With a new number, the main number did not change for existing customers, the website, the catalog and invoices, and the bot got its own business portfolio and app, with no Meta review.
+- **A new number just for the ads, not the usual one.** The alternative was to put the company's main number on the API in coexistence mode, which required becoming a Meta tech provider and took WhatsApp off the desktop. With a new number, the main number did not change for existing customers, the website, the catalog and invoices, and the bot got its own business portfolio and app, with no Meta review. *Update on 2026-12-10:* Asset was approved as a Meta Tech Provider, and the main number joined the API in coexistence, only as a read-only mirror: no bot, the salesperson still answers from the app.
 - **Handover by link, not by a sent message.** If the bot messaged the sales rep, it would be a business-initiated conversation, with an approved template and a cost. With a wa.me link and the text ready, the customer starts it.
 - **A service separate from the Support Center.** The engine was born from Asset's [Support Center](central-atendimento.md), but became a project of its own, with its own database, Meta app and domain. A block on one app does not take down the other.
 - **The bot does not give prices.** A wrong quote at first contact costs more than one minute of waiting. Automation stops where the commercial decision begins.
@@ -88,9 +88,16 @@ At any time, "consultor" hands over to a person with everything answered so far,
 
 1. **Switch the number in every ad** and measure the cost per qualified order, not per conversation.
 2. **Phase 2:** register the customer in the ERP from the tax ID and leave a draft quote so the sales rep only checks price and terms.
-3. **Transcribed audio** instead of asking for text, and AI to understand the free text that today goes to the sales rep.
+3. **Transcribed audio** instead of asking for text, and AI to understand the free text that today goes to the sales rep. *Partly done on 2026-11-24:* the customer's audio, photos and files are stored in the panel for the salesperson, without asking the customer to resend; transcription is not done yet.
 
-## 8. Stack
+## 8. Updates to 2026-12-13
+
+- **2026-11-19:** the sales rep sends the quote PDF through the bot's number, also after 24 hours (via an approved template), and the address comes from the postal code (district, city and state).
+- **2026-11-20:** every order ends as sold or lost, with the reason for the loss (price, lead time, freight, went silent, other), and the indicators show sales and reasons per ad.
+- **2026-11-28:** three return templates for quote follow-up (check-in, adjustment and closing); the panel only sends a template Meta has already approved.
+- **2026-12-10:** the main number's mirror sorts conversations into tabs (waiting for you, follow-up, work and not work), gets an AI summary every day at 7am and offers a follow-up draft written by the AI, which the salesperson reviews and sends personally; nothing goes out on its own.
+
+## 9. Stack
 
 Next.js 16 · TypeScript · Drizzle ORM · PostgreSQL 16 (PGlite in development) · WhatsApp Cloud API · Amazon SES · Docker Compose · Caddy · Oracle Cloud in São Paulo.
 

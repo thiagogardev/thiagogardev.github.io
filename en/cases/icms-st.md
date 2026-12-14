@@ -1,14 +1,14 @@
 ---
 lang: en
 title: "ICMS ST: watching tax rules that change without notice"
-description: Case study of a monitor for Brazil's ICMS tax substitution (ST) legislation. It collects and versions the rules published by Confaz and the states, detects each change with source and date, sends email alerts and publishes open data with per-item effective dates, the interstate protocol matrix and the MVA of seven states, already used to check the tax calculation of a real system. Built with AI agents under human direction.
+description: Case study of a monitor for Brazil's ICMS tax substitution (ST) legislation. It collects and versions the rules published by Confaz and the states, detects each change with source and date, sends email alerts and publishes open data with per-item effective dates, the interstate protocol matrix, the MVA of seven states and, since 2026-11-10, the ST segments of GO, SC and PB, the internal rates of all 27 states, the TIPI and the TEC, already used to check the tax calculation of a real system. Built with AI agents under human direction.
 ---
 
 # ICMS ST: watching tax rules that change without notice
 
-**Period:** November 2026 to date · **Role:** concept, source survey, architecture, code, validation and publishing · **Status:** Phase 0 in production (37 sources watched); Phase 1 published (Convênio 142 and origin-to-destination protocol matrix); seven states with structured goods lists and MVA; parameters already checked against a real company's quoting system
+**Period:** November 2026 to date · **Role:** concept, source survey, architecture, code, validation and publishing · **Status:** Phase 0 in production (37 sources watched at launch, 92 on 2026-12-13); Phase 1 published (Convênio 142 and origin-to-destination protocol matrix); seven states with structured goods lists and MVA, plus GO, SC and PB by segment; parameters already checked against a real company's quoting system
 
-> One-sentence summary: in two days I went from a pain every goods seller in Brazil knows ("the ICMS ST rule changes and nobody tells me") to a monitor in production that watches 37 official sources and emails what changed and since when, plus open data with the history of every item, the matrix that says from which state to which the seller must withhold the tax, and the MVA of seven states, cross-checked against each other and already used to verify the calculation of a system in production.
+> One-sentence summary: in two days I went from a pain every goods seller in Brazil knows ("the ICMS ST rule changes and nobody tells me") to a monitor in production that watched 37 official sources (92 on 2026-12-13) and emails what changed and since when, plus open data with the history of every item, the matrix that says from which state to which the seller must withhold the tax, and the MVA of seven states, cross-checked against each other and already used to verify the calculation of a system in production.
 
 ## 1. Context and problem
 
@@ -82,7 +82,7 @@ Three design rules that hold in every phase:
 
 ## 5. Phase 0: the monitor in production
 
-The monitor now watches 37 sources: Convênio 142 and Confaz's yearly indexes; the 13 valid protocols São Paulo has signed (11 for construction materials, plus auto parts and electronics); São Paulo's goods list and MVA ordinances, rate articles, recent acts and the official gazette search; and the ST rules of MG, PR, RS, BA, MT, PE and AL. Each page becomes text with one line per table item, so that an MVA change shows up as one line:
+The monitor watched 37 sources on 2026-11-10: Convênio 142 and Confaz's yearly indexes; the 13 valid protocols São Paulo has signed (11 for construction materials, plus auto parts and electronics); São Paulo's goods list and MVA ordinances, rate articles, recent acts and the official gazette search; and the ST rules of MG, PR, RS, BA, MT, PE and AL. On 2026-12-13 it watches 92: the other 41 valid Confaz ST protocols, GO, SC and PB, the internal rate and poverty-fund laws of nine states, the TIPI and the TEC were added. Each page becomes text with one line per table item, so that an MVA change shows up as one line:
 
 ```
 - 2 | Argamassas | 10.002.00 | 3816.00.1 3824.50.00 | 70%
@@ -192,7 +192,7 @@ What is already measured:
 - **Matrix gold set:** 44 NCM-by-state cases checked by hand against the protocol text and a commercial database; the matrix gets all 44 right, including the hard ones (Mato Grosso without the clamp since 1 Jan 2026 but with the nipples, the cable NCM split over two lines in the Alagoas protocol).
 - **State MVA:** the values for the company's products match the rule in seven states, and the commercial database where it has the table, for the current and the previous wording.
 - **Cross-checking independent sources:** state law against protocol, with the consistency rates in the table in section 6.3. It measures accuracy without depending on a hand-made gold set.
-- **Monitor:** repeated collections without false alerts across 37 sources; identical results on the development machine and the server.
+- **Monitor:** repeated collections without false alerts across the 37 sources of 2026-11-10; identical results on the development machine and the server. With 92 sources, a state tax office's firewall block page once became a false alert; since 2026-11-29 it counts as a collection error, with a retry.
 
 For the graduate program, the central experiment is still extracting parameters from regulatory text: comparing AI with a fixed output schema against deterministic extraction, measuring per-field and per-state accuracy. The table readers in this case became the baseline and the label generator for that experiment.
 
@@ -202,9 +202,9 @@ All as of 10 November 2026.
 
 | Measure | Value |
 |---|---|
-| Official sources watched in production | 37 |
+| Official sources watched in production | 37 (92 on 2026-12-13) |
 | Protocols read with per-item effective dates | 18 (13 valid, 5 revoked in 2026) |
-| States with structured goods list and MVA | 7 (MG, PR, RS, BA, MT, PE, AL) |
+| States with structured goods list and MVA | 7 (MG, PR, RS, BA, MT, PE, AL), plus GO, SC and PB by segment |
 | Rows in the SP-to-destination matrix | 2,648, for 18 states |
 | Rows in the origin-to-destination matrix | 24,512, across 16 origins |
 | Matrix gold-set cases right | 44 of 44 |
@@ -227,11 +227,11 @@ What is not done, said just as plainly: RJ, DF, ES, AP and PA have no source a p
 
 ## 10. Next steps
 
-1. **Phase 0, foundation (live).** Gate: 30 days of collection without silent failure and every change detected within 24 hours.
+1. **Phase 0, foundation (live).** Gate: 30 days of collection without silent failure and every change detected within 24 hours. *Update on 2026-12-13:* the 30 days were completed on 2026-12-08, with three source breakages along the way: the SP tax office started building its recent-acts list in the browser, the MT tax office's firewall block page showed up as a false change, and the MG law page stopped responding. All three were fixed on 2026-11-29, with tests on snippets of the real pages, and the false events were discarded.
 2. **Phase 1, national base (published).** Next: the protocols São Paulo does not sign, to complete the matrix between the other states.
-3. **States.** SC and the states with no protocol with SP; RJ, DF, ES, AP and PA when a source a program can read exists. Gate: goods list and MVA cross-checked against the protocol, as for the first seven.
+3. **States.** SC, GO and PB were added on 2026-11-10, by segment. Still to do: the other states with no protocol with SP, and RJ, DF, ES, AP and PA when a source a program can read exists. Gate: goods list and MVA cross-checked against the protocol, as for the first seven.
 4. **AI interpreter and review queue** for decrees in prose, measured against the table readers.
-5. **Escrituro.** Alerts by the firm's client portfolio and lookup by NCM with adjusted MVA.
+5. **Escrituro.** Alerts by the firm's client portfolio and lookup by NCM with adjusted MVA. *Partly done:* [Escrituro](escrituro.md) already looks up ST with the effect at each destination state (0.58.6, 2026-11-10) and has the NCM tax sheet (0.66.0, 2026-11-14); since 2026-12-13 the Escrituro website has a free, public [ICMS ST calculator with adjusted MVA](https://escrituro.com.br/ferramentas/icms-st/). Alerts by portfolio are still to do.
 
 The horizon is part of the design too: the tax reform phases ICMS down from 2029 and ST will tend to shrink. The legislative-watch engine (collect, version, detect, interpret, alert) is the same one accounting firms will need for the new IBS and CBS taxes.
 

@@ -1,3 +1,8 @@
+---
+title: "Genesis: agentes de prospecção comercial B2B em produção"
+description: Case do Genesis, motor de agentes de prospecção que lê fontes públicas de dados brasileiros, descobre quem compra o que eu vendo, encontra o canal de entrada e entrega todo dia uma lista curta de missões comerciais.
+---
+
 # Genesis: agentes de prospecção comercial B2B em produção
 
 **Período:** julho de 2026 até hoje · **Papel:** idealização, arquitetura, código, operação e uso diário · **Estado:** em produção numa VM na Oracle Cloud em São Paulo, três instâncias
@@ -93,7 +98,7 @@ flowchart LR
 - **Módulo 3, Cron diário** (worker standalone com node-cron, sem Redis). Dois jobs: `coleta` e `gerar-acoes`. Cada rodada é registrada em `execucoes_cron` com detalhe em JSON.
 - **Módulo 4, Importadores por NCM** (desde 09/11/2026). Reconstrói com dado aberto quem provavelmente importa cada NCM: habilitados no Siscomex e base aberta do CNPJ, cruzados com o Comex Stat por município, com pesos calibrados contra uma lista de referência. Soma o custo de importar e o teto de preço nacional de qualquer NCM, sinais de momento de compra e a proposta de substituição da importação. Detalhes no [case de inteligência de importação](inteligencia-importacao.md).
 - **Base transversal** (`lib/db`). Mesmo esquema e mesma API com dois drivers: PGlite embarcado em dev (Postgres em WASM, sem Docker) e PostgreSQL + pgvector em produção. A troca é uma variável de ambiente.
-- **Deploy**: Docker Compose com Postgres, app e worker; Postgres sem porta exposta; HTTPS por Caddy com certificado automático; autenticação básica no middleware; rota de health check; runbook de restauração testado.
+- **Deploy**: Docker Compose com Postgres, app e worker; Postgres sem porta exposta; HTTPS por Caddy com certificado automático; login próprio com verificação em duas etapas obrigatória desde 04/12/2026 (no lugar da autenticação básica no middleware), com sessões registradas e limite de tentativas; rota de health check; runbook de restauração testado.
 
 ### O padrão de instância
 

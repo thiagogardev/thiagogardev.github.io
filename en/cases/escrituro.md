@@ -1,14 +1,14 @@
 ---
 lang: en
 title: "Escrituro: from market research to a product in production in two days"
-description: Case study of Escrituro, a system for accounting firms built to match and surpass Contmatic Phoenix. Research with dated sources, a product definition reviewed by an independent agent and a foundation phase deployed to production, all in two days with AI agents under human direction, and version 0.65.0, with SPED, payroll, eSocial and AI, ten days later.
+description: Case study of Escrituro, a system for accounting firms built to match and surpass Contmatic Phoenix. Research with dated sources, a product definition reviewed by an independent agent and a foundation phase deployed to production, all in two days with AI agents under human direction, and version 0.65.0, with SPED, payroll, eSocial and AI, ten days later. In December 2026, version 0.87.0, with AI that answers from the firm's own numbers and checks against the official tax reform tables.
 ---
 
 # Escrituro: from market research to a product in production in two days
 
-**Period:** November 2026 to date · **Role:** concept, research direction, architecture, code, verification and deployment · **Status:** version 0.65.0 live (2026-11-14), Phases 0 to 3 shipped, pilot in the author's own group
+**Period:** November 2026 to date · **Role:** concept, research direction, architecture, code, verification and deployment · **Status:** version 0.87.0 live (2026-12-13), Phases 0 to 4 shipped and Phase 5 in progress; pilots in the author's own group and, since 2026-11-17, at an external accounting firm
 
-> One-sentence summary: in two working days I went from a question ("can I build a system for accounting firms as good as or better than Contmatic Phoenix?") to a product with a name, a registered domain, market research with 659 dated sources, a product definition reviewed by an independent agent and the first phase of the system running in production, with domain, certificate and backups. On the same day, the accounting module of Phase 1 went live, built on an inventory of 233 functions from the market leaders. Ten days later the system reached version 0.65.0, with SPED, Presumed and Actual Profit, payroll and eSocial, corporate department, AI and the 2027 tax reform.
+> One-sentence summary: in two working days I went from a question ("can I build a system for accounting firms as good as or better than Contmatic Phoenix?") to a product with a name, a registered domain, market research with 659 dated sources, a product definition reviewed by an independent agent and the first phase of the system running in production, with domain, certificate and backups. On the same day, the accounting module of Phase 1 went live, built on an inventory of 233 functions from the market leaders. Ten days later the system reached version 0.65.0, with SPED, Presumed and Actual Profit, payroll and eSocial, corporate department, AI and the 2027 tax reform. A month later, in 0.87.0 (2026-12-13), it gained an AI that answers questions about the firm's numbers citing the source, IBS and CBS checked against the official calculator, and a monthly dashboard of what the system did for the firm.
 
 ## 1. Context and problem
 
@@ -48,7 +48,7 @@ The fight in the accounting firm is not about features. The seven leaders (Contm
 | Finding | Evidence (2026-11-04) | What it changes in the product |
 |---|---|---|
 | "Cloud" means a virtualized Windows application | Phoenix Cloud and Domínio Web deliver Delphi programs through virtualization; reports of "far too slow", "drops all the time", a four-hour ECF run on a 64 GB server | Native web with desktop density and keyboard, SPED files generated in the background with a visible queue |
-| Contracts lock in and prices are on request | 12-month commitment with a 100% penalty, IGP-M indexation with a 4% floor, data removed on termination; only Makro publishes a price list | Public price table by number of companies, no commitment, full export including after cancellation |
+| Contracts lock in and prices are on request | 12-month commitment with a 100% penalty, IGP-M indexation with a 4% floor, data removed on termination; only Makro publishes a price list | Plans by number of companies, no commitment, full export including after cancellation |
 | Updates break what worked | Regressions in Contmatic's SPED (07/2026) and Fortes' invoicing (06/2026); eSocial changed its schema four times in four months; no vendor publishes which layouts it supports | Public compliance page per obligation, version, technical note and validity; rules parameterized by assessment period, not by software version |
 | The tax reform is a bolted-on module | EFD ICMS/IPI and EFD-Contribuições do not compute CBS and IBS; hybrid Simples in 2027; alphanumeric tax IDs in every layout | IBS and CBS modeled in the document, the assessment and the chart of accounts from the start; tax ID stored as text across the database |
 | Federal automation has a known price | Integra Contador costs R$ 3 to R$ 5 per company per month; e-CAC powers of attorney expire after five years | Certificate and power of attorney portfolio with expiry alerts from Phase 0; Serpro cost passed through with no hidden margin |
@@ -63,7 +63,7 @@ Eight non-negotiable principles, each tied to a proven pain. They entered the de
 
 - **The data belongs to the firm and its client.** Full export in one click: SPED files, eSocial events with receipts, competitors' TXT layouts, CSV of everything.
 - **Never lock over billing.** Overdue accounts never stop anything with a legal deadline; what stops, after 60 days, is creating new companies, users and periods.
-- **Public, predictable pricing.** Five tiers, from R$ 149 per month for up to 10 companies to R$ 2,490 for up to 500, all modules, unlimited users, no commitment, adjustments only by the official inflation index.
+- **Predictable pricing.** Two offers, no stand-alone modules: the complete one, with every module in tiers by number of companies, and a firm management offer as an entry point; unlimited users, no commitment. The price table goes in the commercial proposal and is not published on the website.
 - **Fast and dense.** Pages under one second, 18 px grid rows, Enter advances, Esc cancels, Alt+letter triggers the button.
 - **Nothing is lost.** Entries, documents and events never have their content altered; a correction creates a reversal or a new version with a reason; audit trail on every table.
 - **Compliance by versioned, public layout.** Each obligation has a version with validity dates and the system picks it by period; a public page lists what is supported.
@@ -91,19 +91,19 @@ The foundation: what every later phase will use, and what a firm can already ope
 
 ### Screens of the demo firm
 
-The data below comes from the demo firm. The active company's name and tax ID were covered in the screenshots.
+The screens in this section and in section 6 are from version 0.87.0, captured in December 2026. The data is fictitious, from the local demo environment, and so are the company names (Alfa, Gama, Zeta).
 
-![Portfolio dashboard: period obligations by status, next seven days and load per analyst](../../assets/escrituro/painel.png)
+![Portfolio dashboard for period 11/2026: overdue obligations, obligations by status, next seven days and load per analyst](../../assets/escrituro/painel.png)
 
-*Portfolio dashboard. The top strip shows the active base, company and period, as in Phoenix; the counters are computed over the generated calendar.*
+*Portfolio dashboard, period 11/2026, in the interface styled after desktop accounting systems: text menu, icon bar (Activate, Companies, Obligations, Tasks, Receipts, Tax, Accounting, Queue, Dashboard, Administration, Help) and the active company and period always visible. Below, the overdue obligations alert, the period's obligations by status, the next seven days and the load per analyst.*
 
-![Obligations calendar for period 10/2026 for the active company, with deadlines computed in business days](../../assets/escrituro/obrigacoes.png)
+![Tax dashboard of an Actual Profit company: period documents, NSU capture, revenue and recipient acknowledgment](../../assets/escrituro/fiscal.png)
 
-*Obligations calendar. PGDAS-D fell on 23 November because 20 November is a holiday and the rule postpones; FGTS Digital was brought forward to 19 November by the opposite rule. Each row opens the obligation for receipt, protocol or waiver.*
+*Tax dashboard of an Actual Profit company: period documents, capture by NSU, revenue and recipient acknowledgment, the period's tax status and the shortcuts Capture, Documents, Import XML, Tax grid, Simples assessment, Revenue history and Reports.*
 
-![Company record in tabs, with regime history, digital certificate and electronic powers of attorney](../../assets/escrituro/empresa.png)
+![Simples Nacional assessment of an Annex I company, with revenue by activity and the calculation trail](../../assets/escrituro/simples.png)
 
-*Company record. Required fields in red, tabs, regime history by validity period, A1 certificate and e-CAC powers of attorney with end dates. Nothing is deleted: deactivating removes from lists and keeps in exports.*
+*Simples Nacional assessment of an Annex I company, with Integra Contador in demo mode (trial): company and parameters, the period's revenue by activity with the tax substitution, single-stage, export and withheld ISS flags, the calculation trail and the period's assessments.*
 
 ### Built-in compliance
 
@@ -143,17 +143,13 @@ The method changed scale: the core (a ten-table schema, pure functions for the c
 
 ### Screens of the accounting module
 
-![Accounting entry with two lines, account lookup and balancing totals](../../assets/escrituro/lancamento.png)
+![Accounting dashboard: period entries, pending reconciliation and a chart of accounts with 183 accounts](../../assets/escrituro/contabil.png)
 
-*Accounting entry. The account is typed by its short code or picked from the lookup; the difference between debits and credits stays visible until it balances, and Save only unlocks when it does.*
+*Accounting dashboard: period entries, open period, recycle bin, bank reconciliation with pending lines and the chart of accounts (183 accounts, 133 analytic). The shortcuts lead to New entry, Chart of accounts, Trial balance, Reconciliation, Consistency checks, Standard narrations, Cost centers and Opening balances.*
 
-![Bank reconciliation with the six lines of the sample OFX statement and the suggested entries](../../assets/escrituro/conciliacao.png)
+![Bank reconciliation with the OFX statement lines and the suggested entries](../../assets/escrituro/conciliacao.png)
 
-*Bank reconciliation. Each statement line carries its suggestion: an entry already posted with the same amount, or the learned rule; the analyst reconciles, generates the entry or ignores it with a reason.*
-
-![Trial balance for October 2026 with opening balance, debits, credits and closing balance](../../assets/escrituro/balancete.png)
-
-*Trial balance. Synthetic accounts in bold add up their analytic accounts by code; the opening balance includes the opening entry; debits and credits for the period balance.*
+*Bank reconciliation. Each OFX statement line carries its suggestion: an entry already posted with the same amount within three days, or the learned rule. The analyst reconciles with the existing entry, generates the entry according to the rule, asks to "learn a rule for this narration" or ignores it with a reason.*
 
 ## 7. AI that answers from the manual (RAG)
 
@@ -177,7 +173,7 @@ Between 5 and 14 November 2026, Escrituro went from Phase 0 to version 0.65.0, i
 
 - **Daily, versioned deliveries.** Every version has a number, a dated note in the help's release notes and its own commit; production receives the whole version, never pieces.
 - **A backup before every version.** A dump of the production database before every switch, on top of the hourly backup, so any version can be rolled back.
-- **Tests per suite.** Every module ships with its own suite (payroll, eSocial, Reinf, ECD, imports and so on), and all of them run before deployment: from 4 suites in Phase 0 to 65.
+- **Tests per suite.** Every module ships with its own suite (payroll, eSocial, Reinf, ECD, imports and so on), and all of them run before deployment: from 4 suites in Phase 0 to 65 in 0.65.0 and 83 in 0.87.0.
 - **Validation against the official source.** SPED files checked in the tax authority's validators (EFD ICMS/IPI in PVA; EFD-Contribuições and ECF in PGE), and eSocial and EFD-Reinf events sent to the government's restricted production environment, with receipts and totals matching the payroll to the cent.
 - **Written rules where the law leaves doubt.** Whatever is unclear becomes an "adopted rule", documented in the help and taken to an accountant, instead of a silent assumption.
 
@@ -194,9 +190,31 @@ Between 5 and 14 November 2026, Escrituro went from Phase 0 to version 0.65.0, i
 | ICMS ST and foreign trade | ICMS tax substitution lookup for all 27 states; checking of import invoices, import process with exchange rates and an import cost simulator |
 | Tax routine | NF-e capture by NSU and by access key, weekly tax bulletin and single-stage (monophasic) PIS/COFINS in the Simples (0.65.0, 2026-11-14; see the [tax engine case study](monofasico.md)) |
 
-The pilot is the author's own group, starting with period 11/2026: it runs in parallel with the current bookkeeping, without filing anything through Escrituro until the first months are checked.
+The pilot is the author's own group, starting with period 11/2026: it runs in parallel with the current bookkeeping, without filing anything through Escrituro until the first months are checked. Since 2026-11-17, an external accounting firm has also been a pilot.
 
-## 9. Numbers
+## 9. From 0.65 to 0.87
+
+Between 14 November and 13 December 2026, Escrituro went from 0.65.0 to 0.87.0, in 32 more versions, with the same ritual: a number, a dated note, a backup first and every suite before deployment. What changed:
+
+| Area | What came in |
+|---|---|
+| Ask the numbers | A Claude agent with 6 read-only tools (accounts, balances, income statement, monthly movement, entries and answer) answers questions about the company's numbers; citations are checked against what the tools returned, and the AI has a monthly spending cap per firm (0.74.0 and 0.74.1, 2026-11-23) |
+| From the number to the source | From the trial balance, income statement and balance sheet to the ledger, and from there to the document that generated the entry, across 18 source types, each with a tested link (0.73.0, 2026-11-23) |
+| Tax reform | IBS and CBS checked item by item against the tables of the tax authority's official calculator, 616 of 616 cases matching (0.72.0, 2026-11-21); IBS/CBS group on the firm's service invoice (0.70.0, 2026-11-19) |
+| Simples Nacional | Assessment by base tax ID, head office plus branches (0.67.0, 2026-11-14); CGSN Resolution 196/2026, with the 6th-bracket rule and the hybrid regime windows (0.82.0, 2026-12-05) |
+| Planning | Compare tax regimes (Simples, Presumed and Actual Profit) using the company's real last 12 months (0.76.0, 2026-12-02) |
+| Withholdings | The 200 current sub-items of the municipal service tax list (LC 116), with income tax, CSLL/PIS/COFINS, social security and ISS per item, and public bodies under IN RFB 1.234/2012 (0.78.0 to 0.81.0, 2026-12-02 and 03) |
+| Compliance | The public compliance page shows the "verified on" date of each rule, fed by a watcher of official sources (0.79.0, 2026-12-03) |
+| Security and LGPD | Support access only with the firm's release (0.69.0, 2026-11-17); automatic retention with periods per data type (0.83.0, 2026-12-05); mandatory two-factor authentication for administrators (0.84.0, 2026-12-05); trusted device, which keeps the session for 30 days only with two factors (0.85.1, 2026-12-12) |
+| Operations | Zero-downtime deployment since 2026-12-08, with the new version starting next to the old one; automated routines with an execution log (2026-11-30) |
+| Value for the firm | A "What Escrituro did for the firm" dashboard: deadlines, filings, invoices nobody typed, automatic entries, portal and fees (0.86.0, 2026-12-13); the same summary e-mailed to administrators every month (0.87.0, 2026-12-13) |
+| Client relationship | Bridge with [Clinalta](clinalta.md) for the finance of physicians and clinics (0.71.0, 2026-11-20); the firm's client app on iOS and Android (App Store since 2026-11-23) |
+
+On 2026-12-13 two free public tools went live on the website, at escrituro.com.br/ferramentas: a Simples simulator with IBS and CBS inside or outside the DAS, and an ICMS tax substitution calculator with adjusted MVA. They run in the browser, with the same tax code as the system.
+
+Still missing in 0.87.0: filing the PGDAS-D in production remains blocked until Serpro's activity table is checked against the official documentation; non-cumulative PIS/COFINS under Actual Profit is not yet generated in EFD-Contribuições; the 2027 CBS rate remains provisional until the Senate resolution; revenue from public bodies in the Simples (art. 25-A of CGSN Resolution 196) is not in yet; and split payment and the public API have not been built.
+
+## 10. Numbers
 
 Between 4 and 5 November 2026, from the first question to deployment:
 
@@ -242,18 +260,30 @@ At version 0.65.0, on 14 November 2026, recounted in the repository:
 | Automated assertions | 3,635, in 65 suites |
 | Manual topics | more than 200 |
 
-What is not done, stated just as clearly: filing the PGDAS-D in production is blocked until one parameter of Serpro's activity table is confirmed (the demo environment only accepts the official example); non-cumulative PIS/COFINS under Actual Profit is not assessed, and EFD-Contribuições is generated only under the cumulative regime; eSocial and EFD-Reinf were validated in restricted production but have no real activity in production yet; the CNAB 240 file still has to be certified with a bank; the 2027 CBS rate is a provisional parameter until the Senate resolution; and the pilot does not file anything through Escrituro yet.
+At 0.65.0, what was not done, stated just as clearly: filing the PGDAS-D in production was blocked until one parameter of Serpro's activity table was confirmed (the demo environment only accepts the official example); non-cumulative PIS/COFINS under Actual Profit was not assessed, and EFD-Contribuições was generated only under the cumulative regime; eSocial and EFD-Reinf had been validated in restricted production but had no real activity in production yet; the CNAB 240 file still had to be certified with a bank; the 2027 CBS rate was a provisional parameter until the Senate resolution; and the pilot did not file anything through Escrituro yet. What remains open in 0.87.0 is at the end of section 9.
 
-## 10. Lessons
+At version 0.87.0, on 13 December 2026, recounted in the repository:
+
+| Measure | Value |
+|---|---|
+| Commits | 139 |
+| Versioned files | 1,153 |
+| Lines of TypeScript | 134,322 |
+| Database tables | 167 |
+| Migrations | 68 |
+| Screens and routes | 277 (219 screens and 58 server routes) |
+| Automated assertions | 4,590, in 83 suites |
+
+## 11. Lessons
 
 - **Measuring beats describing.** The visual-standard agent read the colors from Phoenix screenshots pixel by pixel. The tokens came out exact, and the first screen already looked like the original instead of "inspired" by it.
 - **Independent review before code.** Thirty-one points fixed in an 11-thousand-word definition, by an agent that did not write it. Cheap compared to discovering in code that the AI quota would cost more than the subscription.
 - **External dates do not wait for the roadmap.** The definition tied completion criteria to January 2027. The review untied them: layout 021 and the hybrid Simples simulator move to Phase 2, and period 01/2027 can be redone later from the files.
 - **Business days are a business rule.** PGDAS-D postpones, FGTS Digital brings forward, and bank holidays count. The deadline engine is a pure function, tested against the real 2026 calendar.
 - **The official validator is the final test.** The first run of the Actual Profit ECF in PGE returned dozens of errors; the second, only environment ones. One error in another return came from a long dash copied from the official descriptions, which the validator itself rejects.
-- **The right domain is .com.br.** escrituro.com had been with a speculator since April. For a Brazilian product, the .com.br registered directly at the national registry is enough, after unlinking the owner's tax ID from the previous provider.
+- **The right domain is .com.br.** escrituro.com had been with a speculator since April. For a Brazilian product, the .com.br registered directly at the national registry is enough.
 
-## 11. Roadmap: shipped and still missing
+## 12. Roadmap: shipped and still missing
 
 The six phases of the definition, with what has shipped and what is missing. The gates stay the same: they only count with real use.
 
@@ -261,13 +291,13 @@ The six phases of the definition, with what has shipped and what is missing. The
 2. **Phase 1, bookkeeping and the Simples tax routine.** Shipped on 5 and 6 November 2026 (0.2 to 0.7): bookkeeping, NF-e and CT-e capture, national service invoice, Simples assessment and DEFIS, fees and client portal. Missing: filing the PGDAS-D in production. Gate: a full month of the pilot companies booked in the system.
 3. **Phase 2, standard regime and SPED.** Shipped from 6 to 7 November 2026 (0.8 to 0.17): ICMS, IPI, tax substitution and DIFAL, EFD ICMS/IPI, EFD-Contribuições, ECD, ECF, Reinf, DeSTDA, fixed assets and CIAP; EFD ICMS/IPI, EFD-Contribuições and ECF validated in the official programs. Missing: non-cumulative PIS/COFINS.
 4. **Phase 3, payroll and eSocial.** Shipped from 7 to 9 November 2026 (0.18 to 0.45), together with Actual Profit, e-Lalur and e-Lacs: events accepted in restricted production and totals checked against the payroll. Gate: the payroll of one pilot company closed in the system with real activity.
-5. **Phase 4, corporate records, AI and full portfolio.** Shipped on 9 and 10 November 2026 (0.46 to 0.56): corporate department, federal mailbox, AI, client app, BI, NPS and the onboarding script for the pilot firm. Gate in progress: the pilot operating its whole portfolio.
-6. **Phase 5, full tax reform and ecosystem.** Started in 0.58.0 with the 2027 reform under the standard regime and the hybrid Simples simulator. Missing: the final CBS rate, split payment and the public API. Gate: periods from 01/2027 onward assessed without rework.
+5. **Phase 4, corporate records, AI and full portfolio.** Shipped on 9 and 10 November 2026 (0.46 to 0.56): corporate department, federal mailbox, AI, client app, BI, NPS and the onboarding script for the pilot firm. Gate in progress: the pilots (the group and, since 2026-11-17, an external firm) operating their whole portfolio.
+6. **Phase 5, full tax reform and ecosystem (in progress).** Started in 0.58.0 with the 2027 reform under the standard regime and the hybrid Simples simulator. Shipped since then: IBS and CBS on the service invoice (0.70.0), checks against the official calculator's tables (0.72.0), regime comparison with the real last 12 months (0.76.0) and CGSN Resolution 196/2026 in the Simples (0.82.0). Missing: the final CBS rate, which depends on the Senate resolution, revenue from public bodies in the Simples (art. 25-A of CGSN Resolution 196), split payment and the public API. Gate: periods from 01/2027 onward assessed without rework.
 
-## 12. Stack
+## 13. Stack
 
-Next.js 16 with server actions · React 19 · TypeScript · Tailwind 4 · Drizzle ORM · PGlite in development and PostgreSQL in production · Docker on an ARM VM on Oracle Cloud in São Paulo, behind Caddy. Conventions inherited from the group: money in cents, dates always in São Paulo time, every table with the firm id, every action writes to the audit trail, nothing is deleted.
+Next.js 16.4 with server actions · React 19 · TypeScript · Tailwind 4 · Drizzle ORM · PGlite in development and PostgreSQL in production · Docker on an ARM VM on Oracle Cloud in São Paulo, behind Cloudflare and Caddy, with zero-downtime deployment. Conventions inherited from the group: money in cents, dates always in São Paulo time, every table with the firm id, every action writes to the audit trail, nothing is deleted.
 
-## 13. Code
+## 14. Code
 
 The repository is private: the product is commercial and will process third-party tax, accounting and payroll data. It can be shown in interviews or academic evaluation with the demo firm. The product definition, the market report and the research notes exist in the repository and follow this case.

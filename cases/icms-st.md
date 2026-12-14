@@ -1,13 +1,13 @@
 ---
 title: "ICMS ST: vigiar a legislação que muda sem aviso"
-description: Case do monitor de legislação de ICMS substituição tributária. Coleta e versiona as normas do Confaz e dos estados, detecta cada mudança com fonte e data, avisa por e-mail e publica dados abertos com vigência por item, a matriz de protocolos entre estados e a MVA de sete estados, já usados no cálculo de um sistema real. Construído com agentes de IA sob direção humana.
+description: Case do monitor de legislação de ICMS substituição tributária. Coleta e versiona as normas do Confaz e dos estados, detecta cada mudança com fonte e data, avisa por e-mail e publica dados abertos com vigência por item, a matriz de protocolos entre estados, a MVA de sete estados e, desde 10/11/2026, os segmentos de ST de GO, SC e PB, as alíquotas internas dos 27 estados, a TIPI e a TEC, já usados no cálculo de um sistema real. Construído com agentes de IA sob direção humana.
 ---
 
 # ICMS ST: vigiar a legislação que muda sem aviso
 
-**Período:** novembro de 2026 até hoje · **Papel:** idealização, levantamento das fontes, arquitetura, código, validação e publicação · **Estado:** Fase 0 em produção (37 fontes vigiadas); Fase 1 publicada (Convênio 142 e matriz de protocolos origem para destino); sete estados com lista e MVA estruturadas; parâmetros já conferidos contra o sistema de cotação de uma empresa real
+**Período:** novembro de 2026 até hoje · **Papel:** idealização, levantamento das fontes, arquitetura, código, validação e publicação · **Estado:** Fase 0 em produção (37 fontes vigiadas no lançamento, 92 em 13/12/2026); Fase 1 publicada (Convênio 142 e matriz de protocolos origem para destino); sete estados com lista e MVA estruturadas, mais GO, SC e PB por segmento; parâmetros já conferidos contra o sistema de cotação de uma empresa real
 
-> Resumo em uma frase: em dois dias saí de uma dor de quem vende mercadoria ("a regra de ICMS ST muda e ninguém me avisa") para um monitor em produção que vigia 37 fontes oficiais e avisa o que mudou e desde quando, mais dados abertos com o histórico de cada item, a matriz que diz de qual estado para qual o remetente retém o imposto e a MVA de sete estados, cruzados entre si e já usados para conferir o cálculo de um sistema em produção.
+> Resumo em uma frase: em dois dias saí de uma dor de quem vende mercadoria ("a regra de ICMS ST muda e ninguém me avisa") para um monitor em produção que vigiava 37 fontes oficiais (92 em 13/12/2026) e avisa o que mudou e desde quando, mais dados abertos com o histórico de cada item, a matriz que diz de qual estado para qual o remetente retém o imposto e a MVA de sete estados, cruzados entre si e já usados para conferir o cálculo de um sistema em produção.
 
 ## 1. Contexto e problema
 
@@ -81,7 +81,7 @@ Três regras de projeto que valem em todas as fases:
 
 ## 5. Fase 0: o monitor em produção
 
-O monitor vigia hoje 37 fontes: o Convênio 142 e os índices anuais do Confaz; os 13 protocolos vigentes que São Paulo assina (11 de materiais de construção, autopeças e eletrônicos); a lista e as portarias de MVA de São Paulo, os artigos de alíquota, os atos recentes e a busca no Diário Oficial; e as leis de ST de MG, PR, RS, BA, MT, PE e AL. Cada página vira texto com uma linha por item de tabela, para que a mudança de uma MVA apareça como uma linha:
+O monitor vigiava 37 fontes em 10/11/2026: o Convênio 142 e os índices anuais do Confaz; os 13 protocolos vigentes que São Paulo assina (11 de materiais de construção, autopeças e eletrônicos); a lista e as portarias de MVA de São Paulo, os artigos de alíquota, os atos recentes e a busca no Diário Oficial; e as leis de ST de MG, PR, RS, BA, MT, PE e AL. Em 13/12/2026 são 92: entraram os 41 demais protocolos de ST vigentes do Confaz, GO, SC e PB, as leis de alíquota interna e FCP de nove estados, a TIPI e a TEC. Cada página vira texto com uma linha por item de tabela, para que a mudança de uma MVA apareça como uma linha:
 
 ```
 - 2 | Argamassas | 10.002.00 | 3816.00.1 3824.50.00 | 70%
@@ -191,7 +191,7 @@ O que já está medido:
 - **Gabarito da matriz:** 44 casos de NCM por estado conferidos à mão no texto do protocolo e numa base comercial; a matriz acerta os 44, incluindo os difíceis (Mato Grosso sem a abraçadeira desde 01/01/2026 e com os niples, o NCM do cabo quebrado em duas linhas no protocolo de Alagoas).
 - **MVA estadual:** os valores dos produtos da empresa conferem com a norma em sete estados, e com a base comercial onde ela tem a tabela, para a redação vigente e a anterior.
 - **Cruzamento entre fontes independentes:** lei estadual contra protocolo, com as taxas de coerência da tabela da seção 6.3. É a forma de medir exatidão sem depender de um gabarito feito à mão.
-- **Monitor:** coletas repetidas sem aviso falso nas 37 fontes; o mesmo resultado no computador de desenvolvimento e no servidor.
+- **Monitor:** coletas repetidas sem aviso falso nas 37 fontes de 10/11/2026; o mesmo resultado no computador de desenvolvimento e no servidor. Com as 92 fontes, a página de bloqueio do firewall de uma secretaria chegou a virar aviso falso; desde 29/11/2026 ela conta como erro de coleta, com nova tentativa.
 
 Para a pós, o experimento central segue sendo a extração de parâmetros a partir de texto normativo: comparar a IA com esquema de saída fixo contra a extração determinística, medindo exatidão por campo e por estado. Os leitores de tabela deste case viraram a linha de base e o gerador de rótulos desse experimento.
 
@@ -201,9 +201,9 @@ Tudo em 10 de novembro de 2026.
 
 | Medida | Valor |
 |---|---|
-| Fontes oficiais vigiadas em produção | 37 |
+| Fontes oficiais vigiadas em produção | 37 (92 em 13/12/2026) |
 | Protocolos lidos com vigência por item | 18 (13 vigentes, 5 revogados em 2026) |
-| Estados com lista e MVA estruturadas | 7 (MG, PR, RS, BA, MT, PE, AL) |
+| Estados com lista e MVA estruturadas | 7 (MG, PR, RS, BA, MT, PE, AL), mais GO, SC e PB por segmento |
 | Linhas da matriz SP para destino | 2.648, para 18 estados |
 | Linhas da matriz origem para destino | 24.512, entre 16 origens |
 | Casos do gabarito da matriz acertados | 44 de 44 |
@@ -226,11 +226,11 @@ O que não está feito, dito com a mesma clareza: RJ, DF, ES, AP e PA não têm 
 
 ## 10. Próximos passos
 
-1. **Fase 0, fundação (no ar).** Portão: 30 dias de coleta sem falha silenciosa e toda mudança detectada em até 24 horas.
+1. **Fase 0, fundação (no ar).** Portão: 30 dias de coleta sem falha silenciosa e toda mudança detectada em até 24 horas. *Atualização em 13/12/2026:* os 30 dias se completaram em 08/12/2026, com três quebras de fonte no caminho: a SEFAZ-SP passou a montar a lista de atos recentes no navegador, a página de bloqueio do firewall da SEFAZ-MT virava falsa mudança e a página da lei de MG deixou de responder. As três foram consertadas em 29/11/2026, com testes sobre recortes das páginas reais, e os eventos falsos foram descartados.
 2. **Fase 1, base nacional (publicada).** Próximo: os protocolos que SP não assina, para completar a matriz entre os demais estados.
-3. **Estados.** SC e os que não têm protocolo com SP; RJ, DF, ES, AP e PA quando houver fonte que um programa possa ler. Portão: lista e MVA cruzadas com o protocolo, como nos sete primeiros.
+3. **Estados.** SC, GO e PB entraram em 10/11/2026, por segmento. Faltam os demais que não têm protocolo com SP, e RJ, DF, ES, AP e PA quando houver fonte que um programa possa ler. Portão: lista e MVA cruzadas com o protocolo, como nos sete primeiros.
 4. **Interpretador com IA e fila de revisão** para decretos em prosa, medido contra os leitores de tabela.
-5. **Escrituro.** Alerta por carteira de clientes do escritório e consulta por NCM com MVA ajustada.
+5. **Escrituro.** Alerta por carteira de clientes do escritório e consulta por NCM com MVA ajustada. *Feito em parte:* o [Escrituro](escrituro.md) já consulta a ST com o efeito no destino de cada estado (0.58.6, 10/11/2026) e tem a ficha fiscal do NCM (0.66.0, 14/11/2026); desde 13/12/2026 o site do Escrituro tem uma [calculadora de ICMS ST com MVA ajustada](https://escrituro.com.br/ferramentas/icms-st/), grátis e pública. Falta o alerta por carteira.
 
 O horizonte também está no desenho: a reforma tributária reduz o ICMS a partir de 2029 e a ST tende a encolher. O motor de vigilância legislativa (coletar, versionar, detectar, interpretar, avisar) é o mesmo que os escritórios vão precisar para o IBS e a CBS.
 

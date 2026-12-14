@@ -159,10 +159,12 @@ A validação recusa qualquer número que não esteja na descrição dos itens, 
 | Parte | O que entrou no ar em 28/11/2026 |
 |---|---|
 | ERP | Canal e contato de origem obrigatórios nas cotações novas; desfecho com motivo; histórico de contatos; API do agente com token e auditoria; tela Vendas › Follow-up do dia; PDF da cotação anexado no e-mail de retorno; manual do capítulo em português, inglês e espanhol |
-| Agente | Rodando em contêiner na Oracle Cloud; primeira execução real gravou 20 sugestões no ERP; 9 testes das regras |
+| Agente | Rodando em contêiner na Oracle Cloud; primeira execução real gravou 20 sugestões no ERP; 9 testes das regras (22 em 30/11/2026, com a lista de bloqueio) |
 | Robô de WhatsApp | Três modelos de retorno com botões (acompanhamento, ajuste, encerramento) enviados à análise da Meta; o botão que o cliente toca já registra o desfecho |
 
 Cada execução do agente termina com uma linha de resumo (fila, sugestões, sem contato, item resumido por IA, erros), que é a base da medição.
+
+*Atualização em 13/12/2026:* a versão 0.2.0 (29/11/2026) trouxe a governança antes de o agente rodar sozinho: segredos próprios em vez das variáveis do ERP, contêiner com usuário sem privilégio, só leitura e com memória e CPU limitadas, biblioteca da IA travada numa versão, e à IA vão só a descrição e a unidade dos itens, sem preço nem quantidade. Em 30/11/2026 entrou a lista de bloqueio: o cliente que pediu para não ser contatado sai da fila por cliente, CNPJ, cotação ou telefone, e se a lista falta ou tem linha inválida o agente para.
 
 ## 5. Como se mede
 

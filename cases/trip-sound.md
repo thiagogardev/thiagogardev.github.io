@@ -5,7 +5,7 @@ description: Case do sistema de gestão sob medida da Trip Sound Auto Care, loja
 
 # Trip Sound: trocar o motor sem trocar o volante
 
-**Período:** dezembro de 2026 até hoje · **Papel:** idealização, levantamento com a loja, arquitetura, código, migração dos dados e operação · **Estado:** no ar em ambiente de teste com os dados reais migrados; virada para produção em preparação · **Atualizado em:** 07/12/2026
+**Período:** dezembro de 2026 até hoje · **Papel:** idealização, levantamento com a loja, arquitetura, código, migração dos dados e operação · **Estado:** no ar em ambiente de teste com os dados reais migrados; virada para produção em preparação · **Atualizado em:** 13/12/2026
 
 > Resumo em uma frase: a loja tinha um ERP que guardava tudo e não respondia a nada; em três dias saiu um sistema próprio, com a mesma organização de telas que a equipe já usava, para ninguém reaprender, e com a pergunta que o balcão mais faz respondida em um campo: "o que já foi feito neste carro e o que ainda está na garantia?".
 
@@ -40,7 +40,7 @@ A promessa ao sócio foi simples: *"você me mostra as telas e as funções que 
 | Antes | Depois |
 |---|---|
 | Garantia: abrir o pedido de venda, voltar dois anos e caçar pedido por pedido | Digita a placa e vê tudo o que foi feito no carro, com a data de fim da garantia de cada item e a situação ("na garantia", "vencida") |
-| Placa como texto solto na observação | Veículo cadastrado com placa, marca, modelo, cor, ano, km e donos; as placas antigas foram lidas das observações na migração |
+| Placa como texto solto na observação | Veículo cadastrado pela placa; desde 08/12/2026 a janela do veículo mostra só placa, marca, modelo e ano. As placas antigas foram lidas das observações na migração |
 | Telas por área de trabalho remota | Sistema web direto no navegador, no computador ou no celular; pesquisas em dezenas de milissegundos |
 | Produto fechado | Pedido do sócio por áudio de WhatsApp vira tela nova no mesmo dia |
 | Dados presos no fornecedor | 6.904 pedidos, 1.713 produtos e 2.230 clientes desde 2020 migrados pelo backup oficial |
@@ -113,9 +113,17 @@ flowchart LR
 - **O dado ruim do passado tem valor.** A placa escrita à mão na observação parecia lixo. Lida com cuidado, virou o histórico de cada carro desde 2020.
 - **Documentar acha defeito.** Ao escrever a documentação técnica, apareceram duas coisas que o código não fazia como o texto dizia. Saíram do texto e entraram na lista de correções.
 
-## 7. Próximos passos
+## 7. Atualizações de 08/12/2026
+
+- **Ficha dos carros antigos:** 5.230 fichas de veículo preenchidas com o modelo (a maioria também com marca e cor) a partir das observações dos pedidos antigos, sem sobrescrever o que já estava preenchido.
+- **App de computador:** o sistema também abre num aplicativo próprio para Windows, com download no site da loja.
+- **PIX do PDV:** a venda paga por PIX no balcão entra já baixada na conta do banco cadastrada no sistema.
+- **Sem venda sem estoque:** produto sem saldo não entra no pedido de venda nem no PDV.
+- **Estoque igual ao antigo:** cadastro de produtos nas mesmas 9 abas, locais de estoque, ajuste de produto e os relatórios de estoque.
+
+## 8. Próximos passos
 
 - Virada para produção, com a medição do tempo das mesmas operações antes e depois.
 - NFS-e (serviço) e NFC-e em produção.
 - Cadastro dos prazos de garantia por grupo de produto, com a loja.
-- Migração do segundo banco do sistema antigo, com o cadastro completo de clientes e o financeiro.
+- Migração do segundo banco do sistema antigo, com o cadastro completo de clientes e o financeiro. *Feito em parte em 08/12/2026:* os clientes e os campos de cadastro do sistema antigo foram importados; falta o banco do financeiro.

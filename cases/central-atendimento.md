@@ -11,7 +11,7 @@ description: Case da Central de Atendimento por WhatsApp da Asset Tecnologia. N�
 
 ## 1. Contexto e problema
 
-A Asset Tecnologia tem três produtos: o [Escrituro](escrituro.md), sistema para escritórios de contabilidade, o [Clinalta](clinalta.md), sistema para clínicas, e um terceiro em fase piloto. A equipe é pequena, e os três prometem a mesma coisa nas suas definições: suporte humano com prazo e ajuda em toda tela.
+A Asset Tecnologia tem três produtos: o [Escrituro](escrituro.md), sistema para escritórios de contabilidade, o [Clinalta](clinalta.md), sistema para clínicas, e o [Citacerta](citacerta.md), IA para advogados focada em confiabilidade. A equipe é pequena, e os três prometem a mesma coisa nas suas definições: suporte humano com prazo e ajuda em toda tela.
 
 Três problemas apareceram juntos:
 
@@ -30,7 +30,7 @@ A decisão: um serviço próprio, separado dos três sistemas, com um número of
 | Número oficial ligado na WhatsApp Cloud API | 11/11/2026 |
 | Base de ajuda do Escrituro | cerca de 200 tópicos, publicados pelo próprio sistema |
 | Custo por pergunta respondida pela IA | de cerca de US$ 0,09 para cerca de US$ 0,0004 |
-| Suítes de teste | 6 (fluxo, WhatsApp, IA, login, e-mail e SLA) |
+| Suítes de teste | 11 em 13/12/2026 (6 no lançamento: fluxo, WhatsApp, IA, login, e-mail e SLA) |
 
 A queda de custo veio de duas trocas medidas na primeira semana: a primeira pergunta real foi respondida certo pelo modelo maior, sem cache, a cerca de US$ 0,09; com o Claude Haiku e as instruções e o índice do manual em cache de prompt, a mesma classe de pergunta passou a custar cerca de US$ 0,0004. Duas ordens de grandeza, sem trocar a regra de só responder pelo manual.
 
@@ -94,13 +94,20 @@ O que ficou:
 ## 7. Próximos passos
 
 1. **Contingência ativa:** número reserva pronto para assumir o canal.
-2. **IA nos outros produtos:** ligar a resposta automática do Clinalta quando a base de ajuda dele estiver publicada para a Central.
-3. **Modelos aprovados:** mensagens fora da janela de 24 horas por modelo aprovado pela Meta.
+2. **IA nos outros produtos:** ligar a resposta automática do Clinalta quando a base de ajuda dele estiver publicada para a Central. *Feito em 19/11/2026:* a IA do Clinalta responde pela base de ajuda dele, com regra própria (sem orientação de saúde e sem dado de paciente).
+3. **Modelos aprovados:** mensagens fora da janela de 24 horas por modelo aprovado pela Meta. *Feito:* lembrete de consulta do Clinalta (14/11/2026), aviso à equipe quando abre chamado ou a janela vai fechar (15/11), mensagens de relacionamento do Clinalta (20/11), aviso de receita (23/11) e alerta de prazo do Citacerta (26/11).
 4. **Financeiro automático:** segunda via e situação da fatura pelo próprio WhatsApp.
 5. **Medição:** cada resposta da IA guarda se resolveu ou se a pessoa pediu um consultor; a taxa de resolução sem humano por produto é a métrica que decide se a IA ajuda.
 
-## 8. Stack e código
+## 8. Atualizações até 13/12/2026
 
-Next.js 16 · React 19 · TypeScript · Drizzle ORM · PostgreSQL (PGlite no desenvolvimento) · WhatsApp Cloud API · Claude Haiku com cache de prompt e saída estruturada · Amazon SES · Docker numa VM ARM na Oracle Cloud em São Paulo, atrás do Caddy.
+- **Segurança (29/11/2026):** Next.js 16.4.6, container Docker sem root, código de duas etapas de uso único e limite de tentativas de login.
+- **Teto de gasto (03/12/2026):** além do limite de perguntas, a IA tem um teto diário de gasto em dólar.
+- **Senha (10/12/2026):** a senha do painel passou a ser guardada como hash PBKDF2.
+- **Tech Provider (10/12/2026):** com a Asset aprovada como Tech Provider da Meta, a Central só trata as mensagens do próprio número e avisa por e-mail quando um cliente conecta o WhatsApp dele à Asset.
+
+## 9. Stack e código
+
+Next.js 16 · React 19 · TypeScript · Drizzle ORM · PostgreSQL (PGlite no desenvolvimento) · WhatsApp Cloud API · Claude Haiku com cache de prompt e saída estruturada · Amazon SES · Docker numa VM ARM na Oracle Cloud em São Paulo, atrás do Caddy e, desde 05/12/2026, do proxy do Cloudflare.
 
 O código é privado; mostro em entrevista, com o simulador de conversa do ambiente de desenvolvimento.
