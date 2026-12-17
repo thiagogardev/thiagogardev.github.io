@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T15:54:09.483Z",
+ "atualizado": "2026-12-17T21:53:30.005Z",
  "inicio": "2026-10-17",
  "frentes": [
   "sistemas",
@@ -802,26 +802,26 @@
   },
   {
    "dia": "2026-12-14",
-   "tarefas": 23,
-   "passos": 37,
+   "tarefas": 13,
+   "passos": 25,
    "commits": 14,
-   "deploys": 3,
-   "sessoes": 14,
+   "deploys": 1,
+   "sessoes": 13,
    "frentes": {
-    "sistemas": 18,
+    "sistemas": 8,
     "outros": 2,
     "carreira": 3
    }
   },
   {
    "dia": "2026-12-15",
-   "tarefas": 113,
-   "passos": 209,
+   "tarefas": 96,
+   "passos": 172,
    "commits": 30,
-   "deploys": 14,
-   "sessoes": 18,
+   "deploys": 9,
+   "sessoes": 17,
    "frentes": {
-    "sistemas": 40,
+    "sistemas": 23,
     "carreira": 13,
     "infra": 10,
     "outros": 50
@@ -829,13 +829,13 @@
   },
   {
    "dia": "2026-12-16",
-   "tarefas": 146,
-   "passos": 223,
+   "tarefas": 131,
+   "passos": 206,
    "commits": 61,
-   "deploys": 27,
-   "sessoes": 12,
+   "deploys": 22,
+   "sessoes": 11,
    "frentes": {
-    "sistemas": 19,
+    "sistemas": 4,
     "infra": 16,
     "carreira": 5,
     "outros": 106
@@ -843,16 +843,16 @@
   },
   {
    "dia": "2026-12-17",
-   "tarefas": 42,
-   "passos": 30,
-   "commits": 14,
-   "deploys": 3,
-   "sessoes": 10,
+   "tarefas": 44,
+   "passos": 65,
+   "commits": 25,
+   "deploys": 7,
+   "sessoes": 13,
    "frentes": {
-    "carreira": 21,
+    "sistemas": 6,
+    "carreira": 23,
     "infra": 1,
-    "sistemas": 14,
-    "outros": 6
+    "outros": 14
    }
   }
  ]
