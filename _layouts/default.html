@@ -80,7 +80,7 @@
     @keyframes painel-abre { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
     .menu .rotulo { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-soft); margin: 0 0 8px 10px; }
     .menu .painel a { text-decoration: none; }
-    .menu .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .menu .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
     .menu .card { display: flex; flex-direction: column; gap: 10px; white-space: normal; padding: 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); background: var(--bg-soft); transition: border-color .12s, transform .12s, box-shadow .12s; }
     .menu .card:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,23,42,.08); }
     .menu .card i { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font: 700 17px/1 Georgia, "Times New Roman", serif; font-style: normal; }
@@ -104,6 +104,9 @@
     .menu .destaque span { flex: 1; font-size: 13.5px; line-height: 1.4; color: #cfd8d2; }
     .menu .destaque span b { display: block; color: #fff; font-size: 14.5px; }
     .menu .destaque strong { flex: none; font-size: 13.5px; color: #C9A24D; }
+    .menu .card i img, .menu .destaque i img { width: 100%; height: 100%; display: block; border-radius: inherit; }
+    .menu .destaque.comexalta { background: #0D2A42; }
+    .menu .destaque.comexalta strong { color: #5EEAD4; }
     .menu .todos { display: inline-block; margin: 12px 0 0 10px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
     .menu .todos:hover span { margin-left: 3px; }
     @media (max-width: 600px) {
@@ -189,7 +192,8 @@
             <div class="cards">
               <a class="card" href="{{ '/en/cases/escrituro.html' | relative_url }}"{% if page.url == '/en/cases/escrituro.html' %} aria-current="page"{% endif %}><i style="background:#2F4F8F;color:#fff" aria-hidden="true">E</i><span><b>Escrituro</b><small>System for accounting firms</small><em>Live · web and mobile apps</em></span></a>
               <a class="card" href="{{ '/en/cases/clinalta.html' | relative_url }}"{% if page.url == '/en/cases/clinalta.html' %} aria-current="page"{% endif %}><i style="background:#0A84C6;color:#fff" aria-hidden="true">C</i><span><b>Clinalta</b><small>Practice management for clinics</small><em>Live · web and mobile apps</em></span></a>
-              <a class="card" href="{{ '/en/cases/citacerta.html' | relative_url }}"{% if page.url == '/en/cases/citacerta.html' %} aria-current="page"{% endif %}><span class="novo">{% if page.lang == 'en' %}New{% else %}Novo{% endif %}</span><i style="background:#04342C;color:#C9A24D" aria-hidden="true">§</i><span><b>Citacerta</b><small>Legal AI that checks every citation</small><em>Live · pilot by invitation</em></span></a>
+              <a class="card" href="{{ '/en/cases/comexalta.html' | relative_url }}"{% if page.url == '/en/cases/comexalta.html' %} aria-current="page"{% endif %}><span class="novo">{% if page.lang == 'en' %}New{% else %}Novo{% endif %}</span><i aria-hidden="true"><img src="{{ '/assets/comexalta/icon.svg' | relative_url }}" alt=""></i><span><b>Comexalta</b><small>Foreign trade intelligence and operations</small><em>Live · web, iOS and Android</em></span></a>
+              <a class="card" href="{{ '/en/cases/citacerta.html' | relative_url }}"{% if page.url == '/en/cases/citacerta.html' %} aria-current="page"{% endif %}><i style="background:#04342C;color:#C9A24D" aria-hidden="true">§</i><span><b>Citacerta</b><small>Legal AI that checks every citation</small><em>Live · pilot by invitation</em></span></a>
               <a class="card" href="{{ '/en/cases/trip-sound.html' | relative_url }}"{% if page.url == '/en/cases/trip-sound.html' %} aria-current="page"{% endif %}><i style="background:#313131;color:#e8d833" aria-hidden="true">T</i><span><b>Trip Sound</b><small>Store system replacing a legacy ERP</small><em class="teste">In testing at the shop</em></span></a>
             </div>
             <div class="colunas">
@@ -210,7 +214,7 @@
                 <a href="{{ '/en/cases/seguranca-governanca.html' | relative_url }}"{% if page.url == '/en/cases/seguranca-governanca.html' %} aria-current="page"{% endif %}><b>Security and governance</b><small>What comes after building</small></a>
               </div>
             </div>
-            <a class="destaque" href="{{ '/en/cases/citacerta.html' | relative_url }}"><i aria-hidden="true">§</i><span><b>New case study: how the Citacerta engine works</b>97.6% accuracy against 36% for AI alone, five verification layers and the benchmark</span><strong>Read &rarr;</strong></a>
+            <a class="destaque comexalta" href="{{ '/en/cases/comexalta.html' | relative_url }}"><i aria-hidden="true"><img src="{{ '/assets/comexalta/icon.svg' | relative_url }}" alt=""></i><span><b>New case study: likely is not certain</b>Who likely imports each product, with confidence and reasons, and an AI that prepares the work</span><strong>Read &rarr;</strong></a>
             <a class="todos" href="{{ '/en/#projects' | relative_url }}">See all projects <span aria-hidden="true">&rarr;</span></a>
           </div>
         </details>
@@ -227,7 +231,8 @@
             <div class="cards">
               <a class="card" href="{{ '/cases/escrituro.html' | relative_url }}"{% if page.url == '/cases/escrituro.html' %} aria-current="page"{% endif %}><i style="background:#2F4F8F;color:#fff" aria-hidden="true">E</i><span><b>Escrituro</b><small>Sistema para escritórios de contabilidade</small><em>No ar · web, iOS e Android</em></span></a>
               <a class="card" href="{{ '/cases/clinalta.html' | relative_url }}"{% if page.url == '/cases/clinalta.html' %} aria-current="page"{% endif %}><i style="background:#0A84C6;color:#fff" aria-hidden="true">C</i><span><b>Clinalta</b><small>Gestão de clínicas e consultórios</small><em>No ar · web, iOS e Android</em></span></a>
-              <a class="card" href="{{ '/cases/citacerta.html' | relative_url }}"{% if page.url == '/cases/citacerta.html' %} aria-current="page"{% endif %}><span class="novo">{% if page.lang == 'en' %}New{% else %}Novo{% endif %}</span><i style="background:#04342C;color:#C9A24D" aria-hidden="true">§</i><span><b>Citacerta</b><small>IA jurídica que confere cada citação</small><em>No ar · piloto por convite</em></span></a>
+              <a class="card" href="{{ '/cases/comexalta.html' | relative_url }}"{% if page.url == '/cases/comexalta.html' %} aria-current="page"{% endif %}><span class="novo">{% if page.lang == 'en' %}New{% else %}Novo{% endif %}</span><i aria-hidden="true"><img src="{{ '/assets/comexalta/icon.svg' | relative_url }}" alt=""></i><span><b>Comexalta</b><small>Comércio exterior: mercado e operação</small><em>No ar · web, iOS e Android</em></span></a>
+              <a class="card" href="{{ '/cases/citacerta.html' | relative_url }}"{% if page.url == '/cases/citacerta.html' %} aria-current="page"{% endif %}><i style="background:#04342C;color:#C9A24D" aria-hidden="true">§</i><span><b>Citacerta</b><small>IA jurídica que confere cada citação</small><em>No ar · piloto por convite</em></span></a>
               <a class="card" href="{{ '/cases/trip-sound.html' | relative_url }}"{% if page.url == '/cases/trip-sound.html' %} aria-current="page"{% endif %}><i style="background:#313131;color:#e8d833" aria-hidden="true">T</i><span><b>Trip Sound</b><small>Sistema da loja no lugar do legado</small><em class="teste">Em teste na loja</em></span></a>
             </div>
             <div class="colunas">
@@ -248,7 +253,7 @@
                 <a href="{{ '/cases/seguranca-governanca.html' | relative_url }}"{% if page.url == '/cases/seguranca-governanca.html' %} aria-current="page"{% endif %}><b>Segurança e governança</b><small>O que vem depois de construir</small></a>
               </div>
             </div>
-            <a class="destaque" href="{{ '/cases/citacerta.html' | relative_url }}"><i aria-hidden="true">§</i><span><b>Case novo: como funciona o motor do Citacerta</b>97,6% de acerto contra 36% da IA sozinha, cinco camadas de conferência e o benchmark</span><strong>Ler &rarr;</strong></a>
+            <a class="destaque comexalta" href="{{ '/cases/comexalta.html' | relative_url }}"><i aria-hidden="true"><img src="{{ '/assets/comexalta/icon.svg' | relative_url }}" alt=""></i><span><b>Case novo: provável não é certeza</b>Quem provavelmente importa cada produto, com nota de confiança e o motivo</span><strong>Ler &rarr;</strong></a>
             <a class="todos" href="{{ '/#projetos' | relative_url }}">Ver todos os projetos <span aria-hidden="true">&rarr;</span></a>
           </div>
         </details>
