@@ -1,22 +1,22 @@
 ---
 title: "Trip Sound: trocar o motor sem trocar o volante"
-description: Case do sistema de gestão sob medida da Trip Sound Auto Care, loja automotiva premium em São Paulo. Um ERP de prateleira na nuvem guardava os dados, mas não respondia às perguntas do balcão. Em três dias, um sistema próprio com a mesma organização de telas que a equipe já conhecia, notas fiscais, estoque, financeiro, PDV e a consulta pela placa com a garantia de cada serviço.
+description: Case do sistema de gestão sob medida da Trip Sound Auto Care, loja automotiva premium em São Paulo. Um ERP de prateleira na nuvem guardava os dados, mas não respondia às perguntas do balcão. Em três dias, um sistema próprio com a mesma organização de telas que a equipe já conhecia, notas fiscais, estoque, financeiro, PDV e a consulta pela placa com a garantia de cada serviço. Em produção desde 28/12/2026, com aplicativo na App Store e no Google Play.
 ---
 
 # Trip Sound: trocar o motor sem trocar o volante
 
-**Período:** dezembro de 2026 até hoje · **Papel:** idealização, levantamento com a loja, arquitetura, código, migração dos dados e operação · **Estado:** no ar em ambiente de teste com os dados reais migrados; virada para produção em preparação · **Atualizado em:** 13/12/2026
+**Período:** dezembro de 2026 até hoje · **Papel:** idealização, levantamento com a loja, arquitetura, código, migração dos dados e operação · **Estado:** em produção desde 28/12/2026; aplicativo na [App Store](https://apps.apple.com/br/app/id6851447347) e no [Google Play](https://play.google.com/store/apps/details?id=br.com.tripsound.app) desde 26/12/2026 · **Atualizado em:** 31/12/2026
 
 > Resumo em uma frase: a loja tinha um ERP que guardava tudo e não respondia a nada; em três dias saiu um sistema próprio, com a mesma organização de telas que a equipe já usava, para ninguém reaprender, e com a pergunta que o balcão mais faz respondida em um campo: "o que já foi feito neste carro e o que ainda está na garantia?".
 
 ## 1. Contexto e problema
 
-A Trip Sound Auto Care é uma loja de serviços automotivos premium na zona leste de São Paulo, da qual sou sócio: películas, PPF, som, centrais multimídia, estética. A loja vende garantia: película e PPF têm prazos longos, e o cliente volta para cobrar.
+A Trip Sound Auto Care é uma loja de serviços automotivos premium na zona leste de São Paulo: películas, PPF, som, centrais multimídia, estética. A loja vende garantia: película e PPF têm prazos longos, e o cliente volta para cobrar.
 
 O sistema da loja era um ERP de prateleira na nuvem, acessado por área de trabalho remota. Ele emitia nota, baixava estoque e guardava os pedidos desde 2020. O problema não era falta de função, era outro:
 
 - **Não respondia às perguntas do balcão.** O cliente chega e pergunta se a película ainda está na garantia. O sistema não tinha cadastro de veículo: a placa ficava escrita na observação do pedido, em 79% dos 6.904 pedidos. Responder exigia abrir o pedido de venda, voltar dois anos na data e caçar pedido por pedido.
-- **Era lento.** Cada tela passava pela área de trabalho remota. O sócio que toca a operação reclamava da lentidão.
+- **Era lento.** Cada tela passava pela área de trabalho remota. Quem toca a operação reclamava da lentidão.
 - **Não dava para mudar.** Produto fechado, sem customização e sem API. Sem ordem de serviço própria; cartão e PIX só como texto na observação.
 - **Os dados estavam presos.** O contrato proíbe robôs e raspagem de tela. Sair dele exigia um caminho oficial para os dados.
 
@@ -24,7 +24,7 @@ E havia uma restrição que valia mais que todas as outras: **quem usa o sistema
 
 ## 2. A decisão: trocar o motor sem trocar o volante
 
-A promessa ao sócio foi simples: *"você me mostra as telas e as funções que usa e o que quer melhorar, e eu faço igual e melhor, na mesma organização"*.
+A promessa à loja foi simples: *"você me mostra as telas e as funções que usa e o que quer melhorar, e eu faço igual e melhor, na mesma organização"*.
 
 - **O volante fica.** Os menus por módulo, a ordem dos itens, a janela com as abas de acesso e manutenção, os nomes dos campos, os botões e as teclas de atalho (Insert para incluir item, F4 para a lista de preços, F2 a F9 no caixa) seguem o que a equipe já fazia de olhos fechados. Organização de tela não se copia como código: reproduzi a disposição e os atalhos, nunca nome, logo, ícones ou textos do produto anterior.
 - **O motor é novo.** Banco próprio, nossos servidores, cadastro de veículo de verdade, garantia por produto, notas fiscais por API, auditoria de tudo e ajuda em cada tela.
@@ -42,8 +42,8 @@ A promessa ao sócio foi simples: *"você me mostra as telas e as funções que 
 | Garantia: abrir o pedido de venda, voltar dois anos e caçar pedido por pedido | Digita a placa e vê tudo o que foi feito no carro, com a data de fim da garantia de cada item e a situação ("na garantia", "vencida") |
 | Placa como texto solto na observação | Veículo cadastrado pela placa; desde 08/12/2026 a janela do veículo mostra só placa, marca, modelo e ano. As placas antigas foram lidas das observações na migração |
 | Telas por área de trabalho remota | Sistema web direto no navegador, no computador ou no celular; pesquisas em dezenas de milissegundos |
-| Produto fechado | Pedido do sócio por áudio de WhatsApp vira tela nova no mesmo dia |
-| Dados presos no fornecedor | 6.904 pedidos, 1.713 produtos e 2.230 clientes desde 2020 migrados pelo backup oficial |
+| Produto fechado | Pedido da loja por áudio de WhatsApp vira tela nova no mesmo dia |
+| Dados presos no fornecedor | 7.977 pedidos desde 2020, com clientes, produtos e notas de entrada, migrados pelo backup oficial |
 | Cópia do banco guardada num computador da loja | Backup de hora em hora fora do servidor, cópia imutável e restauração testada |
 
 **Em números, nos três primeiros dias:**
@@ -64,7 +64,9 @@ A promessa ao sócio foi simples: *"você me mostra as telas e as funções que 
 
 *Painel do Faturamento, a primeira tela depois do login.*
 
-O que ainda não tenho, e o case vai mostrar quando tiver: a medição de tempo das mesmas operações no sistema antigo e no novo, feita na virada para produção.
+**Em 31/12/2026**, o sistema tem 108 commits, cerca de 52 mil linhas de TypeScript e 181 tópicos no manual.
+
+O que ainda não tenho, e o case vai mostrar quando tiver: a medição de tempo das mesmas operações antes e depois. Ela depende do dia a dia da loja, que volta a abrir em 04/01/2027 já no sistema novo.
 
 ## 4. Arquitetura
 
@@ -96,7 +98,7 @@ flowchart LR
 
 - **Placas reconhecidas no texto.** Um reconhecedor de placas no modelo antigo e no Mercosul leu as observações de anos de pedidos e criou os veículos ligados aos clientes. O mesmo reconhecedor serve à busca: o atendente digita a placa do jeito que vier.
 - **Nada grava duas vezes.** Clique duplo, tecla repetida ou internet lenta reenviando não duplicam pedido, venda ou baixa de estoque: cada envio tem uma chave única, e a repetição devolve o resultado já gravado.
-- **Migração só por caminho oficial.** Os dados saíram do backup oficial do banco que o próprio sistema gera, restaurado num servidor descartável. O script de migração pode rodar quantas vezes for preciso; na virada, roda uma última vez com o backup do dia.
+- **Migração só por caminho oficial.** Os dados saíram do backup oficial do banco que o próprio sistema gera, restaurado num servidor descartável. O script de migração pode rodar quantas vezes for preciso; na virada, rodou uma última vez com o backup do dia.
 - **Manual dentro do sistema.** Para quem não gosta de tecnologia, a ajuda precisa estar onde a dúvida aparece: F1 em qualquer tela abre o tópico daquela tela, com o passo a passo, os campos, as regras e o que a tela não faz.
 
   ![Manual do sistema com busca e os tópicos por módulo](../assets/trip-sound/ajuda.png)
@@ -104,7 +106,7 @@ flowchart LR
   *O manual inteiro, com busca. Escrever a ajuda tela por tela também achou defeitos antes de a equipe achar.*
 
 - **Segurança sem atrito.** Entrada com senha e código de 6 dígitos de aplicativo autenticador, auditoria de cada gravação e de cada login. Para o atrito não virar reclamação, a opção "manter conectado neste computador por 30 dias" veio no mesmo dia em que o pedido chegou.
-- **Sem "virar" pela metade.** Como a venda baixa o estoque, os dois sistemas não podem rodar em paralelo. A virada é de uma vez: último backup no fim do expediente, migração, conferência por amostragem e a loja abre no dia seguinte no sistema novo.
+- **Sem "virar" pela metade.** Como a venda baixa o estoque, os dois sistemas não podem rodar em paralelo. A virada foi de uma vez, com a loja fechada no recesso: último backup, ensaio, migração e conferência ([seção 7](#7-a-virada-para-produção)).
 
 ## 6. Lições
 
@@ -113,7 +115,33 @@ flowchart LR
 - **O dado ruim do passado tem valor.** A placa escrita à mão na observação parecia lixo. Lida com cuidado, virou o histórico de cada carro desde 2020.
 - **Documentar acha defeito.** Ao escrever a documentação técnica, apareceram duas coisas que o código não fazia como o texto dizia. Saíram do texto e entraram na lista de correções.
 
-## 7. Atualizações de 08/12/2026
+## 7. A virada para produção
+
+A virada foi em 28/12/2026, com a loja em recesso, na ordem que o risco pedia:
+
+1. **Ensaio antes de gravar.** O backup do dia foi restaurado num servidor descartável e a migração rodou primeiro numa cópia do banco de produção.
+2. **Conferência contra a origem.** Pedidos, valor total vendido, notas de entrada e saldo do estoque tinham de bater com o sistema antigo. Bateram: 7.977 pedidos e 2.299 notas de entrada nos dois lados, com o mesmo total.
+3. **Cópia do banco, e só então a gravação.** Os dados definitivos entraram às 13h05.
+4. **Nota fiscal por último.** Enquanto nenhuma nota valia, dava para voltar atrás. A emissão de verdade foi ligada às 13h14, continuando a numeração do sistema antigo.
+
+O sistema está pronto para emitir, mas a primeira nota de verdade ainda não saiu: ela vem com a primeira venda, na reabertura.
+
+## 8. O aplicativo
+
+A loja também trabalha fora do balcão, e o cliente quer pedir orçamento sem ligar. O aplicativo atende os dois: primeira linha de código em 23/12/2026, lançamento na [App Store](https://apps.apple.com/br/app/id6851447347) e no [Google Play](https://play.google.com/store/apps/details?id=br.com.tripsound.app) em 26/12/2026, para iPhone, iPad e Android.
+
+![Telas do aplicativo Trip Sound: início, serviços, um serviço e o pedido de orçamento](../assets/trip-sound/app.jpg)
+
+*O aplicativo do cliente, nas telas publicadas nas lojas.*
+
+- **Para o cliente:** os serviços, a loja e o pedido de orçamento com fotos do carro, sem criar conta.
+- **Para a equipe:** com o mesmo login e o código de 6 dígitos do sistema, os pedidos que chegam, os orçamentos e o pedido de venda, na rua ou na oficina.
+- **Um código só.** Expo e React Native para os três aparelhos. O aplicativo conversa com o sistema por uma API própria, e as regras de negócio ficam no servidor, num lugar só.
+- **Dados do cadastro protegidos.** Quem revisa o aplicativo nas lojas entra numa demonstração que nunca consulta o banco da loja.
+
+Em teste, para a versão 1.1: avisos no celular, vistoria de entrada com fotos e assinatura, agenda da oficina, aprovação do orçamento pelo cliente e o histórico do carro dele.
+
+## 9. Atualizações de 08/12/2026
 
 - **Ficha dos carros antigos:** 5.230 fichas de veículo preenchidas com o modelo (a maioria também com marca e cor) a partir das observações dos pedidos antigos, sem sobrescrever o que já estava preenchido.
 - **App de computador:** o sistema também abre num aplicativo próprio para Windows, com download no site da loja.
@@ -121,9 +149,11 @@ flowchart LR
 - **Sem venda sem estoque:** produto sem saldo não entra no pedido de venda nem no PDV.
 - **Estoque igual ao antigo:** cadastro de produtos nas mesmas 9 abas, locais de estoque, ajuste de produto e os relatórios de estoque.
 
-## 8. Próximos passos
+## 10. Próximos passos
 
-- Virada para produção, com a medição do tempo das mesmas operações antes e depois.
-- NFS-e (serviço) e NFC-e em produção.
+- Medir o tempo das mesmas operações antes e depois, com a loja aberta.
+- Acompanhar as primeiras notas (NF-e e NFC-e) em produção.
+- NFS-e, a nota de serviço, que ainda é emitida fora do sistema.
+- Versão 1.1 do aplicativo nas lojas.
 - Cadastro dos prazos de garantia por grupo de produto, com a loja.
-- Migração do segundo banco do sistema antigo, com o cadastro completo de clientes e o financeiro. *Feito em parte em 08/12/2026:* os clientes e os campos de cadastro do sistema antigo foram importados; falta o banco do financeiro.
+- Financeiro do sistema antigo, que fica num banco separado e ainda não foi migrado.
