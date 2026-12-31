@@ -1,0 +1,113 @@
+# Textos da página inicial em português (pt) e inglês (en). O desenho fica em _includes/home.html.
+pt:
+  selo: Forward Deployed AI Engineer
+  titulo: Do problema de negócio ao agente de IA em produção
+  abertura: Dirigi uma indústria B2B por 25 anos. Hoje projeto, construo e opero sistemas com IA dentro da operação de empresas, com testes e evals antes de cada publicação.
+  apoio: Engenheiro de produção, com pós-graduação em Sistemas Cognitivos com Agentes de IA. O que está aqui substituiu sistemas pagos, automatizou prospecção comercial e sobreviveu à perda total dos servidores físicos.
+  botao: Ver os projetos
+  fatos:
+    - { n: "25 anos", t: dirigindo uma indústria B2B }
+    - { n: "12 sistemas", t: em produção }
+    - { n: "4 aplicativos", t: na App Store e no Google Play }
+    - { n: "4 repositórios", t: abertos de código e dados }
+  produtos_titulo: Produtos
+  produtos_texto: Do levantamento à operação, com clientes e equipes de verdade do outro lado.
+  ler: Ler o case
+  produtos:
+    - { nome: Comexalta, url: /cases/comexalta.html, img: /assets/comexalta/pesquisa.png, corte: "transform:scale(1.25)", alt: "Pesquisa de empresas por NCM no Comexalta, com nota de confiança e motivo", largo: true, texto: "Comércio exterior para agentes de carga e despachantes: quem provavelmente importa cada produto, com nota de confiança e motivo, e IA que lê e-mails e documentos.", estado: "No ar · web, iOS e Android" }
+    - { nome: Escrituro, url: /cases/escrituro.html, img: /assets/escrituro/simples.png, corte: "transform:scale(1.3)", alt: "Apuração do Simples Nacional no Escrituro", largo: true, texto: "Sistema para escritórios de contabilidade: contábil, fiscal do Simples ao Lucro Real, SPED, folha com eSocial e IA que responde com a fonte.", estado: "No ar · web e aplicativo do cliente" }
+    - { nome: Clinalta, url: /cases/clinalta.html, img: /assets/clinalta/financeiro.png, corte: "transform:scale(1.65) translate(-19%,0)", alt: "Financeiro da clínica no Clinalta", texto: "Gestão de consultórios e clínicas: agenda, prontuário que não se altera, financeiro, convênios e teleconsulta.", estado: "No ar · web, iOS e Android" }
+    - { nome: Citacerta, url: /cases/citacerta.html, placar: "97,6%", contra: "de acerto no benchmark próprio, contra 36% de um modelo de ponta sozinho", texto: "IA para advogados em que nenhuma citação passa sem conferência na fonte oficial. Sem fonte, ela diz que não achou.", estado: "No ar · piloto por convite" }
+    - { nome: Trip Sound, url: /cases/trip-sound.html, img: /assets/trip-sound/carro-placa.png, corte: "transform:scale(1.75) translate(-16%,-9%)", alt: "Consulta pela placa no sistema da Trip Sound, com a garantia de cada serviço", texto: "Sistema e aplicativo de uma loja automotiva: digita a placa e vê tudo o que foi feito no carro e o que está na garantia.", estado: "No ar · web, iOS e Android" }
+  grupos:
+    - nome: IA e automação
+      itens:
+        - { nome: Genesis, url: /cases/genesis.html, texto: "Agentes que coletam fontes públicas, priorizam empresas e preparam a prospecção B2B de cada dia.", stack: "Next.js, PostgreSQL, pgvector, Claude API", estado: Em produção }
+        - { nome: Central de Atendimento, url: /cases/central-atendimento.html, texto: "Um WhatsApp para três produtos. A IA responde só com base no manual e abre chamado quando não sabe.", stack: "WhatsApp Cloud API, Claude Haiku", estado: Em produção }
+        - { nome: Robô de vendas, url: /cases/robo-acoplin.html, texto: "O lead do anúncio chega ao consultor já qualificado. O primeiro levou 4 minutos.", stack: "WhatsApp Cloud API, PostgreSQL", estado: Em produção }
+        - { nome: Agentes de vendas, url: /cases/agentes-vendas.html, texto: "Preparam o retorno das cotações paradas. Uma pessoa aprova cada envio.", stack: "Node.js, Claude API", estado: Em produção }
+        - { nome: Rede de streaming, url: /cases/rede-streaming.html, texto: "Seis agentes que preveem o pico de audiência antes de ele chegar. Projeto final da pós.", stack: "LangGraph, Spark, GraphRAG", estado: Projeto de arquitetura }
+    - nome: Fiscal e dados
+      itens:
+        - { nome: Motor tributário, url: /cases/monofasico.html, texto: "Decide item a item se há PIS/COFINS monofásico, sempre com a lei e o artigo.", stack: "TypeScript, PostgreSQL", estado: Em produção }
+        - { nome: Monitor ICMS ST, url: /cases/icms-st.html, texto: "Vigia 92 fontes oficiais, guarda cada versão da norma como prova e avisa quando muda.", stack: "Python, lxml, pdfplumber", estado: Em produção }
+        - { nome: Inteligência de importação, url: /cases/inteligencia-importacao.html, texto: "Da lista de quem importou à decisão de quem acionar, com o custo de importar 8.782 produtos.", stack: "Next.js, dados oficiais abertos", estado: Em produção }
+    - nome: Gestão e infraestrutura
+      itens:
+        - { nome: ERP de cotação e fiscal, texto: "Substituiu o ERP perdido num ransomware: cotação com ICMS ST, compras, estoque, financeiro e NF‑e.", stack: "Next.js, PostgreSQL", estado: Em produção }
+        - { nome: Controle Gerencial, texto: "Contabilidade gerencial de várias empresas, com DRE e fluxo de caixa consolidados.", stack: "Next.js, PostgreSQL", estado: Em produção }
+        - { nome: Recuperação de desastre, url: /cases/infraestrutura.html, texto: "Do ransomware a três nuvens em cinco dias, com backup imutável e restauração testada.", stack: "Docker, Caddy, Object Lock", estado: Em operação }
+        - { nome: Segurança e governança, url: /cases/seguranca-governanca.html, texto: "Auditoria de 13 aplicações com agentes de IA, corrigida em um dia, e a rotina que nasceu dela.", stack: "Claude Code, Cloudflare", estado: Em operação }
+  outros: Também fiz os sites da <a href="https://acoplin.com">Acoplin</a> em inglês e espanhol, da TT Imports e da <a href="https://assettecnologia.com.br">Asset Tecnologia</a>, e uma esteira de carrosséis e vídeos por código.
+  aberto_titulo: Código e dados abertos
+  aberto:
+    - { nome: monofasico-br, url: "https://github.com/thiagogardev/monofasico-br", texto: "Classificação de PIS/COFINS monofásico com a lei de cada produto." }
+    - { nome: custo-importacao-br, url: "https://github.com/thiagogardev/custo-importacao-br", texto: "Quanto custa importar qualquer NCM, só com dado oficial." }
+    - { nome: icms-st-dados, url: "https://github.com/thiagogardev/icms-st-dados", texto: "ICMS ST de dez estados e as alíquotas dos 27. Também no pip e no npm, como icms-st." }
+    - { nome: agentes-rede-streaming, url: "https://github.com/thiagogardev/agentes-rede-streaming", texto: "A arquitetura completa dos seis agentes." }
+  principios_titulo: Como trabalho
+  principios:
+    - { nome: Pessoa no circuito, texto: "Os agentes preparam e sugerem. A decisão comercial e o contato são de gente." }
+    - { nome: Infraestrutura própria, texto: "Servidor em São Paulo, reserva pronta e backup que ninguém apaga. Serviço externo entra por API e pode ser trocado." }
+    - { nome: Dado fora do código, texto: "Chave e dado de negócio nunca vão para o repositório. Todo envio passa por varredura." }
+    - { nome: Documentação em dia, texto: "Cada sistema tem arquitetura, banco, publicação e restauração escritos." }
+  diario: Ver o registro diário do trabalho com agentes
+  diario_url: /atividade.html
+  contato_titulo: Vamos conversar
+  contato: Os repositórios das empresas são privados. Mostro o código em entrevista, com dados sintéticos.
+en:
+  selo: Forward Deployed AI Engineer
+  titulo: From business problem to AI agent in production
+  abertura: I ran a B2B manufacturer for 25 years. Now I design, build and operate AI systems inside real operations, with tests and evals gating every release.
+  apoio: Production engineer, with a graduate degree in Cognitive Systems with AI Agents. The work here replaced paid systems, automated B2B prospecting and survived the total loss of the company's physical servers.
+  botao: See the projects
+  fatos:
+    - { n: "25 years", t: running a B2B manufacturer }
+    - { n: "12 systems", t: in production }
+    - { n: "4 apps", t: on the App Store and Google Play }
+    - { n: "4 repositories", t: of open code and data }
+  produtos_titulo: Products
+  produtos_texto: From requirements to operations, with real customers and teams on the other side.
+  ler: Read the case
+  produtos:
+    - { nome: Comexalta, url: /en/cases/comexalta.html, img: /assets/comexalta/pesquisa-en.png, corte: "transform:scale(1.25)", alt: "Company search by tariff code in Comexalta, with a confidence grade and the reason", largo: true, texto: "Foreign trade for freight forwarders and customs brokers: who probably imports each product, with a confidence grade and the reason, and AI that reads e-mails and documents.", estado: "Live · web, iOS and Android" }
+    - { nome: Escrituro, url: /en/cases/escrituro.html, img: /assets/escrituro/simples.png, corte: "transform:scale(1.3)", alt: "Tax calculation screen in Escrituro", largo: true, texto: "A system for Brazilian accounting firms: bookkeeping, taxes under every regime, government filings, payroll and AI that answers with its source.", estado: "Live · web and client app" }
+    - { nome: Clinalta, url: /en/cases/clinalta.html, img: /assets/clinalta/financeiro.png, corte: "transform:scale(1.65) translate(-19%,0)", alt: "Clinic finance screen in Clinalta", texto: "Practice management for clinics: schedule, tamper-proof patient records, finance, insurance billing and telemedicine.", estado: "Live · web, iOS and Android" }
+    - { nome: Citacerta, url: /en/cases/citacerta.html, placar: "97.6%", contra: "accuracy on its own benchmark, against 36% for a frontier model alone", texto: "Legal AI where no citation goes through without a check at the official source. With no source, it says it found nothing.", estado: "Live · pilot by invitation" }
+    - { nome: Trip Sound, url: /en/cases/trip-sound.html, img: /assets/trip-sound/carro-placa.png, corte: "transform:scale(1.75) translate(-16%,-9%)", alt: "Plate lookup in the Trip Sound system, with the warranty of each service", texto: "System and app for a car services shop: type the plate and see everything done to the car and what is still under warranty.", estado: "Live · web, iOS and Android" }
+  grupos:
+    - nome: AI and automation
+      itens:
+        - { nome: Genesis, url: /en/cases/genesis.html, texto: "Agents that collect public sources, rank companies and prepare each day's B2B prospecting.", stack: "Next.js, PostgreSQL, pgvector, Claude API", estado: In production }
+        - { nome: Support Center, url: /en/cases/central-atendimento.html, texto: "One WhatsApp number for three products. The AI answers only from the manual and opens a ticket when it does not know.", stack: "WhatsApp Cloud API, Claude Haiku", estado: In production }
+        - { nome: Sales bot, url: /en/cases/robo-acoplin.html, texto: "Ad leads reach the sales rep already qualified. The first one took 4 minutes.", stack: "WhatsApp Cloud API, PostgreSQL", estado: In production }
+        - { nome: Sales agents, url: /en/cases/agentes-vendas.html, texto: "They prepare the follow-up on stalled quotes. A person approves every message.", stack: "Node.js, Claude API", estado: In production }
+        - { nome: Streaming network, url: /en/cases/rede-streaming.html, texto: "Six agents that predict the audience peak before it arrives. Final project of my graduate degree.", stack: "LangGraph, Spark, GraphRAG", estado: Architecture design }
+    - nome: Tax and data
+      itens:
+        - { nome: Tax engine, url: /en/cases/monofasico.html, texto: "Decides, item by item, whether single-stage PIS/COFINS applies, always with the law and the article.", stack: "TypeScript, PostgreSQL", estado: In production }
+        - { nome: ICMS ST Monitor, url: /en/cases/icms-st.html, texto: "Watches 92 official sources, keeps every version of a rule as evidence and alerts on changes.", stack: "Python, lxml, pdfplumber", estado: In production }
+        - { nome: Import intelligence, url: /en/cases/inteligencia-importacao.html, texto: "From the list of who imported to the decision of whom to call, with the import cost of 8,782 products.", stack: "Next.js, open official data", estado: In production }
+    - nome: Management and infrastructure
+      itens:
+        - { nome: Quotation and tax ERP, texto: "Replaced the ERP lost to ransomware: quotes with state tax, purchasing, inventory, finance and invoices.", stack: "Next.js, PostgreSQL", estado: In production }
+        - { nome: Management accounting, texto: "Multi-company management accounting, with consolidated income statement and cash flow.", stack: "Next.js, PostgreSQL", estado: In production }
+        - { nome: Disaster recovery, url: /en/cases/infraestrutura.html, texto: "From ransomware to three clouds in five days, with immutable backups and tested restores.", stack: "Docker, Caddy, Object Lock", estado: In operation }
+        - { nome: Security and governance, url: /en/cases/seguranca-governanca.html, texto: "An audit of 13 applications with AI agents, fixed in one day, and the routine that came out of it.", stack: "Claude Code, Cloudflare", estado: In operation }
+  outros: I also built the websites of <a href="https://acoplin.com">Acoplin</a> in English and Spanish, TT Imports and <a href="https://assettecnologia.com.br">Asset Tecnologia</a>, and a pipeline that makes carousels and videos from code.
+  aberto_titulo: Open code and data
+  aberto:
+    - { nome: monofasico-br, url: "https://github.com/thiagogardev/monofasico-br", texto: "Single-stage PIS/COFINS classification with the law behind each product." }
+    - { nome: custo-importacao-br, url: "https://github.com/thiagogardev/custo-importacao-br", texto: "What it costs to import any product into Brazil, from official data only." }
+    - { nome: icms-st-dados, url: "https://github.com/thiagogardev/icms-st-dados", texto: "State tax substitution data for ten states and the rates of all 27. Also on pip and npm, as icms-st." }
+    - { nome: agentes-rede-streaming, url: "https://github.com/thiagogardev/agentes-rede-streaming", texto: "The full architecture of the six agents." }
+  principios_titulo: How I work
+  principios:
+    - { nome: Human in the loop, texto: "Agents prepare and suggest. The commercial decision and the contact belong to people." }
+    - { nome: My own infrastructure, texto: "A server in São Paulo, a standby and backups nobody can delete. External services come in through APIs and can be replaced." }
+    - { nome: Data out of the code, texto: "Keys and business data never go into the repository. Every push is scanned." }
+    - { nome: Documentation kept current, texto: "Every system has its architecture, database, deployment and restore written down." }
+  diario: See the daily log of the work with agents
+  diario_url: /en/atividade.html
+  contato_titulo: Let's talk
+  contato: The company repositories are private. I show the code in interviews, with synthetic data.

@@ -1,7 +1,7 @@
 ---
 lang: en
 title: "Security and governance: the part nobody tells you about after you build"
-description: Case study of a full security audit of 13 applications and 7 sites built with AI agents, audited and fixed in one day, and of the governance routine that came out of it. The 8 most common attacks on AI-built systems, a critical flaw fixed the same day, a forgotten server with a compromised site, the mistakes made along the way, the inventory, minimum standard and cadences, and what the routine delivered the following week: mandatory two-step verification for administrators, the Cloudflare proxy, error alerts without personal data, automatic LGPD retention, a job catalog with a checker and a disaster drill.
+description: "Case study of a full security audit of 13 applications and 7 sites built with AI agents, audited and fixed in one day, and of the governance routine that came out of it. The 8 most common attacks on AI-built systems, a critical flaw fixed the same day, a forgotten server with a compromised site, the mistakes made along the way, the inventory, minimum standard and cadences, and what the routine delivered the following week: mandatory two-step verification for administrators, the Cloudflare proxy, error alerts without personal data, automatic LGPD retention, a job catalog with a checker and a disaster drill."
 ---
 
 # Security and governance: the part nobody tells you about after you build

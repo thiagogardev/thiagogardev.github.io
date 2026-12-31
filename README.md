@@ -2,11 +2,11 @@
 
 # Do problema de negócio ao agente de IA em produção
 
-Dirigi uma indústria B2B por 25 anos. Hoje projeto, construo e opero sistemas com IA dentro da operação de empresas: 10 em produção, com testes e evals antes de cada publicação.
+Dirigi uma indústria B2B por 25 anos. Hoje projeto, construo e opero sistemas com IA dentro da operação de empresas: 12 em produção, com testes e evals antes de cada publicação.
 
 Engenheiro de produção, com pós-graduação em **Sistemas Cognitivos com Agentes de IA**.
 
-Este repositório é o índice do que construí para rodar as minhas próprias empresas: software que substituiu sistemas pagos, automatizou prospecção comercial e sobreviveu à perda total dos servidores físicos. Tudo em produção, usado todo dia, com problema real do outro lado.
+Este repositório é a fonte do site [garofalodeveloper.com](https://garofalodeveloper.com) e o índice completo dos projetos: software que substituiu sistemas pagos, automatizou prospecção comercial e sobreviveu à perda total dos servidores físicos.
 
 **Princípios que valem para todos os projetos**
 
