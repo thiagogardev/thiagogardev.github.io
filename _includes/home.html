@@ -21,6 +21,14 @@
   </div>
 </section>
 
+<section class="fluxos">
+  <div class="cabeca"><h2>{{ t.fluxos_titulo }}</h2><p>{{ t.fluxos_texto }}</p>
+    <ul class="quem"><li class="pessoa">{{ t.quem.pessoa }}</li><li class="ia">{{ t.quem.ia }}</li><li class="codigo">{{ t.quem.codigo }}</li></ul></div>
+  {% for f in t.fluxos %}<div class="fluxo"><h3>{{ f.nome }}{% if f.url %} <a href="{{ f.url | relative_url }}">{{ t.ler }} &rarr;</a>{% endif %}</h3>
+    <ol>{% for p in f.passos %}<li class="{{ p.q }}"><small>{{ t.quem[p.q] }}</small><b>{{ p.t }}</b><span>{{ p.d }}</span></li>{% endfor %}</ol>
+    <p class="volta"><span>{{ f.volta }}</span></p></div>{% endfor %}
+</section>
+
 {% for g in t.grupos %}<section class="grupo-lista">
   <h2>{{ g.nome }}</h2>
   <ul>{% for i in g.itens %}<li>{% if i.url %}<a href="{{ i.url | relative_url }}">{{ i.nome }}</a>{% else %}<b>{{ i.nome }}</b>{% endif %}<span class="texto">{{ i.texto }}<small class="stack">{{ i.stack }}</small></span><span class="estado">{{ i.estado }}</span></li>{% endfor %}</ul>

@@ -19,6 +19,29 @@ pt:
     - { nome: Clinalta, url: /cases/clinalta.html, img: /assets/clinalta/financeiro.png, corte: "transform:scale(1.65) translate(-19%,0)", alt: "Financeiro da clínica no Clinalta", texto: "Gestão de consultórios e clínicas: agenda, prontuário que não se altera, financeiro, convênios e teleconsulta.", estado: "No ar · web, iOS e Android" }
     - { nome: Citacerta, url: /cases/citacerta.html, placar: "97,6%", contra: "de acerto no benchmark próprio, contra 36% de um modelo de ponta sozinho", texto: "IA para advogados em que nenhuma citação passa sem conferência na fonte oficial. Sem fonte, ela diz que não achou.", estado: "No ar · piloto por convite" }
     - { nome: Trip Sound, url: /cases/trip-sound.html, img: /assets/trip-sound/carro-placa.png, corte: "transform:scale(1.75) translate(-16%,-9%)", alt: "Consulta pela placa no sistema da Trip Sound, com a garantia de cada serviço", texto: "Sistema e aplicativo de uma loja automotiva: digita a placa e vê tudo o que foi feito no carro e o que está na garantia.", estado: "No ar · web, iOS e Android" }
+  fluxos_titulo: Como funciona
+  fluxos_texto: Como um projeto chega à produção e como um agente trabalha por dentro.
+  quem: { pessoa: Pessoa, ia: IA, codigo: Código }
+  fluxos:
+    - nome: Do problema à produção
+      volta: O que a operação mostra vira o próximo ajuste
+      passos:
+        - { q: pessoa, t: Problema, d: "Quem opera mostra a tarefa que trava" }
+        - { q: pessoa, t: Regras, d: "O que decide cada caso, com a fonte" }
+        - { q: ia, t: Construção, d: "Agentes de código, em etapas pequenas" }
+        - { q: codigo, t: Testes e evals, d: "Se um falha, não publica" }
+        - { q: pessoa, t: Aprovação, d: "Vejo o resultado e autorizo" }
+        - { q: codigo, t: Produção, d: "Cópia antes, vigia depois" }
+    - nome: Um agente em produção, o retorno de cotações
+      url: /cases/agentes-vendas.html
+      volta: Sem resposta do cliente, a cotação volta para a fila
+      passos:
+        - { q: codigo, t: Fila, d: "Regras escolhem quem cobrar hoje" }
+        - { q: ia, t: Resumo, d: "Diz em poucas palavras o que foi cotado" }
+        - { q: codigo, t: Validação, d: "Barra preço e número inventado" }
+        - { q: pessoa, t: Aprovação, d: "Aprova, edita ou pula" }
+        - { q: codigo, t: Envio, d: "E‑mail com o PDF ou WhatsApp" }
+        - { q: pessoa, t: Desfecho, d: "Vendida ou perdida, com o motivo" }
   grupos:
     - nome: IA e automação
       itens:
@@ -75,6 +98,29 @@ en:
     - { nome: Clinalta, url: /en/cases/clinalta.html, img: /assets/clinalta/financeiro.png, corte: "transform:scale(1.65) translate(-19%,0)", alt: "Clinic finance screen in Clinalta", texto: "Practice management for clinics: schedule, tamper-proof patient records, finance, insurance billing and telemedicine.", estado: "Live · web, iOS and Android" }
     - { nome: Citacerta, url: /en/cases/citacerta.html, placar: "97.6%", contra: "accuracy on its own benchmark, against 36% for a frontier model alone", texto: "Legal AI where no citation goes through without a check at the official source. With no source, it says it found nothing.", estado: "Live · pilot by invitation" }
     - { nome: Trip Sound, url: /en/cases/trip-sound.html, img: /assets/trip-sound/carro-placa.png, corte: "transform:scale(1.75) translate(-16%,-9%)", alt: "Plate lookup in the Trip Sound system, with the warranty of each service", texto: "System and app for a car services shop: type the plate and see everything done to the car and what is still under warranty.", estado: "Live · web, iOS and Android" }
+  fluxos_titulo: How it works
+  fluxos_texto: How a project reaches production, and how an agent works inside.
+  quem: { pessoa: Person, ia: AI, codigo: Code }
+  fluxos:
+    - nome: From problem to production
+      volta: What the operation shows becomes the next change
+      passos:
+        - { q: pessoa, t: Problem, d: "Operators show what gets stuck" }
+        - { q: pessoa, t: Rules, d: "What decides each case, with the source" }
+        - { q: ia, t: Build, d: "Coding agents, in small steps" }
+        - { q: codigo, t: Tests and evals, d: "If one fails, it does not ship" }
+        - { q: pessoa, t: Approval, d: "I see the result and authorize it" }
+        - { q: codigo, t: Production, d: "Backup before, monitoring after" }
+    - nome: An agent in production, following up on quotes
+      url: /en/cases/agentes-vendas.html
+      volta: With no reply, the quote goes back to the queue
+      passos:
+        - { q: codigo, t: Queue, d: "Rules pick whom to contact today" }
+        - { q: ia, t: Summary, d: "Says in a few words what was quoted" }
+        - { q: codigo, t: Validation, d: "Blocks prices and made‑up numbers" }
+        - { q: pessoa, t: Approval, d: "Approves, edits or skips" }
+        - { q: codigo, t: Sending, d: "E‑mail with the PDF, or WhatsApp" }
+        - { q: pessoa, t: Outcome, d: "Won or lost, with the reason" }
   grupos:
     - nome: AI and automation
       itens:

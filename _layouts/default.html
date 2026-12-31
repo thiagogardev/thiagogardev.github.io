@@ -196,6 +196,36 @@
     .produto em, .grupo-lista .estado { font-style: normal; color: var(--fg-soft); }
     .produto em::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; margin-right: 7px; }
     .produto .ler { color: var(--accent); font-weight: 600; }
+    /* Fluxos: a cor diz quem faz cada passo (pessoa, IA ou código). */
+    .fluxos { --pessoa: #b45309; --pessoa-bg: #fef3c7; --ia: #6d28d9; --ia-bg: #ede9fe; --codigo: #0369a1; --codigo-bg: #e0f2fe; --traco: #64748b; margin-top: 72px; }
+    @media (prefers-color-scheme: dark) { .fluxos { --pessoa: #fbbf24; --pessoa-bg: #2e2410; --ia: #b79cff; --ia-bg: #241c3d; --codigo: #38bdf8; --codigo-bg: #0c2a3d; --traco: #94a3b8; } }
+    .fluxos .pessoa { --cor: var(--pessoa); --fundo: var(--pessoa-bg); }
+    .fluxos .ia { --cor: var(--ia); --fundo: var(--ia-bg); }
+    .fluxos .codigo { --cor: var(--codigo); --fundo: var(--codigo-bg); }
+    .quem { list-style: none; display: flex; gap: 18px; margin: 0 0 0 auto; padding: 0; font-size: 15px; }
+    .quem li::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--cor); background: var(--fundo); margin-right: 7px; vertical-align: -2px; }
+    .fluxo { margin-top: 24px; padding-bottom: 14px; }
+    .fluxo h3 { font-size: 17px; margin: 0 0 12px; }
+    .fluxo h3 a { font-size: 15px; margin-left: 10px; }
+    .fluxo ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 34px; }
+    .fluxo li { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px; border: 1.5px solid var(--cor); border-radius: 10px; background: var(--fundo); line-height: 1.4; }
+    .fluxo li small { color: var(--cor); font-size: 13px; font-weight: 600; }
+    .fluxo li b { font-size: 17px; line-height: 1.25; }
+    .fluxo li span { font-size: 14.5px; }
+    .fluxo li + li::before { content: ""; position: absolute; left: -32px; top: 50%; width: 22px; height: 2px; margin-top: -1px; background: var(--traco); }
+    .fluxo li + li::after { content: ""; position: absolute; left: -11px; top: 50%; margin-top: -5px; border: 5px solid transparent; border-left: 8px solid var(--traco); border-right: 0; }
+    .fluxo .volta { position: relative; height: 34px; margin: 8px calc((100% - 170px) / 12) 0; border: 2px dashed var(--traco); border-top: 0; border-radius: 0 0 10px 10px; text-align: center; }
+    .fluxo .volta::before { content: ""; position: absolute; left: -6px; top: -4px; border: 5px solid transparent; border-bottom: 8px solid var(--traco); border-top: 0; }
+    .fluxo .volta span { position: relative; top: 19px; padding: 0 12px; background: var(--bg); color: var(--fg-soft); font-size: 15px; }
+    @media (max-width: 1000px) {
+      .quem { margin-left: 0; width: 100%; }
+      .fluxo ol { grid-template-columns: 1fr; gap: 24px; }
+      .fluxo li + li::before { left: 50%; top: -23px; width: 2px; height: 13px; margin: 0 0 0 -1px; }
+      .fluxo li + li::after { left: 50%; top: -11px; margin: 0 0 0 -5px; border: 5px solid transparent; border-top: 8px solid var(--traco); border-bottom: 0; }
+      .fluxo .volta { height: auto; margin: 12px 0 0; border: 0; text-align: left; }
+      .fluxo .volta::before { content: "\21BB"; position: static; border: 0; color: var(--traco); margin-right: 6px; }
+      .fluxo .volta span { top: 0; padding: 0; }
+    }
     .grupo-lista { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 8px 40px; margin-top: 64px; }
     main.inicio .grupo-lista h2 { font-size: 21px; line-height: 1.3; padding-top: 14px; }
     .grupo-lista ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
