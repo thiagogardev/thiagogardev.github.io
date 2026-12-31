@@ -2,11 +2,11 @@
 pt:
   selo: Forward Deployed AI Engineer
   titulo: Do problema de negócio ao agente de IA em produção
-  abertura: Dirigi uma indústria B2B por 25 anos. Hoje projeto, construo e opero sistemas com IA dentro da operação de empresas, com testes e evals antes de cada publicação.
+  abertura: Foram 22 anos dirigindo empresas industriais B2B. Hoje projeto, construo e opero sistemas com IA dentro da operação de empresas, com testes e evals antes de cada publicação.
   apoio: Engenheiro de produção, com pós-graduação em Sistemas Cognitivos com Agentes de IA. O que está aqui substituiu sistemas pagos, automatizou prospecção comercial e sobreviveu à perda total dos servidores físicos.
   botao: Ver os projetos
   fatos:
-    - { n: "25 anos", t: dirigindo uma indústria B2B }
+    - { n: "22 anos", t: dirigindo empresas B2B }
     - { n: "12 sistemas", t: em produção }
     - { n: "4 aplicativos", t: na App Store e no Google Play }
     - { n: "4 repositórios", t: abertos de código e dados }
@@ -22,7 +22,7 @@ pt:
   grupos:
     - nome: IA e automação
       itens:
-        - { nome: Genesis, url: /cases/genesis.html, texto: "Agentes que coletam fontes públicas, priorizam empresas e preparam a prospecção B2B de cada dia.", stack: "Next.js, PostgreSQL, pgvector, Claude API", estado: Em produção }
+        - { nome: Genesis, url: /cases/genesis.html, texto: "Agentes que coletam fontes públicas, priorizam empresas e preparam a prospecção B2B de cada dia.", stack: "Next.js, PostgreSQL, Claude API", estado: Em produção }
         - { nome: Central de Atendimento, url: /cases/central-atendimento.html, texto: "Um WhatsApp para três produtos. A IA responde só com base no manual e abre chamado quando não sabe.", stack: "WhatsApp Cloud API, Claude Haiku", estado: Em produção }
         - { nome: Robô de vendas, url: /cases/robo-acoplin.html, texto: "O lead do anúncio chega ao consultor já qualificado. O primeiro levou 4 minutos.", stack: "WhatsApp Cloud API, PostgreSQL", estado: Em produção }
         - { nome: Agentes de vendas, url: /cases/agentes-vendas.html, texto: "Preparam o retorno das cotações paradas. Uma pessoa aprova cada envio.", stack: "Node.js, Claude API", estado: Em produção }
@@ -58,11 +58,11 @@ pt:
 en:
   selo: Forward Deployed AI Engineer
   titulo: From business problem to AI agent in production
-  abertura: I ran a B2B manufacturer for 25 years. Now I design, build and operate AI systems inside real operations, with tests and evals gating every release.
+  abertura: I spent 22 years running industrial B2B companies. Now I design, build and operate AI systems inside real operations, with tests and evals gating every release.
   apoio: Production engineer, with a graduate degree in Cognitive Systems with AI Agents. The work here replaced paid systems, automated B2B prospecting and survived the total loss of the company's physical servers.
   botao: See the projects
   fatos:
-    - { n: "25 years", t: running a B2B manufacturer }
+    - { n: "22 years", t: running B2B companies }
     - { n: "12 systems", t: in production }
     - { n: "4 apps", t: on the App Store and Google Play }
     - { n: "4 repositories", t: of open code and data }
@@ -78,7 +78,7 @@ en:
   grupos:
     - nome: AI and automation
       itens:
-        - { nome: Genesis, url: /en/cases/genesis.html, texto: "Agents that collect public sources, rank companies and prepare each day's B2B prospecting.", stack: "Next.js, PostgreSQL, pgvector, Claude API", estado: In production }
+        - { nome: Genesis, url: /en/cases/genesis.html, texto: "Agents that collect public sources, rank companies and prepare each day's B2B prospecting.", stack: "Next.js, PostgreSQL, Claude API", estado: In production }
         - { nome: Support Center, url: /en/cases/central-atendimento.html, texto: "One WhatsApp number for three products. The AI answers only from the manual and opens a ticket when it does not know.", stack: "WhatsApp Cloud API, Claude Haiku", estado: In production }
         - { nome: Sales bot, url: /en/cases/robo-acoplin.html, texto: "Ad leads reach the sales rep already qualified. The first one took 4 minutes.", stack: "WhatsApp Cloud API, PostgreSQL", estado: In production }
         - { nome: Sales agents, url: /en/cases/agentes-vendas.html, texto: "They prepare the follow-up on stalled quotes. A person approves every message.", stack: "Node.js, Claude API", estado: In production }
